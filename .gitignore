@@ -190,10 +190,6 @@ build/
 # Visual Paradigm 17
 # =============================================================================
 
-# IMPORTANTE:
-# Los modelos .vpp se conservan fuera de Git por decisión del responsable.
-# Mantener una copia recuperable del modelo activo; esta exclusión no autoriza borrarlo.
-
 # Bloqueos
 *.vpp.lck
 *.lck
@@ -217,7 +213,9 @@ build/
 # del proyecto, deberá eliminarse o especializarse esta regla.
 *.xmi
 
-/visual-paradigm/xmi/
+/visual-paradigm/xmi/*
+!/visual-paradigm/xmi/cursos.xmi
+!/visual-paradigm/modelo/cursos.vpp
 /visual-paradigm/tmp-export/
 
 # =============================================================================
@@ -285,3 +283,9 @@ build/
 
 # Respaldo local de MySQL: conservar fuera del repositorio publicado
 /MySQL/Copias-BD/
+
+# Recursos de la distribución académica
+!/aplicacion/public/build/
+!/aplicacion/storage/logs/
+/aplicacion/storage/logs/*
+!/aplicacion/storage/logs/.gitignore

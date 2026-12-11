@@ -10,7 +10,7 @@ El Gestor selecciona su empresa, se identifica y busca el Acta por su código in
 
 ## Por dónde empezar
 
-- [Memoria en PDF](documentacion/10-tfg/entrega-proyecto/Memoria-Formacion-nautica-deportiva.pdf)
+- [Memoria local en PDF](documentacion/10-tfg/entrega-proyecto/Memoria-local.pdf) · [Memoria con enlaces a GitHub](documentacion/10-tfg/entrega-proyecto/Memoria-GitHub.pdf) · [Lectura local en el navegador](documentacion/10-tfg/entrega-proyecto/Memoria-local.html)
 - [Presentación de la defensa, 15 minutos de exposición y 15 de ejecución](documentacion/10-tfg/entrega-proyecto/Defensa-DAM-Formacion-nautica-deportiva.pptx)
 - [Índice de documentación](documentacion/README.md)
 - [Diseño y diagramas](documentacion/07-diseno/README.md)

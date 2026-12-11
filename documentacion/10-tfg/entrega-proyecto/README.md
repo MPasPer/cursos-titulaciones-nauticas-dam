@@ -2,7 +2,7 @@
 
 **Miguel Ángel Pastora Pereila · Desarrollo de Aplicaciones Multiplataforma · IES Portada Alta**
 
-[Memoria en PDF](Memoria-Formacion-nautica-deportiva.pdf) · [Fuente de la memoria](memoria.md) · [Abrir la presentación de la defensa](Defensa-DAM-Formacion-nautica-deportiva.pptx)
+[Memoria local en PDF](Memoria-local.pdf) · [Memoria con enlaces a GitHub](Memoria-GitHub.pdf) · [Lectura local en el navegador](Memoria-local.html) · [Fuente de la memoria](memoria.md) · [Abrir la presentación de la defensa](Defensa-DAM-Formacion-nautica-deportiva.pptx)
 
 ## Documentación de consulta
 

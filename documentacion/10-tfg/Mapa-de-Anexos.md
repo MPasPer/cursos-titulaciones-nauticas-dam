@@ -18,7 +18,7 @@ Para seguir la incorporación de un alumno a un Acta, consulta el [Proceso PRC-0
 
 ## D. Diseño UML
 
-[Índice navegable de Visual Paradigm](../07-diseno/visual-paradigm/publicacion/index.html). La exportación permite explorar los elementos y sus descripciones desde el navegador. [Fichas de diseño](../07-diseno/README.md). Las imágenes y documentos disponibles conservan sus estados; los modelos editables de Visual Paradigm no se incluyeron en el ZIP revisado.
+[Índice navegable de Visual Paradigm](../07-diseno/visual-paradigm/publicacion/index.html). La exportación permite explorar los elementos y sus descripciones desde el navegador. [Fichas de diseño](../07-diseno/README.md). Las imágenes y documentos disponibles conservan sus estados; la entrega incluye el [modelo editable VPP](../../visual-paradigm/modelo/cursos.vpp) y el [intercambio XMI](../../visual-paradigm/xmi/cursos.xmi).
 
 ## E. Modelo de datos
 

@@ -1,0 +1,307 @@
+<!doctype html><meta charset="utf-8"><title>Formación náutica deportiva</title><style>@page{size:A4;margin:18mm}body{max-width:175mm;margin:auto;font:11pt/1.45 Arial,sans-serif;color:#193241}h1,h2,h3{color:#124f67;break-after:avoid}h2{font-size:17pt}h3{font-size:13pt}a{color:#145575}table{border-collapse:collapse;width:100%;font-size:9.5pt}th,td{border-bottom:1px solid #ccd7dc;padding:4px;text-align:left}img{max-width:100%;max-height:155mm}tr{break-inside:avoid}</style><section><h1 id="formación-náutica-deportiva">Formación náutica deportiva</h1>
+<p><strong>Memoria del proyecto intermodular de Desarrollo de Aplicaciones Multiplataforma</strong></p>
+<table>
+<tbody>
+<tr class="odd">
+<td>Autor</td>
+<td>Miguel Ángel Pastora Pereila</td>
+</tr>
+<tr class="even">
+<td>Centro</td>
+<td>IES Portada Alta</td>
+</tr>
+<tr class="odd">
+<td>Curso académico</td>
+<td>2024–2027</td>
+</tr>
+<tr class="even">
+<td>Empresa de demostración</td>
+<td>Aula Náutica de la Dársena</td>
+</tr>
+<tr class="odd">
+<td>Versión de la memoria</td>
+<td>Entrega académica</td>
+</tr>
+<tr class="even">
+<td>Fecha de revisión</td>
+<td>11 de diciembre de 2026</td>
+</tr>
+</tbody>
+</table>
+<h2 id="índice">Índice</h2>
+<ol type="1">
+<li><a href="#1-introducci%C3%B3n">Introducción</a></li>
+<li><a href="#2-objetivos-del-proyecto">Objetivos del proyecto</a></li>
+<li><a href="#3-planificaci%C3%B3n-del-proyecto">Planificación del proyecto</a></li>
+<li><a href="#4-an%C3%A1lisis-y-dise%C3%B1o-del-sistema">Análisis y diseño del sistema</a></li>
+<li><a href="#5-especificaciones-del-sistema">Especificaciones del sistema</a></li>
+<li><a href="#6-especificaciones-del-software">Especificaciones del software</a></li>
+<li><a href="#7-c%C3%B3digo-fuente-relevante">Código fuente relevante</a></li>
+<li><a href="#8-conclusiones-del-proyecto">Conclusiones del proyecto</a></li>
+<li><a href="#9-ap%C3%A9ndices">Apéndices</a></li>
+<li><a href="#10-bibliograf%C3%ADa-y-fuentes">Bibliografía y fuentes</a></li>
+</ol>
+<h2 id="1-introducción">1. Introducción</h2>
+<p>Cuando un Gestor retoma la preparación de un curso de náutica deportiva, necesita saber quién está inscrito, qué prácticas tiene previstas y con qué instructor, centro o buque cuenta. A veces ya atiende a los primeros alumnos cuando aún desconoce la fecha de inicio o la referencia que asignará el organismo competente. <em>Formación náutica deportiva</em> parte de esa forma de trabajar, que conocí en el entorno federativo de Málaga.</p>
+<p>Hace más de tres años desarrollé una aplicación en Microsoft Access que se utilizó durante un tiempo en ese entorno. Dos formularios permitían consultar la misma actividad desde puntos de partida distintos. En «Usuarios en un Acta» se elegía el curso para ver sus inscritos. En «Actas x Usuario» se comenzaba por la persona para recuperar sus cursos y prácticas. Esta experiencia orientó el diseño de este proyecto y la decisión de conservar un código interno que el Gestor pueda utilizar desde el primer día.</p>
+<p>El proyecto que me propongo desarrollar es una aplicación de gestión de la formación náutica para ordenador, tableta y móvil. Los distintos clientes podrán utilizar lenguajes distintos y compartirán una base de datos MySQL, un modelo de dominio y unas reglas de gestión. Para DAM he elegido una primera parte que se pueda ejecutar de principio a fin: el trabajo del Gestor con un Acta. El curso reúne personas, actividades, recursos y documentos, de modo que permite comprobar en una sola operación si las decisiones del diseño funcionan juntas.</p>
+<p>La entrega académica emplea la empresa ficticia <strong>Aula Náutica de la Dársena</strong>. En el recorrido comprobado en el portátil, el Gestor entra en su empresa, localiza el Acta CY-DIC-2026-MLG y consulta el alumnado, las prácticas y los recursos asignados. El Administrador del Sistema configura las empresas, las cuentas y sus permisos.</p>
+<p>El diseño también abarca exámenes, acreditaciones, comunicaciones y gestión económica. El capítulo 2 delimita los objetivos y el capítulo 6 muestra las operaciones verificadas en la versión de demostración. Los conceptos de Acta, Persona y participación académica se desarrollan en el <a href="#anexo-a-dominio-y-vocabulario">anexo A, dominio y vocabulario</a>.</p>
+<h2 id="2-objetivos-del-proyecto">2. Objetivos del proyecto</h2>
+<p>El objetivo general es diseñar y desarrollar un sistema multiplataforma para coordinar el ciclo formativo de una academia náutica. Su estructura es común aunque cada cliente se programe con las herramientas de su plataforma. Una persona conserva su identidad, una inscripción pertenece a un Acta y una práctica conserva su instructor y sus recursos con independencia del dispositivo desde el que se consulten.</p>
+<p>El objetivo concreto de la entrega DAM es demostrar ese principio en la aplicación web: entrar como Gestor, localizar un curso de su empresa y consultar sus participantes y recursos. El código de curso que se usa en la demostración permite seguir el mismo ejemplo en el modelo, la base de datos, la interfaz y las pruebas.</p>
+<p>El diseño recoge los siguientes objetivos específicos.</p>
+<ul>
+<li>Organizar la preparación de Actas y la incorporación del alumnado, conservando la información necesaria para interpretar cada participación.</li>
+<li>Representar las condiciones formativas, prácticas, requisitos y resultados que intervienen en el recorrido académico.</li>
+<li>Describir la planificación de actividades, la asignación de recursos y los procesos de examen.</li>
+<li>Integrar los contextos documentales, de comunicación y económicos necesarios para la gestión.</li>
+<li>Delimitar las responsabilidades de los actores y la aplicación de configuración y permisos.</li>
+<li>Llevar el control de los tiempos generados por las actividades para el seguimiento de la gestión en un calendario.</li>
+<li>Mantener documentación trazable y comprensible para construir, revisar y ampliar el sistema.</li>
+</ul>
+<p>El recorrido verificado en el portátil concreta estos objetivos en el trabajo del Gestor. Dentro de su empresa, localiza un curso por su código interno, abre la ficha y consulta los alumnos inscritos, las prácticas y los recursos asignados. Las figuras 6.1 y 6.2 muestran este recorrido para el curso de Capitán de Yate de diciembre de 2026.</p>
+<p>El catálogo distingue Administrador del Sistema, Gestor y Usuario. Las fichas funcionales describen quién puede realizar cada operación, sus condiciones y su resultado. Véanse el <a href="#anexo-b-requisitos-y-reglas">anexo B, requisitos y reglas</a> y el <a href="#anexo-c-procesos-y-casos-de-uso">anexo C, procesos y casos de uso</a>.</p>
+<h2 id="3-planificación-del-proyecto">3. Planificación del proyecto</h2>
+<h3 id="fases-y-seguimiento">Fases y seguimiento</h3>
+<p>Preparé el diagrama de Gantt en Microsoft Project y lo remití al tutor junto con el resumen revisado del proyecto. El análisis se situó en la primera semana de junio de 2026. El diseño comenzó el 6 de junio y se prolongó hasta el 30 de noviembre. La planificación del desarrollo comenzó el 4 de noviembre, mientras aún se revisaban el modelo y los diagramas. Ese solapamiento permitió contrastar las relaciones previstas con las que necesitaba la aplicación. <a href="imagenes/gantt.pdf">Diagrama de Gantt del proyecto</a>.</p>
+<p>El Gantt sitúa la preparación de la memoria y de la exposición junto a las tareas técnicas de noviembre y diciembre. El capítulo 6 recoge los resultados comprobados en ese periodo, entre ellos el acceso desde el portátil y la consulta de las prácticas de un Acta. El calendario académico que acompaña ese capítulo ilustra la programación de cursos de la academia.</p>
+<h3 id="estimación-de-dedicación-y-gastos">Estimación de dedicación y gastos</h3>
+<p>En el documento de avance del 4 de noviembre de 2026 estimé <strong>2.040 horas</strong> de dedicación a la versión que estaba desarrollando. Para obtener esa aproximación tomé seis meses de treinta días, desconté diez días y apliqué una media de doce horas por día trabajado. Las versiones anteriores quedaron fuera de ese cálculo.</p>
+<p>En ese mismo documento estimé en <strong>13,56 € mensuales</strong> el gasto asociado al dominio. El bono compartido seguía pendiente de reparto y el trabajo propio carecía de una tarifa horaria asignada. La memoria conserva ambas estimaciones con el alcance y la fecha en que se formularon.</p>
+<h3 id="organización-del-trabajo">Organización del trabajo</h3>
+<p>Los documentos de dominio y requisitos definen los conceptos y las reglas de gestión. Los procesos y casos de uso describen el trabajo del Gestor. Para comprobar cómo se representa una operación en la aplicación, se puede seguir su ficha hasta el diagrama de actividad, las clases y las relaciones de datos que intervienen. El capítulo 9 reúne los accesos para seguir, por ejemplo, la incorporación de un alumno a un Acta.</p>
+<p>Los estados «En elaboración», «En revisión» y «Consolidado» indican el grado de revisión de cada documento. Para revisar un diagrama contrasté su representación gráfica con los elementos y descripciones del modelo de Visual Paradigm. El proyecto de desarrollo conserva los materiales de autoría y el histórico. La copia académica reúne la selección de documentos y la publicación navegable que puede consultar el tutor.</p>
+<h2 id="4-análisis-y-diseño-del-sistema">4. Análisis y diseño del sistema</h2>
+<h3 id="de-la-necesidad-del-gestor-al-caso-de-uso">De la necesidad del Gestor al caso de uso</h3>
+<p>El análisis reúne 17 procesos y 102 casos de uso. Los procesos siguen el curso desde su preparación hasta el cierre e incluyen las actividades formativas, los requisitos, los recursos y los resultados. Las 25 vistas agrupadas de casos de uso representan los 102 objetivos y sus 104 asociaciones con actores. Los requisitos y las reglas describen en qué condiciones puede intervenir cada actor. <a href="#anexo-b-requisitos-y-reglas">Anexo B, requisitos y reglas</a>.</p>
+<p>La incorporación de un alumno permite seguir una decisión desde el análisis hasta el diseño. El proceso <strong>PRC-003</strong> sitúa la incorporación dentro del recorrido académico. El caso de uso <strong>CU-008</strong> precisa el objetivo y las condiciones de la operación. El diagrama de actividad <strong>DA-007</strong> permite seguir las decisiones que conducen a registrar la participación de esa persona en un Acta determinada. Las tres fichas y el diagrama publicado están reunidos en el <a href="#anexo-c-procesos-y-casos-de-uso">anexo C, procesos y casos de uso</a>.</p>
+<h3 id="del-modelo-a-las-consultas">Del modelo a las consultas</h3>
+<p>Una Persona conserva sus datos de identificación y contacto. Cuando participa como Alumno, su código académico se conserva entre cursos. <strong>AlumnoActa</strong> representa cada incorporación y relaciona al alumno con un Acta concreta. El expediente y el estado de participación pertenecen a esa relación. Así, cuando una persona comienza otro curso, su nueva incorporación puede tener un estado distinto y se conserva la anterior.</p>
+<p>Esta decisión permite recuperar las dos consultas de Access. Desde el Acta se recorren sus incorporaciones para obtener el alumnado. Desde el alumno se consultan sus incorporaciones para recuperar los cursos en los que ha participado. En la ficha se sigue otra relación para consultar un recurso: el buque queda asociado al curso a través de la práctica que lo utiliza. El capítulo 6 muestra un ejemplo con el buque Bahía Seis.</p>
+<p>El diseño incluye las fichas de clases DC-000 a DC-032, 101 fichas de actividad y 22 de secuencia. Para examinar el ejemplo anterior, el lector puede abrir el diagrama de entidad-relación de Actas en la <a href="../../07-diseno/visual-paradigm/publicacion/index.html">publicación de Visual Paradigm</a>. El <a href="#anexo-d-dise%C3%B1o-uml">anexo D, diseño UML</a> da acceso a las fichas y a las imágenes a tamaño legible. La vista general DC-000 continúa en elaboración.</p>
+<p>El modelo de datos y su diccionario describen las relaciones previstas. La aplicación ya utiliza una base física en el PC y en el portátil. Queda por contrastar cada tabla auxiliar incorporada durante el desarrollo con las clases, las relaciones y las operaciones que dependen de ella. El <a href="#anexo-e-modelo-de-datos">anexo E, modelo de datos</a> reúne el modelo, el diccionario y los diagramas.</p>
+<h3 id="el-ciclo-completo-que-recoge-el-diseño">El ciclo completo que recoge el diseño</h3>
+<p>El catálogo de 17 procesos sigue al alumno desde las condiciones de acceso a un título hasta el cierre del Acta. La siguiente relación sitúa las partes que intervienen antes y después de la ficha mostrada al tribunal. <a href="../../04-procesos/README.md">Catálogo de procesos y fichas individuales</a>.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Parte del ciclo</th>
+<th>Qué necesita hacer la academia</th>
+<th>Desarrollo que se presenta</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Titulación, curso y matrícula</td>
+<td>Definir requisitos, abrir un Acta e incorporar a una persona conservando el historial de sus cursos.</td>
+<td>La web incluye preparación de Actas, directorio y gestión de alumnado. En el portátil se ha comprobado el acceso a la ficha del curso.</td>
+</tr>
+<tr class="even">
+<td>Docencia y recursos</td>
+<td>Coordinar teoría, prácticas, instructores, centros y buques. Reprogramar una clase puede afectar a varios de ellos.</td>
+<td>La ficha muestra las actividades y asignaciones, incluido el buque de una práctica. El diseño amplía el recorrido al calendario, los desplazamientos y las incidencias.</td>
+</tr>
+<tr class="odd">
+<td>Evaluación y trayectoria</td>
+<td>Reconocer antecedentes, gestionar convocatorias, determinar la situación académica y resolver traslados o cambios de titulación antes del cierre.</td>
+<td>Los procesos PRC-005 a PRC-009 y PRC-017 describen estas decisiones. Su ejecución integral queda para una fase posterior.</td>
+</tr>
+<tr class="even">
+<td>Evidencias y comunicaciones</td>
+<td>Vincular un documento a un requisito y comunicar al destinatario una decisión o un cambio de actividad.</td>
+<td>La web incorpora archivo documental. La acreditación completa y los avisos individuales o por grupo forman parte del recorrido diseñado.</td>
+</tr>
+<tr class="odd">
+<td>Gestión económica y seguridad</td>
+<td>Seguir obligaciones y pagos y limitar qué puede consultar o modificar cada actor en cada empresa.</td>
+<td>La sesión, el ámbito de empresa y la auditoría intervienen en el acceso web. PRC-015 documenta la gestión económica; la integración de cobros queda prevista.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="5-especificaciones-del-sistema">5. Especificaciones del sistema</h2>
+<p>La aplicación web centraliza en el servidor las comprobaciones de acceso y ofrece al Gestor una interfaz que puede utilizar desde el navegador. El PC de desarrollo y el portátil de demostración utilizan Windows. En el portátil se verificó el recorrido con la aplicación y la base de datos ejecutándose en el propio equipo.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Componente</th>
+<th>Función en el proyecto</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>PHP 8.6 y Laravel 13.44.1</td>
+<td>El servidor recibe la petición, recupera la sesión y comprueba el acceso del usuario a la empresa. El controlador valida los datos antes de ejecutar la operación.</td>
+</tr>
+<tr class="even">
+<td>MySQL 8.4</td>
+<td>La base relacional conserva los vínculos entre Actas, alumnos, prácticas y recursos. Laravel utiliza PDO para consultar las tablas y vistas con una cuenta técnica.</td>
+</tr>
+<tr class="odd">
+<td>Blade, HTML y CSS</td>
+<td>Blade presenta los datos de la ficha. Las reglas de estilo adaptan la cabecera y los controles al espacio disponible. En una pantalla estrecha, el formulario de acceso pasa a una columna.</td>
+</tr>
+<tr class="even">
+<td>SQLite y PHPUnit</td>
+<td>Las pruebas de Laravel utilizan SQLite para reproducir casos de éxito y rechazo. El recorrido con MySQL en el portátil permite comprobar además las vistas y los permisos de la instalación.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="una-base-común-para-distintos-dispositivos">Una base común para distintos dispositivos</h3>
+<p>La web concentra el acceso a MySQL en el servidor Laravel/PHP. El navegador presenta los datos mediante Blade, HTML y CSS. El mismo principio guiará al cliente móvil previsto: solicitar las operaciones al servidor, que identifica al usuario, comprueba su empresa y aplica las reglas comunes antes de acceder a los datos. Así, una práctica ya vinculada al Acta podrá consultarse desde otro dispositivo con la misma identidad y las mismas asignaciones.</p>
+<p>El anteproyecto contempla Android con Kotlin y componentes Java cuando se justifiquen. La elección definitiva de esos componentes sigue abierta. Para las operaciones que se autoricen sin conexión, los requisitos prevén conservar la actuación pendiente, resolver conflictos al recuperar la conexión y evitar duplicidades al reintentar un envío. La ejecución comprobada corresponde a la web en ordenador. La prueba física en móvil y tableta, el cliente móvil y la sincronización tienen su propia validación pendiente. <a href="../../03-requisitos/RNF-000-Marco-y-Catalogo-de-Requisitos-No-Funcionales.md">Requisitos no funcionales</a> y <a href="../../06-arquitectura/Entornos-Herramientas-y-Dependencias.md">entornos, herramientas y dependencias</a>.</p>
+<h3 id="instalación-y-acceso">Instalación y acceso</h3>
+<p>El portátil utiliza PHP independiente de XAMPP y una instancia local de MySQL en el puerto 3316. El Gestor se identifica con su cuenta de la aplicación. Laravel utiliza sus propias credenciales para conectarse a MySQL. Para la demostración se amplió la lectura de la cuenta técnica sobre el esquema local. Una implantación en otra entidad requerirá revisar esas concesiones según las operaciones autorizadas. El arranque del servidor y las comprobaciones de acceso están descritos en el <a href="../manuales/Manual-de-Instalacion-y-Configuracion.md">manual de instalación y configuración</a>.</p>
+<p>El recorrido verificado corresponde al PC y al portátil de desarrollo y demostración. Las pruebas disponibles no permiten fijar requisitos mínimos de procesador, memoria o almacenamiento. La comprobación de la interfaz en móviles y tabletas físicos queda pendiente. La elección de Java para un desarrollo móvil posterior sigue abierta.</p>
+<h2 id="6-especificaciones-del-software">6. Especificaciones del software</h2>
+<p>El <a href="../manuales/Ayuda-del-recorrido-del-Gestor.md">manual de uso del Gestor</a> describe la navegación por empresa, escritorio, directorio y ficha. Las condiciones de acceso del servidor también se aplican si se solicita directamente una dirección de la aplicación. En la búsqueda, una sesión ausente conduce al formulario de acceso y una cuenta sin acceso a la empresa recibe una denegación.</p>
+<p>El <a href="imagenes/Calendario-academico-diciembre-2026.pdf">calendario académico de diciembre de 2026</a> ilustra la programación de Aula Náutica de la Dársena. En una vista de 24 horas por día se distinguen las clases de PER y CY, la práctica de radio, el examen de PER y una reunión de coordinación. El sombreado de los festivos permite al Gestor detectar que las clases de los días 7 y 8 coinciden con jornadas festivas.</p>
+<h3 id="del-directorio-a-la-ficha-del-acta">Del directorio a la ficha del Acta</h3>
+<p><img src="imagenes/buscar_actas.webp" alt="Directorio de Actas de Aula Náutica de la Dársena"></p>
+<p><em>Figura 6.1. El Gestor identifica el curso de Capitán de Yate por su código interno CY-DIC-2026-MLG. La fila muestra el ejercicio 2026 y el estado «Abierta». El enlace del nombre permite abrir la ficha.</em></p>
+<p><img src="imagenes/ficha_acta.webp" alt="Prácticas, teoría y alumnos del Acta CY-DIC-2026-MLG"></p>
+<p><em>Figura 6.2. En la misma ficha se puede consultar quién imparte cada práctica, dónde se realiza y cuántos alumnos tiene asignados. La práctica de radio en EVPM - Sacaba tiene dos alumnos y la práctica de maniobra y motor tiene asignado el buque Bahía Seis.</em></p>
+<p><img src="imagenes/validacion.webp" alt="Aviso bajo el campo Código interno al preparar un Acta"></p>
+<p><em>Figura 6.3. Al salir del campo Código interno con el valor CY-DIC-2026-MLG, el Gestor recibe el aviso «El código interno ya existe en un Acta de esta empresa.» Puede corregirlo antes de guardar el curso.</em></p>
+<h3 id="verificación-de-la-versión-local">Verificación de la versión local</h3>
+<table>
+<thead>
+<tr class="header">
+<th>Evidencia</th>
+<th>Resultado acreditado</th>
+<th>Qué demuestra</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Pruebas de funcionalidad de Laravel con SQLite</td>
+<td>168 pruebas superadas en el portátil</td>
+<td>Se comprueban casos de éxito y rechazo. En el alta de un Acta, un fallo de auditoría revierte la operación.</td>
+</tr>
+<tr class="even">
+<td>Recorrido web con MySQL en el portátil</td>
+<td>Acceso como Gestor, búsqueda por código, apertura de CY-DIC-2026-MLG y consulta de prácticas</td>
+<td>Se han probado en conjunto el navegador, el servidor, los permisos y las vistas que utiliza ese recorrido.</td>
+</tr>
+<tr class="odd">
+<td>Recuperación de la vista del resumen</td>
+<td>Se creó la vista 94, se comprobó su lectura y se concedió acceso a la aplicación</td>
+<td>La restauración en el segundo equipo reveló una incidencia de alias de columnas que las pruebas con SQLite no cubrían.</td>
+</tr>
+<tr class="even">
+<td>Contraste documental anterior</td>
+<td>DA-029, DA-034, DA-035, DA-037, DA-039, DA-040, DA-041 y DS-017 contrastados con el XMI y las imágenes del bloque</td>
+<td>Evidencia de revisión de esos diagramas. La reconciliación global entre clases, ER y base física sigue pendiente.</td>
+</tr>
+</tbody>
+</table>
+<h3 id="aplicación-de-lo-aprendido-en-dam">Aplicación de lo aprendido en DAM</h3>
+<p>La figura 6.3 recoge un ejemplo de Desarrollo de interfaces. Al preparar un Acta, el Gestor puede escribir un código que reconoce y utiliza a diario. Cuando sale del campo, el formulario consulta si ese código ya existe en la empresa. El aviso aparece junto al valor introducido, de modo que el Gestor sabe qué debe corregir y puede continuar en la misma pantalla.</p>
+<p>En este ejemplo confluyen la interfaz web, la petición al servidor y la consulta a los datos de la empresa. El capítulo 7 permite seguir esos componentes en otra operación habitual, la búsqueda de un Acta. La exposición desarrolla su relación con los módulos de DAM.</p>
+<p>El código interno modificable es una decisión propia del proyecto. El Gestor puede localizar el curso incluso mientras espera la referencia oficial. También puede incorporar alumnos al borrador mientras se concreta la fecha de inicio. Ambas decisiones responden al orden en que suele llegar la información a la academia.</p>
+<h2 id="7-código-fuente-relevante">7. Código fuente relevante</h2>
+<p>La consulta de Actas permite seguir una operación desde el navegador hasta los datos. El Gestor abre el directorio, despliega la lupa e introduce una parte del código interno. Puede filtrar por estado y ordenar por código, nombre, referencia, ejercicio o estado. La vista conserva los filtros al cambiar de página y presenta hasta quince Actas por página. El enlace del nombre abre la ficha. En Prácticas puede consultar el número de alumnos y el primer recurso asociado cuando existe.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Componente de la aplicación</th>
+<th>Responsabilidad comprobada en el código</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="../../../aplicacion/app/Http/Controllers/BuscarActasController.php">Controlador de búsqueda</a></td>
+<td>Recupera la identidad de la sesión, comprueba el acceso a la empresa y valida los campos y sentidos de ordenación permitidos.</td>
+</tr>
+<tr class="even">
+<td>Consulta del directorio en ese controlador</td>
+<td>Filtra la vista por usuario y empresa. Vincula el texto de búsqueda como parámetro y trata el guion bajo y el porcentaje como caracteres literales del código.</td>
+</tr>
+<tr class="odd">
+<td><a href="../../../aplicacion/resources/views/actas/buscar-codigo.blade.php">Vista del directorio</a></td>
+<td>Presenta los filtros, el orden y las filas con el acceso a la ficha.</td>
+</tr>
+<tr class="even">
+<td><a href="../../../aplicacion/app/Http/Controllers/FechasActaController.php">Controlador de la ficha</a></td>
+<td>Recupera, entre otros datos, los tipos de referencia de fechas y el resumen del Acta dentro del ámbito seleccionado.</td>
+</tr>
+</tbody>
+</table>
+<p>El código fuente y la documentación se mantienen en el repositorio del proyecto en GitHub. Las rutas relativas de este capítulo permiten consultar los mismos componentes en la copia del proyecto. <a href="https://github.com/MPasPer/cursos-titulaciones-nauticas-dam">Repositorio público del proyecto DAM</a>.</p>
+<h2 id="8-conclusiones-del-proyecto">8. Conclusiones del proyecto</h2>
+<p>La aplicación de Access permitía averiguar quién estaba inscrito en un curso y en qué cursos había participado una persona. Conservar ambas consultas orientó el diseño de la aplicación web. La relación AlumnoActa permite mantener una sola ficha de alumno y registrar por separado su participación en cada curso. En el Acta CY-DIC-2026-MLG el Gestor puede ver, además, qué práctica tiene dos alumnos asignados y cuál utiliza el buque Bahía Seis.</p>
+<p>La puesta en marcha en el portátil aportó una lección de implantación. Las 168 pruebas automatizadas se superaron con SQLite, pero al abrir la ficha con MySQL fue necesario recuperar una vista y ajustar permisos de lectura. Tras resolverlo, pude entrar como Gestor, localizar el Acta y consultar sus prácticas. Probar con la cuenta, el motor y los datos de la demostración permitió comprobar el recorrido en las condiciones en que se utilizará.</p>
+<p>El resultado de DAM es un primer recorrido operativo sobre el que continuar el proyecto multiplataforma. Al incorporar otro cliente, la comprobación será concreta: el mismo Gestor deberá encontrar el mismo curso y sus asignaciones dentro del ámbito de su empresa.</p>
+<p>La siguiente revisión técnica abordará la correspondencia entre las clases de Visual Paradigm, los diagramas de entidad-relación y las tablas auxiliares empleadas durante el desarrollo. Entre las ampliaciones previstas están la reutilización de cursos completos mediante plantillas, las notificaciones al cambiar una actividad del calendario, el pago desde la aplicación y el intercambio de datos con organismos oficiales.</p>
+<h2 id="9-apéndices">9. Apéndices</h2>
+<p>El <a href="#anexo-mapa-de-anexos">mapa de anexos</a> da acceso a los documentos de dominio, requisitos, procesos, casos de uso, diagramas y manuales en sus carpetas de origen. El <a href="../Estado-de-Evidencias-Entrega.md">estado de evidencias</a> recoge las comprobaciones realizadas y su alcance.</p>
+<table>
+<thead>
+<tr class="header">
+<th>Consulta</th>
+<th>Documento o apartado</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>¿Cómo se planificó el desarrollo del proyecto?</td>
+<td>Capítulo 3 y <a href="imagenes/gantt.pdf">diagrama de Gantt</a>.</td>
+</tr>
+<tr class="even">
+<td>¿Qué reglas intervienen cuando se incorpora un alumno a un Acta?</td>
+<td><a href="#anexo-b-requisitos-y-reglas">Requisitos y reglas</a> y <a href="#anexo-c-procesos-y-casos-de-uso">procesos y casos de uso</a>.</td>
+</tr>
+<tr class="odd">
+<td>¿Cómo se relacionan el alumno y el Acta en el modelo?</td>
+<td><a href="../../07-diseno/visual-paradigm/publicacion/index.html">Publicación de Visual Paradigm</a> y <a href="#anexo-e-modelo-de-datos">modelo y diccionario de datos</a>.</td>
+</tr>
+<tr class="even">
+<td>¿Cómo se prepara el entorno y cómo llega el Gestor a la ficha?</td>
+<td><a href="../manuales/Manual-de-Instalacion-y-Configuracion.md">Manual de instalación</a> y <a href="../manuales/Ayuda-del-recorrido-del-Gestor.md">ayuda del Gestor</a>.</td>
+</tr>
+<tr class="odd">
+<td>¿Cómo se distribuyen clases, prácticas y exámenes a lo largo del mes?</td>
+<td><a href="imagenes/Calendario-academico-diciembre-2026.pdf">Ejemplo de calendario académico de diciembre de 2026</a>.</td>
+</tr>
+<tr class="even">
+<td>¿Qué se ha comprobado en la aplicación?</td>
+<td><a href="#del-directorio-a-la-ficha-del-acta">Capítulo 6, figuras 6.1 a 6.3</a> y <a href="#verificaci%C3%B3n-de-la-versi%C3%B3n-local">resultados de la versión local</a>.</td>
+</tr>
+</tbody>
+</table>
+<h2 id="10-bibliografía-y-fuentes">10. Bibliografía y fuentes</h2>
+<h3 id="documentación-académica">Documentación académica</h3>
+<ul>
+<li>IES Portada Alta. <em>Proyecto Intermodular</em>. Guía de estructura de la memoria y de contenido de los capítulos de diseño, especificaciones y código fuente.</li>
+<li>IES Portada Alta. <em>Estudio de la situación de partida</em>. Guía para describir la necesidad original, el contexto de uso y los antecedentes del proyecto.</li>
+<li>IES Portada Alta. <em>Rúbrica proyecto integrado y requisitos</em>. Criterios de evaluación y composición de la entrega.</li>
+<li>Pastora Pereila, Miguel Ángel (6 de noviembre de 2026). <em>Criterios de entrega del TFG — Respuesta del tutor</em>. Registro de las orientaciones sobre la extensión de la memoria, la consulta de diagramas y el acceso al código.</li>
+</ul>
+<h3 id="fuentes-del-proyecto">Fuentes del proyecto</h3>
+<ul>
+<li>Pastora Pereila, Miguel Ángel. Aplicación de gestión náutica desarrollada en Microsoft Access. Los formularios «Usuarios en un Acta» y «Actas x Usuario» constituyen el antecedente de las consultas descritas en los capítulos 1 y 4.</li>
+<li>Pastora Pereila, Miguel Ángel (4 de noviembre de 2026). <em>Avance y planificación del proyecto FAVM</em>. Fuente de las estimaciones históricas de dedicación y gastos del capítulo 3. La planificación por fases se consulta en el <a href="imagenes/gantt.pdf">diagrama de Gantt</a>.</li>
+<li>Pastora Pereila, Miguel Ángel. Modelo del proyecto en Visual Paradigm y documentación de análisis y diseño. El mapa reúne los procesos, casos de uso y fichas que sustentan el recorrido académico. <a href="#anexo-mapa-de-anexos">Mapa de anexos</a> y <a href="../../07-diseno/visual-paradigm/publicacion/index.html">publicación de los diagramas</a>.</li>
+<li>Pastora Pereila, Miguel Ángel. <em>Formación náutica deportiva</em>. Código fuente y documentación de la aplicación web. El registro de evidencias recoge las comprobaciones de la versión local. <a href="https://github.com/MPasPer/cursos-titulaciones-nauticas-dam">Repositorio del proyecto</a> y <a href="../Estado-de-Evidencias-Entrega.md">estado de evidencias</a>.</li>
+</ul>
+<section style="break-before:page"><h1 id="anexo-mapa-de-anexos">Mapa de anexos</h1>
+<p><strong>Descripción:</strong> Acceso a las fuentes vigentes de la memoria y sus evidencias. Fecha: 05-12-2026. La presencia de un documento no acredita ejecución de su funcionalidad.</p>
+<h2 id="anexo-a-dominio-y-vocabulario">A. Dominio y vocabulario</h2>
+<p><a href="../../02-dominio/README.md">Dominio</a>.</p>
+<h2 id="anexo-b-requisitos-y-reglas">B. Requisitos y reglas</h2>
+<p><a href="../../03-requisitos/README.md">Requisitos</a>.</p>
+<h2 id="anexo-c-procesos-y-casos-de-uso">C. Procesos y casos de uso</h2>
+<p><a href="../../04-procesos/README.md">Procesos</a> y <a href="../../05-casos-uso/README.md">casos de uso</a>.</p>
+<p>Para seguir la incorporación de un alumno a un Acta, consulta el <a href="../../04-procesos/PRC-003-Incorporar-un-Alumno-a-un-Acta.md">Proceso PRC-003</a>, el <a href="../../05-casos-uso/CU-03-alumnos-instructores/CU-008-Incorporar-un-Alumno-a-un-Acta.md">Caso de uso CU-008</a> y la ficha de la <a href="../../07-diseno/DA-diagramas-actividad/02-gestion-academica/DA-007-Incorporar-un-Alumno-a-un-Acta.md">Actividad DA-007</a>. El <a href="../../07-diseno/visual-paradigm/publicacion/content/ActivityDiagram_WIT8iQWGAqAkAwsO.html">diagrama de actividad publicado</a> permite recorrer las decisiones de esa operación.</p>
+<h2 id="anexo-d-diseño-uml">D. Diseño UML</h2>
+<p><a href="../../07-diseno/visual-paradigm/publicacion/index.html">Índice navegable de Visual Paradigm</a>. La exportación permite explorar los elementos y sus descripciones desde el navegador. <a href="../../07-diseno/README.md">Fichas de diseño</a>. Las imágenes y documentos disponibles conservan sus estados; la entrega incluye el <a href="../../../visual-paradigm/modelo/cursos.vpp">modelo editable VPP</a> y el <a href="../../../visual-paradigm/xmi/cursos.xmi">intercambio XMI</a>.</p>
+<h2 id="anexo-e-modelo-de-datos">E. Modelo de datos</h2>
+<p><a href="../../08-datos/Modelo-de-Datos.md">Modelo consolidado</a>, <a href="../../08-datos/diccionario/Diccionario-de-Columnas.csv">diccionario</a> y <a href="../../08-datos/diagramas/README.md">diagramas</a>.</p>
+<h2 id="anexo-f-entorno-e-instalación">F. Entorno e instalación</h2>
+<p><a href="../../06-arquitectura/README.md">Arquitectura</a> e <a href="../../implementacion/base-datos/mysql/README.md">instalación MySQL</a>. El <a href="../manuales/Manual-de-Instalacion-y-Configuracion.md">manual de instalación</a> recoge el arranque local del sistema.</p>
+<h2 id="anexo-g-evidencias-y-límites">G. Evidencias y límites</h2>
+<p><a href="../../08-datos/validacion/Estado-de-Validacion.md">Validación de datos</a>. El <a href="../Estado-de-Evidencias-Entrega.md">estado de evidencias de la entrega</a> recoge la comprobación en el portátil, las pruebas con SQLite y las comprobaciones pendientes del paquete final.</p>
+<h2 id="anexo-h-uso-de-la-aplicación">H. Uso de la aplicación</h2>
+<p><a href="../manuales/Ayuda-del-recorrido-del-Gestor.md">Ayuda del recorrido del Gestor</a>. Permite seguir el acceso por empresa, localizar un curso por su código y consultar sus prácticas.</p>
+<p><a href="../entrega-proyecto/memoria.md#9-ap%C3%A9ndices">Volver al capítulo 9 de la memoria</a>.</p>
+</section></section>

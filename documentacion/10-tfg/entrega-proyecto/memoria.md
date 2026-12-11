@@ -2,14 +2,14 @@
 
 **Memoria del proyecto intermodular de Desarrollo de Aplicaciones Multiplataforma**
 
-| | |
-|---|---|
-| Autor | Miguel Ángel Pastora Pereila |
-| Centro | IES Portada Alta |
-| Curso académico | 2024–2027 |
-| Empresa de demostración | Aula Náutica de la Dársena |
-| Versión de la memoria | Entrega académica |
-| Fecha de revisión | 11 de diciembre de 2026 |
+|                         |                              |
+|-------------------------|------------------------------|
+| Autor                   | Miguel Ángel Pastora Pereila |
+| Centro                  | IES Portada Alta             |
+| Curso académico         | 2024–2027                    |
+| Empresa de demostración | Aula Náutica de la Dársena   |
+| Versión de la memoria   | Entrega académica            |
+| Fecha de revisión       | 11 de diciembre de 2026      |
 
 ## Índice
 
@@ -28,7 +28,7 @@
 
 Cuando un Gestor retoma la preparación de un curso de náutica deportiva, necesita saber quién está inscrito, qué prácticas tiene previstas y con qué instructor, centro o buque cuenta. A veces ya atiende a los primeros alumnos cuando aún desconoce la fecha de inicio o la referencia que asignará el organismo competente. *Formación náutica deportiva* parte de esa forma de trabajar, que conocí en el entorno federativo de Málaga.
 
-Hace más de tres años desarrollé una aplicación en Microsoft Access que se utilizó durante un tiempo en ese entorno. Dos formularios permitían consultar la misma actividad desde puntos de partida distintos. En «Usuarios en un Acta» se elegía el curso para ver sus inscritos. En «Actas x Usuario» se comenzaba por la persona para recuperar sus cursos y prácticas. Esta experiencia orientó el diseño de la aplicación web y la decisión de conservar un código interno que el Gestor pueda utilizar desde el primer día.
+Hace más de tres años desarrollé una aplicación en Microsoft Access que se utilizó durante un tiempo en ese entorno. Dos formularios permitían consultar la misma actividad desde puntos de partida distintos. En «Usuarios en un Acta» se elegía el curso para ver sus inscritos. En «Actas x Usuario» se comenzaba por la persona para recuperar sus cursos y prácticas. Esta experiencia orientó el diseño de este proyecto y la decisión de conservar un código interno que el Gestor pueda utilizar desde el primer día.
 
 El proyecto que me propongo desarrollar es una aplicación de gestión de la formación náutica para ordenador, tableta y móvil. Los distintos clientes podrán utilizar lenguajes distintos y compartirán una base de datos MySQL, un modelo de dominio y unas reglas de gestión. Para DAM he elegido una primera parte que se pueda ejecutar de principio a fin: el trabajo del Gestor con un Acta. El curso reúne personas, actividades, recursos y documentos, de modo que permite comprobar en una sola operación si las decisiones del diseño funcionan juntas.
 
@@ -49,6 +49,7 @@ El diseño recoge los siguientes objetivos específicos.
 - Describir la planificación de actividades, la asignación de recursos y los procesos de examen.
 - Integrar los contextos documentales, de comunicación y económicos necesarios para la gestión.
 - Delimitar las responsabilidades de los actores y la aplicación de configuración y permisos.
+- Llevar el control de los tiempos generados por las actividades para el seguimiento de la gestión en un calendario.
 - Mantener documentación trazable y comprensible para construir, revisar y ampliar el sistema.
 
 El recorrido verificado en el portátil concreta estos objetivos en el trabajo del Gestor. Dentro de su empresa, localiza un curso por su código interno, abre la ficha y consulta los alumnos inscritos, las prácticas y los recursos asignados. Las figuras 6.1 y 6.2 muestran este recorrido para el curso de Capitán de Yate de diciembre de 2026.
@@ -176,7 +177,7 @@ La consulta de Actas permite seguir una operación desde el navegador hasta los 
 | [Vista del directorio](../../../aplicacion/resources/views/actas/buscar-codigo.blade.php) | Presenta los filtros, el orden y las filas con el acceso a la ficha. |
 | [Controlador de la ficha](../../../aplicacion/app/Http/Controllers/FechasActaController.php) | Recupera, entre otros datos, los tipos de referencia de fechas y el resumen del Acta dentro del ámbito seleccionado. |
 
-El código fuente y la documentación se mantienen en el repositorio del proyecto en GitHub. Las rutas relativas de este capítulo permiten consultar los mismos componentes en la copia del proyecto. [Repositorio cursos-titulaciones-nauticas](https://github.com/MPasPer/cursos-titulaciones-nauticas).
+El código fuente y la documentación se mantienen en el repositorio del proyecto en GitHub. Las rutas relativas de este capítulo permiten consultar los mismos componentes en la copia del proyecto. [Repositorio público del proyecto DAM](https://github.com/MPasPer/cursos-titulaciones-nauticas-dam).
 
 ## 8. Conclusiones del proyecto
 
@@ -215,4 +216,4 @@ El [mapa de anexos](../Mapa-de-Anexos.md) da acceso a los documentos de dominio,
 - Pastora Pereila, Miguel Ángel. Aplicación de gestión náutica desarrollada en Microsoft Access. Los formularios «Usuarios en un Acta» y «Actas x Usuario» constituyen el antecedente de las consultas descritas en los capítulos 1 y 4.
 - Pastora Pereila, Miguel Ángel (4 de noviembre de 2026). *Avance y planificación del proyecto FAVM*. Fuente de las estimaciones históricas de dedicación y gastos del capítulo 3. La planificación por fases se consulta en el [diagrama de Gantt](imagenes/gantt.pdf).
 - Pastora Pereila, Miguel Ángel. Modelo del proyecto en Visual Paradigm y documentación de análisis y diseño. El mapa reúne los procesos, casos de uso y fichas que sustentan el recorrido académico. [Mapa de anexos](../Mapa-de-Anexos.md) y [publicación de los diagramas](../../07-diseno/visual-paradigm/publicacion/index.html).
-- Pastora Pereila, Miguel Ángel. *Formación náutica deportiva*. Código fuente y documentación de la aplicación web. El registro de evidencias recoge las comprobaciones de la versión local. [Repositorio del proyecto](https://github.com/MPasPer/cursos-titulaciones-nauticas) y [estado de evidencias](../Estado-de-Evidencias-Entrega.md).
+- Pastora Pereila, Miguel Ángel. *Formación náutica deportiva*. Código fuente y documentación de la aplicación web. El registro de evidencias recoge las comprobaciones de la versión local. [Repositorio del proyecto](https://github.com/MPasPer/cursos-titulaciones-nauticas-dam) y [estado de evidencias](../Estado-de-Evidencias-Entrega.md).
