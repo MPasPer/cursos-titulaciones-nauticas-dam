@@ -1,0 +1,1912 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Diagrama de Secuencia - DS-002 — Cerrar sesión</title>
+	<META name="Description" content="Representa conceptualmente las interacciones necesarias para finalizar de forma controlada un contexto autenticado.
+El diagrama muestra la solicitud voluntaria de cierre, la coordinación con operaciones funcionales pendientes cuando existan, la posible cancelación del cierre, la finalización y comprobación del contexto autenticado, la trazabilidad del cierre y el tratamiento de incidencias relevantes.
+También representa de forma resumida los cierres no voluntarios y la determinación posterior de la situación del contexto tras una interrupción no controlada.
+El cierre de sesión no implica por sí mismo guardar, confirmar, cancelar, revertir, abandonar ni sincronizar automáticamente operaciones o información pendientes.
+El diagrama pertenece al nivel conceptual o de análisis y no determina servicios, controladores, mecanismos técnicos de sesión, persistencia, sincronización, recuperación ni tecnologías concretas de implementación."/>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();showDefaultTransitorIcon('diagram','30, 2, 90, 37', 'areadiagram_map_LNEAkgWGAqAkAxPr_default_transitor_indicator');showDefaultDocumentationIcon('diagram','54.0, 68.0, 54.0, 82.0, 233.0, 82.0, 233.0, 68.0', 'areadiagram_map_Gi3YkgWGAqAkAxTv_default_documentation_indicator');showDefaultDocumentationIcon('diagram','221.0, 96.0, 221.0, 110.0, 606.0, 110.0, 606.0, 96.0', 'areadiagram_map_3084kgWGAqAkAxUN_default_documentation_indicator');showDefaultDocumentationIcon('diagram','254.0, 137.0, 254.0, 140.0, 221.0, 140.0, 221.0, 154.0, 254.0, 154.0, 254.0, 160.0, 221.0, 160.0, 221.0, 174.0, 254.0, 174.0, 254.0, 177.0, 268.0, 177.0, 268.0, 174.0, 271.0, 174.0, 271.0, 160.0, 268.0, 160.0, 268.0, 154.0, 271.0, 154.0, 271.0, 140.0, 268.0, 140.0, 268.0, 137.0', 'areadiagram_map_uur4kgWGAqAkAxU8_default_documentation_indicator');showDefaultDocumentationIcon('diagram','54.0, 294.0, 54.0, 308.0, 233.0, 308.0, 233.0, 294.0', 'areadiagram_map_Mu_EkgWGAqAkAxWF_default_documentation_indicator');showDefaultDocumentationIcon('diagram','54.0, 371.0, 54.0, 385.0, 233.0, 385.0, 233.0, 371.0', 'areadiagram_map_DNaUkgWGAqAkAxXj_default_documentation_indicator');showDefaultDocumentationIcon('diagram','54.0, 401.0, 54.0, 415.0, 233.0, 415.0, 233.0, 401.0', 'areadiagram_map_adZUkgWGAqAkAxX6_default_documentation_indicator');showDefaultDocumentationIcon('diagram','221.0, 461.0, 221.0, 475.0, 420.0, 475.0, 420.0, 461.0', 'areadiagram_map_s5A0kgWGAqAkAxYg_default_documentation_indicator');showDefaultDocumentationIcon('diagram','221.0, 580.0, 221.0, 594.0, 420.0, 594.0, 420.0, 580.0', 'areadiagram_map_Nfz0kgWGAqAkAxZu_default_documentation_indicator');showDefaultDocumentationIcon('diagram','54.0, 740.0, 54.0, 754.0, 233.0, 754.0, 233.0, 740.0', 'areadiagram_map_lZlSkgWGAqAkAxbL_default_documentation_indicator');showDefaultDocumentationIcon('diagram','221.0, 815.0, 221.0, 829.0, 606.0, 829.0, 606.0, 815.0', 'areadiagram_map_rQ1ykgWGAqAkAxcQ_default_documentation_indicator');showDefaultDocumentationIcon('diagram','221.0, 849.0, 221.0, 863.0, 606.0, 863.0, 606.0, 849.0', 'areadiagram_map_AnoKkgWGAqAkAxcs_default_documentation_indicator');showDefaultDocumentationIcon('diagram','221.0, 953.0, 221.0, 967.0, 768.0, 967.0, 768.0, 953.0', 'areadiagram_map_um7KkgWGAqAkAxeB_default_documentation_indicator');showDefaultDocumentationIcon('diagram','54.0, 1065.0, 54.0, 1079.0, 233.0, 1079.0, 233.0, 1065.0', 'areadiagram_map_ed_pkgWGAqAkAxfw_default_documentation_indicator');showDefaultDocumentationIcon('diagram','221.0, 1293.0, 221.0, 1307.0, 606.0, 1307.0, 606.0, 1293.0', 'areadiagram_map_psN5kgWGAqAkAxh3_default_documentation_indicator');showDefaultDocumentationIcon('diagram','53, 1555, 670, 1720', 'areadiagram_map_oaLlkgWGAqAkAxji_default_documentation_indicator');showDefaultDocumentationIcon('diagram','53, 1443, 695, 1540', 'areadiagram_map_t8slkgWGAqAkAxi2_default_documentation_indicator');showDefaultDocumentationIcon('diagram','53, 1735, 619, 2143', 'areadiagram_map_aMsPkgWGAqAkAxvi_default_documentation_indicator');showDefaultDocumentationIcon('diagram','880, 2, 970, 37', 'areadiagram_map_8AwQkgWGAqAkAxRp_default_documentation_indicator');showDefaultDocumentationIcon('diagram','722, 2, 802, 37', 'areadiagram_map_TFrgkgWGAqAkAxRB_default_documentation_indicator');showDefaultDocumentationIcon('diagram','538, 2, 662, 37', 'areadiagram_map_FprgkgWGAqAkAxQ7_default_documentation_indicator');showDefaultDocumentationIcon('diagram','332, 2, 496, 37', 'areadiagram_map_v7BgkgWGAqAkAxQt_default_documentation_indicator');showDefaultDocumentationIcon('diagram','174, 2, 281, 37', 'areadiagram_map_f2mgkgWGAqAkAxQg_default_documentation_indicator');showDefaultDocumentationIcon('diagram','30, 2, 90, 37', 'areadiagram_map_LNEAkgWGAqAkAxPr_default_documentation_indicator');"><a id="top"></a>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		fav	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+<a href="Package_LdRvEgWGAqAkAxJW.html" class="PageParentTitle">DiagramasSecuencia : Paquete</a>	</p>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Diagrama de Secuencia - DS-002 — Cerrar sesión		</span>
+<a onclick="javascript: showVpLink('fav.vpp://diagram/BIu_EgWGAqAkAxON', 'DS-002 &#x2014; Cerrar sesi&#xf3;n\nfav.vpp://diagram/BIu_EgWGAqAkAxON', 'DS-002 &#x2014; Cerrar sesi&#xf3;n', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|53.0|1555.0|617.0|165.0|NOTE_oaLlkgWGAqAkAxjj.html|NOTE_oaLlkgWGAqAkAxjj.html|oaLlkgWGAqAkAxji" id="optionoaLlkgWGAqAkAxji">Unnamed Note : Note</option>
+<option value="shape|53.0|1443.0|642.0|97.0|NOTE_t8slkgWGAqAkAxi3.html|NOTE_t8slkgWGAqAkAxi3.html|t8slkgWGAqAkAxi2" id="optiont8slkgWGAqAkAxi2">Unnamed Note : Note</option>
+<option value="shape|53.0|1735.0|566.0|408.0|NOTE_aMsPkgWGAqAkAxvj.html|NOTE_aMsPkgWGAqAkAxvj.html|aMsPkgWGAqAkAxvi" id="optionaMsPkgWGAqAkAxvi">Unnamed Note : Note</option>
+<option value="shape|880.0|2.0|90.0|35.0|InteractionLifeLine_8AwQkgWGAqAkAxRq.html|InteractionLifeLine_8AwQkgWGAqAkAxRq.html|8AwQkgWGAqAkAxRp" id="option8AwQkgWGAqAkAxRp">Comunicación de incidencias : Lifeline</option>
+<option value="shape|722.0|2.0|80.0|35.0|InteractionLifeLine_TFrgkgWGAqAkAxRC.html|InteractionLifeLine_TFrgkgWGAqAkAxRC.html|TFrgkgWGAqAkAxRB" id="optionTFrgkgWGAqAkAxRB">Trazabilidad : Lifeline</option>
+<option value="shape|538.0|2.0|124.0|35.0|InteractionLifeLine_FprgkgWGAqAkAxQ8.html|InteractionLifeLine_FprgkgWGAqAkAxQ8.html|FprgkgWGAqAkAxQ7" id="optionFprgkgWGAqAkAxQ7">Contexto autenticado : Lifeline</option>
+<option value="shape|332.0|2.0|164.0|35.0|InteractionLifeLine_v7BgkgWGAqAkAxQu.html|InteractionLifeLine_v7BgkgWGAqAkAxQu.html|v7BgkgWGAqAkAxQt" id="optionv7BgkgWGAqAkAxQt">Operación funcional afectada : Lifeline</option>
+<option value="shape|174.0|2.0|107.0|35.0|InteractionLifeLine_f2mgkgWGAqAkAxQh.html|InteractionLifeLine_f2mgkgWGAqAkAxQh.html|f2mgkgWGAqAkAxQg" id="optionf2mgkgWGAqAkAxQg">Gestión del cierre : Lifeline</option>
+<option value="shape|30.0|2.0|60.0|35.0|InteractionActor_LNEAkgWGAqAkAxPs.html|InteractionActor_LNEAkgWGAqAkAxPs.html|LNEAkgWGAqAkAxPr" id="optionLNEAkgWGAqAkAxPr">Usuario : Actor</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/DS002_Cerrar_sesin.png" usemap="#diagram_map" class="Image" width="977" height="2147"/>
+					<map name="diagram_map">
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;76213..76285&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;76213..76215&amp;quot;&amp;gt;El&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;code md-src-pos=&amp;quot;76216..76225&amp;quot;&amp;gt;Usuario&amp;lt;/code&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;76226..76285&amp;quot;&amp;gt;solicita 
+      voluntariamente finalizar su contexto autenticado.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;76287..76349&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;76287..76349&amp;quot;&amp;gt;El mensaje no implica todav&amp;#237;a que la 
+      sesi&amp;#243;n haya sido cerrada.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="54.0, 68.0, 54.0, 82.0, 233.0, 82.0, 233.0, 68.0" coords2="54.0, 68.0, 54.0, 82.0, 233.0, 82.0, 233.0, 68.0" shape="poly" alt="1: solicitar cierre de sesión:Message" id="areadiagram_map_Gi3YkgWGAqAkAxTv_default" href="Message_XM3YkgWGAqAkAxTs.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Solicita 
+      determinar qu&amp;#233; contexto autenticado resulta afectado por la solicitud.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="221.0, 96.0, 221.0, 110.0, 606.0, 110.0, 606.0, 96.0" coords2="221.0, 96.0, 221.0, 110.0, 606.0, 110.0, 606.0, 96.0" shape="poly" alt="2: determinar contexto autenticado:Message" id="areadiagram_map_3084kgWGAqAkAxUN_default" href="Message_p484kgWGAqAkAxUK.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="221.0, 124.0, 221.0, 138.0, 606.0, 138.0, 606.0, 124.0" coords2="221.0, 124.0, 221.0, 138.0, 606.0, 138.0, 606.0, 124.0" shape="poly" alt="3: contexto determinado:Message" id="areadiagram_map_qQd4kgWGAqAkAxUp_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;76904..77001&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;76904..77001&amp;quot;&amp;gt;Determina conceptualmente si existen 
+      actuaciones que deban tratarse antes de continuar el cierre.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;77003..77079&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;77003..77079&amp;quot;&amp;gt;No deber&amp;#225; introducirse una nueva 
+      lifeline &amp;#250;nicamente para esta comprobaci&amp;#243;n.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="254.0, 137.0, 254.0, 140.0, 221.0, 140.0, 221.0, 154.0, 254.0, 154.0, 254.0, 160.0, 221.0, 160.0, 221.0, 174.0, 254.0, 174.0, 254.0, 177.0, 268.0, 177.0, 268.0, 174.0, 271.0, 174.0, 271.0, 160.0, 268.0, 160.0, 268.0, 154.0, 271.0, 154.0, 271.0, 140.0, 268.0, 140.0, 268.0, 137.0" coords2="254.0, 137.0, 254.0, 140.0, 221.0, 140.0, 221.0, 154.0, 254.0, 154.0, 254.0, 160.0, 221.0, 160.0, 221.0, 174.0, 254.0, 174.0, 254.0, 177.0, 268.0, 177.0, 268.0, 174.0, 271.0, 174.0, 271.0, 160.0, 268.0, 160.0, 268.0, 154.0, 271.0, 154.0, 271.0, 140.0, 268.0, 140.0, 268.0, 137.0" shape="poly" alt="4: comprobar operaciones pendientes:Message" id="areadiagram_map_uur4kgWGAqAkAxU8_default" href="Message_v2r4kgWGAqAkAxU5.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;77585..77595&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Informa 
+      al&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;&amp;lt;code font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;77596..77605&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font style=&amp;quot;color:rgb(0, 0, 0);&amp;quot;&amp;gt;Usuario&amp;lt;/font&amp;gt;&amp;lt;/code&amp;gt;&amp;lt;span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;77606..77681&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;de 
+      que existen actuaciones cuya situaci&amp;#243;n debe tratarse antes de continuar.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="54.0, 294.0, 54.0, 308.0, 233.0, 308.0, 233.0, 294.0" coords2="54.0, 294.0, 54.0, 308.0, 233.0, 308.0, 233.0, 294.0" shape="poly" alt="5: advertir operaciones pendientes:Message" id="areadiagram_map_Mu_EkgWGAqAkAxWF_default" href="Message_78_EkgWGAqAkAxWC.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;77987..77989&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;El&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;&amp;lt;code font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;77990..77999&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font style=&amp;quot;color:rgb(0, 0, 0);&amp;quot;&amp;gt;Usuario&amp;lt;/font&amp;gt;&amp;lt;/code&amp;gt;&amp;lt;span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;78000..78095&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;cancela 
+      voluntariamente la solicitud antes de que el contexto autenticado haya 
+      sido finalizado.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="54.0, 371.0, 54.0, 385.0, 233.0, 385.0, 233.0, 371.0" coords2="54.0, 371.0, 54.0, 385.0, 233.0, 385.0, 233.0, 371.0" shape="poly" alt="6: cancelar cierre de sesión:Message" id="areadiagram_map_DNaUkgWGAqAkAxXj_default" href="Message_S1aUkgWGAqAkAxXg.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Informa 
+      que la solicitud no ha sido completada y que el contexto contin&amp;#250;a 
+      vigente cuando resulte seguro mantenerlo.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="54.0, 401.0, 54.0, 415.0, 233.0, 415.0, 233.0, 401.0" coords2="54.0, 401.0, 54.0, 415.0, 233.0, 415.0, 233.0, 401.0" shape="poly" alt="7: informar cierre cancelado:Message" id="areadiagram_map_adZUkgWGAqAkAxX6_default" href="Message_ydZUkgWGAqAkAxX3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Solicita 
+      determinar las alternativas funcionales realmente permitidas para la 
+      operaci&amp;#243;n afectada.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="221.0, 461.0, 221.0, 475.0, 420.0, 475.0, 420.0, 461.0" coords2="221.0, 461.0, 221.0, 475.0, 420.0, 475.0, 420.0, 461.0" shape="poly" alt="8: determinar tratamientos permitidos:Message" id="areadiagram_map_s5A0kgWGAqAkAxYg_default" href="Message_dpA0kgWGAqAkAxYd.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="221.0, 491.0, 221.0, 505.0, 420.0, 505.0, 420.0, 491.0" coords2="221.0, 491.0, 221.0, 505.0, 420.0, 505.0, 420.0, 491.0" shape="poly" alt="9: tratamientos permitidos:Message" id="areadiagram_map_Bjc0kgWGAqAkAxYy_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="54.0, 524.0, 54.0, 538.0, 233.0, 538.0, 233.0, 524.0" coords2="54.0, 524.0, 54.0, 538.0, 233.0, 538.0, 233.0, 524.0" shape="poly" alt="10: mostrar tratamientos permitidos:Message" id="areadiagram_map_5Hu0kgWGAqAkAxZB_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="54.0, 552.0, 54.0, 566.0, 233.0, 566.0, 233.0, 552.0" coords2="54.0, 552.0, 54.0, 566.0, 233.0, 566.0, 233.0, 552.0" shape="poly" alt="11: seleccionar tratamiento:Message" id="areadiagram_map_O5V0kgWGAqAkAxZZ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Solicita 
+      a la responsabilidad funcional correspondiente que aplique el 
+      tratamiento seleccionado.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="221.0, 580.0, 221.0, 594.0, 420.0, 594.0, 420.0, 580.0" coords2="221.0, 580.0, 221.0, 594.0, 420.0, 594.0, 420.0, 580.0" shape="poly" alt="12: aplicar tratamiento:Message" id="areadiagram_map_Nfz0kgWGAqAkAxZu_default" href="Message_8Xz0kgWGAqAkAxZr.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="221.0, 608.0, 221.0, 622.0, 420.0, 622.0, 420.0, 608.0" coords2="221.0, 608.0, 221.0, 622.0, 420.0, 622.0, 420.0, 608.0" shape="poly" alt="13: resultado del tratamiento:Message" id="areadiagram_map_PPP0kgWGAqAkAxZ._default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Informa 
+      de que el cierre no puede continuar debido al Resultado funcional de la 
+      operaci&amp;#243;n afectada.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="54.0, 740.0, 54.0, 754.0, 233.0, 754.0, 233.0, 740.0" coords2="54.0, 740.0, 54.0, 754.0, 233.0, 754.0, 233.0, 740.0" shape="poly" alt="14: informar cierre no realizado:Message" id="areadiagram_map_lZlSkgWGAqAkAxbL_default" href="Message_UplSkgWGAqAkAxbI.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;80142..80201&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;80142..80201&amp;quot;&amp;gt;Solicita la finalizaci&amp;#243;n efectiva del 
+      contexto autenticado.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;80203..80255&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;80203..80255&amp;quot;&amp;gt;No implica por s&amp;#237; mismo que el cierre ya 
+      sea fiable.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="221.0, 815.0, 221.0, 829.0, 606.0, 829.0, 606.0, 815.0" coords2="221.0, 815.0, 221.0, 829.0, 606.0, 829.0, 606.0, 815.0" shape="poly" alt="15: finalizar contexto autenticado:Message" id="areadiagram_map_rQ1ykgWGAqAkAxcQ_default" href="Message_cg1ykgWGAqAkAxcN.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Comprueba 
+      conceptualmente que el contexto ya no puede utilizarse como acceso 
+      v&amp;#225;lido.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="221.0, 849.0, 221.0, 863.0, 606.0, 863.0, 606.0, 849.0" coords2="221.0, 849.0, 221.0, 863.0, 606.0, 863.0, 606.0, 849.0" shape="poly" alt="16: comprobar contexto no utilizable:Message" id="areadiagram_map_AnoKkgWGAqAkAxcs_default" href="Message_57oKkgWGAqAkAxcp.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="221.0, 878.0, 221.0, 892.0, 606.0, 892.0, 606.0, 878.0" coords2="221.0, 878.0, 221.0, 892.0, 606.0, 892.0, 606.0, 878.0" shape="poly" alt="17: estado del contexto:Message" id="areadiagram_map_kgSKkgWGAqAkAxdM_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Solicita 
+      conservar la trazabilidad correspondiente al cierre efectivo.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="221.0, 953.0, 221.0, 967.0, 768.0, 967.0, 768.0, 953.0" coords2="221.0, 953.0, 221.0, 967.0, 768.0, 967.0, 768.0, 953.0" shape="poly" alt="18: registrar cierre:Message" id="areadiagram_map_um7KkgWGAqAkAxeB_default" href="Message_IG7KkgWGAqAkAxd_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="221.0, 983.0, 221.0, 997.0, 768.0, 997.0, 768.0, 983.0" coords2="221.0, 983.0, 221.0, 997.0, 768.0, 997.0, 768.0, 983.0" shape="poly" alt="19: resultado de trazabilidad:Message" id="areadiagram_map_qwgqkgWGAqAkAxeR_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;81223..81233&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Informa 
+      al&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;&amp;lt;code font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;81234..81243&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font style=&amp;quot;color:rgb(0, 0, 0);&amp;quot;&amp;gt;Usuario&amp;lt;/font&amp;gt;&amp;lt;/code&amp;gt;&amp;lt;span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;81244..81296&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;de 
+      que el contexto ha sido finalizado correctamente.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="54.0, 1065.0, 54.0, 1079.0, 233.0, 1079.0, 233.0, 1065.0" coords2="54.0, 1065.0, 54.0, 1079.0, 233.0, 1079.0, 233.0, 1065.0" shape="poly" alt="20: informar cierre completado:Message" id="areadiagram_map_ed_pkgWGAqAkAxfw_default" href="Message_3N_pkgWGAqAkAxft.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="254.0, 1102.0, 254.0, 1105.0, 221.0, 1105.0, 221.0, 1119.0, 254.0, 1119.0, 254.0, 1125.0, 221.0, 1125.0, 221.0, 1139.0, 254.0, 1139.0, 254.0, 1142.0, 268.0, 1142.0, 268.0, 1139.0, 271.0, 1139.0, 271.0, 1125.0, 268.0, 1125.0, 268.0, 1119.0, 271.0, 1119.0, 271.0, 1105.0, 268.0, 1105.0, 268.0, 1102.0" coords2="254.0, 1102.0, 254.0, 1105.0, 221.0, 1105.0, 221.0, 1119.0, 254.0, 1119.0, 254.0, 1125.0, 221.0, 1125.0, 221.0, 1139.0, 254.0, 1139.0, 254.0, 1142.0, 268.0, 1142.0, 268.0, 1139.0, 271.0, 1139.0, 271.0, 1125.0, 268.0, 1125.0, 268.0, 1119.0, 271.0, 1119.0, 271.0, 1105.0, 268.0, 1105.0, 268.0, 1102.0" shape="poly" alt="21: tratar incidencia de trazabilidad:Message" id="areadiagram_map_H9OZkgWGAqAkAxgU_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="221.0, 1193.0, 221.0, 1207.0, 931.0, 1207.0, 931.0, 1193.0" coords2="221.0, 1193.0, 221.0, 1207.0, 931.0, 1207.0, 931.0, 1193.0" shape="poly" alt="22: originar comunicación de incidencia:Message" id="areadiagram_map_2tg5kgWGAqAkAxhO_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-weight:400;font-size:medium;font-family:Times New Roman;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Times New Roman&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:medium;&amp;quot;&amp;gt;Representa 
+      conceptualmente que un contexto cuya seguridad o situaci&amp;#243;n no pueda 
+      garantizarse no deber&amp;#225; continuar utiliz&amp;#225;ndose como acceso v&amp;#225;lido.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="221.0, 1293.0, 221.0, 1307.0, 606.0, 1307.0, 606.0, 1293.0" coords2="221.0, 1293.0, 221.0, 1307.0, 606.0, 1307.0, 606.0, 1293.0" shape="poly" alt="23: impedir uso no seguro del contexto:Message" id="areadiagram_map_psN5kgWGAqAkAxh3_default" href="Message_90N5kgWGAqAkAxh0.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="221.0, 1362.0, 221.0, 1376.0, 931.0, 1376.0, 931.0, 1362.0" coords2="221.0, 1362.0, 221.0, 1376.0, 931.0, 1376.0, 931.0, 1362.0" shape="poly" alt="24: originar comunicación de incidencia:Message" id="areadiagram_map_XhiFkgWGAqAkAxiW_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 200, 973, 250" coords2="2, 200, 973, 250" shape="rect" alt="Operand12:Interaction Operand" id="areadiagram_map_VNcEkgWGAqAkAxVh_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="9, 334, 966, 427" coords2="9, 334, 966, 427" shape="rect" alt="Operand14:Interaction Operand" id="areadiagram_map_p2DkkgWGAqAkAxW._default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="16, 652, 959, 702" coords2="16, 652, 959, 702" shape="rect" alt="Operand16:Interaction Operand" id="areadiagram_map_AYwSkgWGAqAkAxa3_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="16, 702, 959, 770" coords2="16, 702, 959, 770" shape="rect" alt="Operand17:Interaction Operand" id="areadiagram_map_24wSkgWGAqAkAxa9_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="16, 635, 959, 771" coords2="16, 635, 959, 771" shape="rect" alt="puede continuar el cierre:Combined Fragment" id="areadiagram_map_BIwSkgWGAqAkAxaz_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="9, 316, 966, 781" coords2="9, 316, 966, 781" shape="rect" alt="Usuario cancela el cierre:Combined Fragment" id="areadiagram_map_R_9kkgWGAqAkAxW6_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="9, 1028, 966, 1091" coords2="9, 1028, 966, 1091" shape="rect" alt="Operand20:Interaction Operand" id="areadiagram_map_gfZqkgWGAqAkAxfQ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="16, 1170, 959, 1220" coords2="16, 1170, 959, 1220" shape="rect" alt="Operand22:Interaction Operand" id="areadiagram_map_JvTZkgWGAqAkAxgq_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="16, 1336, 959, 1386" coords2="16, 1336, 959, 1386" shape="rect" alt="Operand22:Interaction Operand" id="areadiagram_map_thiFkgWGAqAkAxiP_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="596, 103, 604, 141" coords2="596, 103, 604, 141" shape="rect" alt="Activation:Activation" id="areadiagram_map_BzLwUgWGAqAkAxwk_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83215..83329&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83215..83329&amp;quot;&amp;gt;Tras una interrupci&amp;#243;n no controlada 
+      deber&amp;#225; determinarse posteriormente la situaci&amp;#243;n real del contexto 
+      autenticado.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83331..83364&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83331..83363&amp;quot;&amp;gt;Los Resultados posibles incluyen&amp;lt;/span&amp;gt;:
+    &amp;lt;/p&amp;gt;
+    &amp;lt;ul class=&amp;quot;disc&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; margin-left-ltr=&amp;quot;50&amp;quot; margin-right-rtl=&amp;quot;50&amp;quot; md-src-pos=&amp;quot;83366..83485&amp;quot; style=&amp;quot;margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;83366..83404&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        contexto finalizado de forma fiable;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;83405..83440&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        contexto todav&amp;#237;a v&amp;#225;lido y seguro;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;83441..83485&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        situaci&amp;#243;n no determinable de forma fiable.
+      &amp;lt;/li&amp;gt;
+    &amp;lt;/ul&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83487..83612&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83487..83612&amp;quot;&amp;gt;Una situaci&amp;#243;n no determinable podr&amp;#225; 
+      requerir impedir el uso no seguro del contexto y originar una 
+      comunicaci&amp;#243;n de incidencia.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83614..83715&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83614..83689&amp;quot;&amp;gt;El flujo completo de interrupci&amp;#243;n y 
+      recuperaci&amp;#243;n funcional se representa en&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;code md-src-pos=&amp;quot;83690..83714&amp;quot;&amp;gt;DA-001 
+      &amp;#8212; Cerrar sesi&amp;#243;n&amp;lt;/code&amp;gt;&amp;lt;span md-src-pos=&amp;quot;83714..83715&amp;quot;&amp;gt;.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="53, 1555, 670, 1720" coords2="53, 1555, 670, 1720" shape="rect" alt="Tras una interrupción no controlada deberá determinarse posteriormente la situación real del contexto autenticado.
+Los Resultados posibles incluyen:
+contexto finalizado de forma fiable;
+contexto todavía válido y seguro;
+situación no determinable de forma fiable.
+Una situación no determinable podrá requerir impedir el uso no seguro del contexto y originar una comunicación de incidencia.
+El flujo completo de interrupción y recuperación funcional se representa en DA-001 — Cerrar sesión.:Note" id="areadiagram_map_oaLlkgWGAqAkAxji_default" href="NOTE_oaLlkgWGAqAkAxjj.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;82409..82478&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;82409..82478&amp;quot;&amp;gt;El cierre no voluntario no requiere una 
+      solicitud previa del Usuario.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;82480..82647&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;82480..82495&amp;quot;&amp;gt;Cuando proceda,&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;82496..82573&amp;quot;&amp;gt;reutiliza 
+      conceptualmente las responsabilidades de finalizaci&amp;#243;n del contexto,&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;82574..82647&amp;quot;&amp;gt;trazabilidad 
+      y tratamiento de incidencias representadas en este diagrama.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;82649..82758&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;82649..82758&amp;quot;&amp;gt;La coordinaci&amp;#243;n con operaciones 
+      pendientes depender&amp;#225; de si resulta posible solicitar una decisi&amp;#243;n al 
+      Usuario.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;82760..82845&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;82760..82819&amp;quot;&amp;gt;El flujo completo del cierre no 
+      voluntario se representa en&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;code md-src-pos=&amp;quot;82820..82844&amp;quot;&amp;gt;DA-001 
+      &amp;#8212; Cerrar sesi&amp;#243;n&amp;lt;/code&amp;gt;&amp;lt;span md-src-pos=&amp;quot;82844..82845&amp;quot;&amp;gt;.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="53, 1443, 695, 1540" coords2="53, 1443, 695, 1540" shape="rect" alt="El cierre no voluntario no requiere una solicitud previa del Usuario.
+Cuando proceda, reutiliza conceptualmente las responsabilidades de finalización del contexto, trazabilidad y tratamiento de incidencias representadas en este diagrama.
+La coordinación con operaciones pendientes dependerá de si resulta posible solicitar una decisión al Usuario.
+El flujo completo del cierre no voluntario se representa en DA-001 — Cerrar sesión.:Note" id="areadiagram_map_t8slkgWGAqAkAxi2_default" href="NOTE_t8slkgWGAqAkAxi3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="596, 821, 604, 897" coords2="596, 821, 604, 897" shape="rect" alt="Activation:Activation" id="areadiagram_map_Wl8TkgWGAqAkAxol_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="921, 1369, 929, 1381" coords2="921, 1369, 929, 1381" shape="rect" alt="Activation:Activation" id="areadiagram_map_fZiFkgWGAqAkAxis_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="596, 1300, 604, 1312" coords2="596, 1300, 604, 1312" shape="rect" alt="Activation:Activation" id="areadiagram_map_x0N5kgWGAqAkAxhy_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="921, 1200, 929, 1212" coords2="921, 1200, 929, 1212" shape="rect" alt="Activation:Activation" id="areadiagram_map_T1g5kgWGAqAkAxhJ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="758, 960, 766, 1002" coords2="758, 960, 766, 1002" shape="rect" alt="Activation:Activation" id="areadiagram_map_X67KkgWGAqAkAxd8_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="410, 585, 418, 627" coords2="410, 585, 418, 627" shape="rect" alt="Activation:Activation" id="areadiagram_map_kXz0kgWGAqAkAxZp_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="410, 468, 418, 510" coords2="410, 468, 418, 510" shape="rect" alt="Activation:Activation" id="areadiagram_map_lpA0kgWGAqAkAxYb_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="16, 1152, 959, 1220" coords2="16, 1152, 959, 1220" shape="rect" alt="incidencia requiere intervención:Combined Fragment" id="areadiagram_map_EPTZkgWGAqAkAxgm_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="9, 1010, 966, 1232" coords2="9, 1010, 966, 1232" shape="rect" alt="trazabilidad registrada:Combined Fragment" id="areadiagram_map_1PZqkgWGAqAkAxfM_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="16, 1318, 959, 1386" coords2="16, 1318, 959, 1386" shape="rect" alt="incidencia requiere intervención:Combined Fragment" id="areadiagram_map_.hiFkgWGAqAkAxiK_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;h2 font-style=&amp;quot;normal&amp;quot; id=&amp;quot;38-notas-uml&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83609..83625&amp;quot; style=&amp;quot;margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:large;font-family:Times New Roman;margin-bottom:10;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;font size=&amp;quot;12px&amp;quot; style=&amp;quot;font-size:12px;&amp;quot;&amp;gt;Notas&amp;lt;/font&amp;gt;
+    &amp;lt;/h2&amp;gt;
+    &amp;lt;h3 font-style=&amp;quot;normal&amp;quot; id=&amp;quot;381-nota-sobre-operaciones-pendientes&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83627..83670&amp;quot; style=&amp;quot;margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Nota sobre operaciones 
+      pendientes &amp;lt;/font&amp;gt;
+    &amp;lt;/h3&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83672..83683&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83672..83682&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Asociada 
+      a&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83685..83715&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;code md-src-pos=&amp;quot;83685..83715&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Operaci&amp;#243;n 
+      funcional afectada&amp;lt;/font&amp;gt;&amp;lt;/code&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83717..83727&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83717..83726&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Contenido&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: 
+      &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83729..83826&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83729..83826&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Las 
+      alternativas permitidas dependen de la fuente funcional responsable de 
+      la operaci&amp;#243;n afectada.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83828..83937&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83828..83861&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Cerrar 
+      sesi&amp;#243;n no implica guardar,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;83862..83872&amp;quot;&amp;gt;confirmar,&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;83873..83882&amp;quot;&amp;gt;cancelar,&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;83883..83937&amp;quot;&amp;gt;revertir 
+      ni abandonar autom&amp;#225;ticamente dicha operaci&amp;#243;n.&amp;lt;/span&amp;gt;&amp;nbsp;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;h3 font-style=&amp;quot;normal&amp;quot; id=&amp;quot;382-nota-sobre-contexto-autenticado&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83939..83980&amp;quot; style=&amp;quot;margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Nota sobre contexto 
+      autenticado &amp;lt;/font&amp;gt;
+    &amp;lt;/h3&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83982..83993&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;83982..83992&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Asociada 
+      a&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;83995..84017&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;code md-src-pos=&amp;quot;83995..84017&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Contexto 
+      autenticado&amp;lt;/font&amp;gt;&amp;lt;/code&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84019..84029&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84019..84028&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Contenido&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: 
+      &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84031..84122&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84031..84122&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Solicitar 
+      la finalizaci&amp;#243;n no implica que el contexto haya quedado efectivamente 
+      finalizado.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84124..84166&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84124..84166&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;El 
+      Resultado depende de su situaci&amp;#243;n real.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;h3 font-style=&amp;quot;normal&amp;quot; id=&amp;quot;383-nota-sobre-trazabilidad&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84168..84201&amp;quot; style=&amp;quot;margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Nota sobre trazabilidad &amp;lt;/font&amp;gt;
+    &amp;lt;/h3&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84203..84214&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84203..84213&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Asociada 
+      a&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84216..84230&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;code md-src-pos=&amp;quot;84216..84230&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Trazabilidad&amp;lt;/font&amp;gt;&amp;lt;/code&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84232..84242&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84232..84241&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Contenido&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: 
+      &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84244..84341&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84244..84341&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Un 
+      fallo de trazabilidad posterior a la finalizaci&amp;#243;n efectiva del contexto 
+      no reactiva la sesi&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;h3 font-style=&amp;quot;normal&amp;quot; id=&amp;quot;384-nota-sobre-comunicación&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84343..84376&amp;quot; style=&amp;quot;margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Nota sobre comunicaci&amp;#243;n &amp;lt;/font&amp;gt;
+    &amp;lt;/h3&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84378..84389&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84378..84388&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Asociada 
+      a&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84391..84420&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;code md-src-pos=&amp;quot;84391..84420&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Comunicaci&amp;#243;n 
+      de incidencias&amp;lt;/font&amp;gt;&amp;lt;/code&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84422..84432&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84422..84431&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;Contenido&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;: 
+      &amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;84434..84569&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;84434..84569&amp;quot;&amp;gt;&amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;La 
+      comunicaci&amp;#243;n de una incidencia no modifica por s&amp;#237; misma el estado real 
+      del contexto ni implica que la incidencia haya sido resuelta.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="53, 1735, 619, 2143" coords2="53, 1735, 619, 2143" shape="rect" alt="Notas
+Nota sobre operaciones pendientes 
+Asociada a: 
+Operación funcional afectada
+Contenido: 
+Las alternativas permitidas dependen de la fuente funcional responsable de la operación afectada.
+Cerrar sesión no implica guardar, confirmar, cancelar, revertir ni abandonar automáticamente dicha operación. 
+Nota sobre contexto autenticado 
+Asociada a: 
+Contexto autenticado
+Contenido: 
+Solicitar la finalización no implica que el contexto haya quedado efectivamente finalizado.
+El Resultado depende de su situación real.
+Nota sobre trazabilidad 
+Asociada a: 
+Trazabilidad
+Contenido: 
+Un fallo de trazabilidad posterior a la finalización efectiva del contexto no reactiva la sesión.
+Nota sobre comunicación 
+Asociada a: 
+Comunicación de incidencias
+Contenido: 
+La comunicación de una incidencia no modifica por sí misma el estado real del contexto ni implica que la incidencia haya sido resuelta.:Note" id="areadiagram_map_aMsPkgWGAqAkAxvi_default" href="NOTE_aMsPkgWGAqAkAxvj.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="2, 926, 973, 1248" coords2="2, 926, 973, 1248" shape="rect" alt="Operand18:Interaction Operand" id="areadiagram_map_0eeKkgWGAqAkAxdd_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 1248, 973, 1397" coords2="2, 1248, 973, 1397" shape="rect" alt="Operand19:Interaction Operand" id="areadiagram_map_V.eKkgWGAqAkAxdj_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 908, 973, 1397" coords2="2, 908, 973, 1397" shape="rect" alt="contexto finalizado de forma fiable:Combined Fragment" id="areadiagram_map_xOeKkgWGAqAkAxdZ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="9, 427, 966, 781" coords2="9, 427, 966, 781" shape="rect" alt="Operand15:Interaction Operand" id="areadiagram_map_rwjkkgWGAqAkAxXE_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 250, 973, 791" coords2="2, 250, 973, 791" shape="rect" alt="Operand13:Interaction Operand" id="areadiagram_map_YdcEkgWGAqAkAxVn_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="9, 1091, 966, 1232" coords2="9, 1091, 966, 1232" shape="rect" alt="Operand21:Interaction Operand" id="areadiagram_map_u_ZqkgWGAqAkAxfW_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="223, 75, 231, 1408" coords2="223, 75, 231, 1408" shape="rect" alt="Activation:Activation" id="areadiagram_map_HM3YkgWGAqAkAxTq_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75729..75875&amp;quot;&amp;gt;Representa la responsabilidad encargada 
+      de originar o gestionar una comunicaci&amp;#243;n cuando una incidencia del 
+      cierre requiera intervenci&amp;#243;n posterior.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;75877..75911&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75877..75911&amp;quot;&amp;gt;Su participaci&amp;#243;n ser&amp;#225; excepcional.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;75913..75926&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75913..75925&amp;quot;&amp;gt;No determina&amp;lt;/span&amp;gt;:
+    &amp;lt;/p&amp;gt;
+    &amp;lt;ul class=&amp;quot;disc&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; margin-left-ltr=&amp;quot;50&amp;quot; margin-right-rtl=&amp;quot;50&amp;quot; md-src-pos=&amp;quot;75928..76031&amp;quot; style=&amp;quot;margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75928..75936&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        canal;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75937..75960&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        destinatario t&amp;#233;cnico;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75961..75973&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        plantilla;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75974..75986&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        prioridad;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75987..75998&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        servicio;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75999..76031&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        ni tecnolog&amp;#237;a de comunicaci&amp;#243;n.
+      &amp;lt;/li&amp;gt;
+    &amp;lt;/ul&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;nbsp;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="880, 2, 970, 37" coords2="880, 2, 970, 37" shape="rect" alt="Comunicación de incidencias:Lifeline" id="areadiagram_map_8AwQkgWGAqAkAxRp_default" href="InteractionLifeLine_8AwQkgWGAqAkAxRq.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;75269..75368&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75269..75368&amp;quot;&amp;gt;Representa la responsabilidad encargada 
+      de conservar la trazabilidad aplicable al cierre de sesi&amp;#243;n.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;75370..75455&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75370..75455&amp;quot;&amp;gt;Su Resultado deber&amp;#225; mantenerse 
+      diferenciado del estado real del contexto autenticado.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;75457..75537&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75457..75537&amp;quot;&amp;gt;Un fallo de trazabilidad posterior a un 
+      cierre efectivo no reactiva el contexto.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;75539..75612&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75539..75599&amp;quot;&amp;gt;No representa necesariamente una clase o 
+      servicio denominado&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;code md-src-pos=&amp;quot;75600..75611&amp;quot;&amp;gt;Auditoria&amp;lt;/code&amp;gt;&amp;lt;span md-src-pos=&amp;quot;75611..75612&amp;quot;&amp;gt;.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="722, 2, 802, 37" coords2="722, 2, 802, 37" shape="rect" alt="Trazabilidad:Lifeline" id="areadiagram_map_TFrgkgWGAqAkAxRB_default" href="InteractionLifeLine_TFrgkgWGAqAkAxRC.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;74816..74933&amp;quot;&amp;gt;Representa el contexto de acceso cuya 
+      situaci&amp;#243;n debe determinarse y cuya validez debe finalizarse cuando 
+      corresponda.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;74935..74955&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;74935..74954&amp;quot;&amp;gt;Permite diferenciar&amp;lt;/span&amp;gt;:
+    &amp;lt;/p&amp;gt;
+    &amp;lt;ul class=&amp;quot;disc&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; margin-left-ltr=&amp;quot;50&amp;quot; margin-right-rtl=&amp;quot;50&amp;quot; md-src-pos=&amp;quot;74957..75024&amp;quot; style=&amp;quot;margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;74957..74985&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        solicitar la finalizaci&amp;#243;n;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;74986..75024&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        de haberla conseguido efectivamente.
+      &amp;lt;/li&amp;gt;
+    &amp;lt;/ul&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;75026..75055&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;75026..75054&amp;quot;&amp;gt;No representa necesariamente&amp;lt;/span&amp;gt;:
+    &amp;lt;/p&amp;gt;
+    &amp;lt;ul class=&amp;quot;disc&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; margin-left-ltr=&amp;quot;50&amp;quot; margin-right-rtl=&amp;quot;50&amp;quot; md-src-pos=&amp;quot;75057..75167&amp;quot; style=&amp;quot;margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75057..75065&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        token;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75066..75075&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        cookie;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75076..75090&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        sesi&amp;#243;n HTTP;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75091..75114&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        registro persistente;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75115..75134&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        objeto de sesi&amp;#243;n;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;75135..75167&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        ni mecanismo t&amp;#233;cnico concreto.
+      &amp;lt;/li&amp;gt;
+    &amp;lt;/ul&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;nbsp;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="538, 2, 662, 37" coords2="538, 2, 662, 37" shape="rect" alt="Contexto autenticado:Lifeline" id="areadiagram_map_FprgkgWGAqAkAxQ7_default" href="InteractionLifeLine_FprgkgWGAqAkAxQ8.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;74348..74480&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;74348..74480&amp;quot;&amp;gt;Representa la responsabilidad 
+      correspondiente a una operaci&amp;#243;n en curso o actuaci&amp;#243;n pendiente que pueda 
+      verse afectada por el cierre.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;74482..74588&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;74482..74588&amp;quot;&amp;gt;Determina qu&amp;#233; tratamientos est&amp;#225;n 
+      realmente permitidos y aplica el tratamiento seleccionado cuando proceda.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;74590..74662&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;74590..74662&amp;quot;&amp;gt;No representa una clase gen&amp;#233;rica 
+      obligatoria para todas las operaciones.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;74664..74718&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;74664..74718&amp;quot;&amp;gt;Cerrar sesi&amp;#243;n no absorbe su 
+      responsabilidad funcional.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="332, 2, 496, 37" coords2="332, 2, 496, 37" shape="rect" alt="Operación funcional afectada:Lifeline" id="areadiagram_map_v7BgkgWGAqAkAxQt_default" href="InteractionLifeLine_v7BgkgWGAqAkAxQu.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;73657..73762&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;73657..73762&amp;quot;&amp;gt;Representa la responsabilidad conceptual 
+      encargada de coordinar la finalizaci&amp;#243;n del contexto autenticado.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;73764..73858&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;73764..73857&amp;quot;&amp;gt;Recibe la solicitud voluntaria o la 
+      necesidad de cierre originada por otras causas y coordina&amp;lt;/span&amp;gt;:
+    &amp;lt;/p&amp;gt;
+    &amp;lt;ul class=&amp;quot;disc&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; margin-left-ltr=&amp;quot;50&amp;quot; margin-right-rtl=&amp;quot;50&amp;quot; md-src-pos=&amp;quot;73860..74142&amp;quot; style=&amp;quot;margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73860..73898&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        determinaci&amp;#243;n del contexto afectado;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73899..73940&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        comprobaci&amp;#243;n de operaciones pendientes;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73941..73995&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        coordinaci&amp;#243;n con la operaci&amp;#243;n funcional responsable;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73996..74024&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        finalizaci&amp;#243;n del contexto;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;74025..74053&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        comprobaci&amp;#243;n de su estado;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;74054..74082&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        solicitud de trazabilidad;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;74083..74110&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        informaci&amp;#243;n al&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;code md-src-pos=&amp;quot;74100..74109&amp;quot;&amp;gt;Usuario&amp;lt;/code&amp;gt;;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;74111..74142&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        y tratamiento de incidencias.
+      &amp;lt;/li&amp;gt;
+    &amp;lt;/ul&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;74144..74232&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;74144..74168&amp;quot;&amp;gt;No representa una clase,&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;74169..74178&amp;quot;&amp;gt;servicio,&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;74179..74191&amp;quot;&amp;gt;controlador,&amp;lt;/span&amp;gt;&amp;lt;span&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span md-src-pos=&amp;quot;74192..74232&amp;quot;&amp;gt;componente 
+      ni elemento t&amp;#233;cnico concreto.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;nbsp;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="174, 2, 281, 37" coords2="174, 2, 281, 37" shape="rect" alt="Gestión del cierre:Lifeline" id="areadiagram_map_f2mgkgWGAqAkAxQg_default" href="InteractionLifeLine_f2mgkgWGAqAkAxQh.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;73128..73221&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;73128..73221&amp;quot;&amp;gt;Representa al actor autenticado que 
+      solicita voluntariamente finalizar su contexto de acceso.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;73223..73261&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;73223..73260&amp;quot;&amp;gt;Durante el recorrido voluntario puede&amp;lt;/span&amp;gt;:
+    &amp;lt;/p&amp;gt;
+    &amp;lt;ul class=&amp;quot;disc&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; margin-left-ltr=&amp;quot;50&amp;quot; margin-right-rtl=&amp;quot;50&amp;quot; md-src-pos=&amp;quot;73263..73455&amp;quot; style=&amp;quot;margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73263..73285&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        solicitar el cierre;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73286..73309&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        recibir advertencias;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73310..73342&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        decidir si cancela o contin&amp;#250;a;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73343..73411&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        seleccionar un tratamiento permitido para una operaci&amp;#243;n pendiente;
+      &amp;lt;/li&amp;gt;
+      &amp;lt;li md-src-pos=&amp;quot;73412..73455&amp;quot; style=&amp;quot;margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;&amp;quot;&amp;gt;
+        y recibir informaci&amp;#243;n sobre el Resultado.
+      &amp;lt;/li&amp;gt;
+    &amp;lt;/ul&amp;gt;
+    &amp;lt;p font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;73457..73548&amp;quot; style=&amp;quot;margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;
+      &amp;lt;span md-src-pos=&amp;quot;73457..73548&amp;quot;&amp;gt;No representa un Rol concreto ni implica 
+      ninguna responsabilidad administrativa espec&amp;#237;fica.&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;nbsp;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="30, 2, 90, 37" coords2="30, 2, 90, 37" shape="rect" alt="Usuario:Actor" id="areadiagram_map_LNEAkgWGAqAkAxPr_default" href="InteractionActor_LNEAkgWGAqAkAxPs.html" onmouseover="storeReferenceAndSubdiagramInfos('diagram','30, 2, 90, 37',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('UseCaseDiagram_BFOSlwWGAqAkAz0g.html?shapeid=5UjSlwWGAqAkAz1Q/Usuario/Actor'),new Array()),hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="2, 182, 973, 791" coords2="2, 182, 973, 791" shape="rect" alt="sin operaciones pendientes:Combined Fragment" id="areadiagram_map_W1cEkgWGAqAkAxVd_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_LNEAkgWGAqAkAxPr_default_transitor_indicator" onmouseover="storeReferenceAndSubdiagramInfos('diagram','30, 2, 90, 37',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('UseCaseDiagram_BFOSlwWGAqAkAz0g.html?shapeid=5UjSlwWGAqAkAz1Q/Usuario/Actor'),new Array())">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Gi3YkgWGAqAkAxTv_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_3084kgWGAqAkAxUN_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_uur4kgWGAqAkAxU8_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Mu_EkgWGAqAkAxWF_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_DNaUkgWGAqAkAxXj_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_adZUkgWGAqAkAxX6_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_s5A0kgWGAqAkAxYg_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Nfz0kgWGAqAkAxZu_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_lZlSkgWGAqAkAxbL_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_rQ1ykgWGAqAkAxcQ_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_AnoKkgWGAqAkAxcs_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_um7KkgWGAqAkAxeB_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_ed_pkgWGAqAkAxfw_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_psN5kgWGAqAkAxh3_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_oaLlkgWGAqAkAxji_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_t8slkgWGAqAkAxi2_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_aMsPkgWGAqAkAxvi_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_8AwQkgWGAqAkAxRp_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_TFrgkgWGAqAkAxRB_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_FprgkgWGAqAkAxQ7_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_v7BgkgWGAqAkAxQt_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_f2mgkgWGAqAkAxQg_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_LNEAkgWGAqAkAxPr_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0">
+			<tr>
+				<td>
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p font-style="normal" letter-spacing="normal" md-src-pos="71740..71855" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="71740..71855">Representa conceptualmente las 
+      interacciones necesarias para finalizar de forma controlada un contexto 
+      autenticado.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="71857..72145" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="71857..71911">El diagrama muestra la solicitud 
+      voluntaria de cierre,</span><span>&nbsp;</span><span md-src-pos="71912..71982">la 
+      coordinaci&#243;n con operaciones funcionales pendientes cuando existan,</span><span>&nbsp;</span><span md-src-pos="71983..72017">la 
+      posible cancelaci&#243;n del cierre,</span><span>&nbsp;</span><span md-src-pos="72018..72074">la 
+      finalizaci&#243;n y comprobaci&#243;n del contexto autenticado,</span><span>&nbsp;</span><span md-src-pos="72075..72145">la 
+      trazabilidad del cierre y el tratamiento de incidencias relevantes.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="72147..72305" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="72147..72305">Tambi&#233;n representa de forma resumida los 
+      cierres no voluntarios y la determinaci&#243;n posterior de la situaci&#243;n del 
+      contexto tras una interrupci&#243;n no controlada.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="72307..72469" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="72307..72359">El cierre de sesi&#243;n no implica por s&#237; 
+      mismo guardar,</span><span>&nbsp;</span><span md-src-pos="72360..72370">confirmar,</span><span>&nbsp;</span><span md-src-pos="72371..72380">cancelar,</span><span>&nbsp;</span><span md-src-pos="72381..72390">revertir,</span><span>&nbsp;</span><span md-src-pos="72391..72469">abandonar 
+      ni sincronizar autom&#225;ticamente operaciones o informaci&#243;n pendientes.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="72471..72685" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="72471..72552">El diagrama pertenece al nivel 
+      conceptual o de an&#225;lisis y no determina servicios,</span><span>&nbsp;</span><span md-src-pos="72553..72567">controladores,</span><span>&nbsp;</span><span md-src-pos="72568..72598">mecanismos 
+      t&#233;cnicos de sesi&#243;n,</span><span>&nbsp;</span><span md-src-pos="72599..72612">persistencia,</span><span>&nbsp;</span><span md-src-pos="72613..72628">sincronizaci&#243;n,</span><span>&nbsp;</span><span md-src-pos="72629..72685">recuperaci&#243;n 
+      ni tecnolog&#237;as concretas de implementaci&#243;n.</span>
+    </p>
+  </body></span>				</td>
+			</tr>
+		</table>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Nombre</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_VNcEkgWGAqAkAxVi.html" class="ItemLink">Operand12 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_p2DkkgWGAqAkAxW_.html" class="ItemLink">Operand14 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_AYwSkgWGAqAkAxa4.html" class="ItemLink">Operand16 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_24wSkgWGAqAkAxa_.html" class="ItemLink">Operand17 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CombinedFragmentAlt.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CombinedFragmentAlt.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="CombinedFragment_BIwSkgWGAqAkAxa0.html" class="ItemLink">puede continuar el cierre : Combined Fragment</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CombinedFragmentAlt.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CombinedFragmentAlt.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="CombinedFragment_R_9kkgWGAqAkAxW7.html" class="ItemLink">Usuario cancela el cierre : Combined Fragment</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_gfZqkgWGAqAkAxfR.html" class="ItemLink">Operand20 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_JvTZkgWGAqAkAxgr.html" class="ItemLink">Operand22 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_thiFkgWGAqAkAxiR.html" class="ItemLink">Operand22 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_azLwUgWGAqAkAxwi.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Note.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Note.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="NOTE_oaLlkgWGAqAkAxjj.html" class="ItemLink">N/A : Nota</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83215..83329" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83215..83329">Tras una interrupci&#243;n no controlada 
+      deber&#225; determinarse posteriormente la situaci&#243;n real del contexto 
+      autenticado.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83331..83364" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83331..83363">Los Resultados posibles incluyen</span>:
+    </p>
+    <ul class="disc" font-style="normal" letter-spacing="normal" margin-left-ltr="50" margin-right-rtl="50" md-src-pos="83366..83485" style="margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <li md-src-pos="83366..83404" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        contexto finalizado de forma fiable;
+      </li>
+      <li md-src-pos="83405..83440" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        contexto todav&#237;a v&#225;lido y seguro;
+      </li>
+      <li md-src-pos="83441..83485" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        situaci&#243;n no determinable de forma fiable.
+      </li>
+    </ul>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83487..83612" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83487..83612">Una situaci&#243;n no determinable podr&#225; 
+      requerir impedir el uso no seguro del contexto y originar una 
+      comunicaci&#243;n de incidencia.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83614..83715" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83614..83689">El flujo completo de interrupci&#243;n y 
+      recuperaci&#243;n funcional se representa en</span><span>&nbsp;</span><code md-src-pos="83690..83714">DA-001 
+      &#8212; Cerrar sesi&#243;n</code><span md-src-pos="83714..83715">.</span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Note.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Note.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="NOTE_t8slkgWGAqAkAxi3.html" class="ItemLink">N/A : Nota</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p font-style="normal" letter-spacing="normal" md-src-pos="82409..82478" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="82409..82478">El cierre no voluntario no requiere una 
+      solicitud previa del Usuario.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="82480..82647" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="82480..82495">Cuando proceda,</span><span>&nbsp;</span><span md-src-pos="82496..82573">reutiliza 
+      conceptualmente las responsabilidades de finalizaci&#243;n del contexto,</span><span>&nbsp;</span><span md-src-pos="82574..82647">trazabilidad 
+      y tratamiento de incidencias representadas en este diagrama.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="82649..82758" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="82649..82758">La coordinaci&#243;n con operaciones 
+      pendientes depender&#225; de si resulta posible solicitar una decisi&#243;n al 
+      Usuario.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="82760..82845" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="82760..82819">El flujo completo del cierre no 
+      voluntario se representa en</span><span>&nbsp;</span><code md-src-pos="82820..82844">DA-001 
+      &#8212; Cerrar sesi&#243;n</code><span md-src-pos="82844..82845">.</span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_ql8TkgWGAqAkAxoj.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_bZiFkgWGAqAkAxiq.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_u0N5kgWGAqAkAxhw.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_91g5kgWGAqAkAxhH.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_r67KkgWGAqAkAxd6.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_oXz0kgWGAqAkAxZn.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_ppA0kgWGAqAkAxYZ.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CombinedFragmentAlt.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CombinedFragmentAlt.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="CombinedFragment_EPTZkgWGAqAkAxgn.html" class="ItemLink">incidencia requiere intervención : Combined Fragment</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CombinedFragmentAlt.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CombinedFragmentAlt.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="CombinedFragment_1PZqkgWGAqAkAxfN.html" class="ItemLink">trazabilidad registrada : Combined Fragment</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CombinedFragmentAlt.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CombinedFragmentAlt.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="CombinedFragment_BhiFkgWGAqAkAxiM.html" class="ItemLink">incidencia requiere intervención : Combined Fragment</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Note.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Note.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="NOTE_aMsPkgWGAqAkAxvj.html" class="ItemLink">N/A : Nota</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <h2 font-style="normal" id="38-notas-uml" letter-spacing="normal" md-src-pos="83609..83625" style="margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:large;font-family:Times New Roman;margin-bottom:10;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <font size="12px" style="font-size:12px;">Notas</font>
+    </h2>
+    <h3 font-style="normal" id="381-nota-sobre-operaciones-pendientes" letter-spacing="normal" md-src-pos="83627..83670" style="margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <font size="10px" style="font-size:10px;">Nota sobre operaciones 
+      pendientes </font>
+    </h3>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83672..83683" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83672..83682"><font size="10px" style="font-size:10px;">Asociada 
+      a</font></span><font size="10px" style="font-size:10px;">: </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83685..83715" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <code md-src-pos="83685..83715"><font size="10px" style="font-size:10px;">Operaci&#243;n 
+      funcional afectada</font></code>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83717..83727" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83717..83726"><font size="10px" style="font-size:10px;">Contenido</font></span><font size="10px" style="font-size:10px;">: 
+      </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83729..83826" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83729..83826"><font size="10px" style="font-size:10px;">Las 
+      alternativas permitidas dependen de la fuente funcional responsable de 
+      la operaci&#243;n afectada.</font></span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83828..83937" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83828..83861"><font size="10px" style="font-size:10px;">Cerrar 
+      sesi&#243;n no implica guardar,</font></span><font size="10px" style="font-size:10px;"><span>&nbsp;</span><span md-src-pos="83862..83872">confirmar,</span><span>&nbsp;</span><span md-src-pos="83873..83882">cancelar,</span><span>&nbsp;</span><span md-src-pos="83883..83937">revertir 
+      ni abandonar autom&#225;ticamente dicha operaci&#243;n.</span>&nbsp;</font>
+    </p>
+    <h3 font-style="normal" id="382-nota-sobre-contexto-autenticado" letter-spacing="normal" md-src-pos="83939..83980" style="margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <font size="10px" style="font-size:10px;">Nota sobre contexto 
+      autenticado </font>
+    </h3>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83982..83993" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="83982..83992"><font size="10px" style="font-size:10px;">Asociada 
+      a</font></span><font size="10px" style="font-size:10px;">: </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="83995..84017" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <code md-src-pos="83995..84017"><font size="10px" style="font-size:10px;">Contexto 
+      autenticado</font></code>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84019..84029" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84019..84028"><font size="10px" style="font-size:10px;">Contenido</font></span><font size="10px" style="font-size:10px;">: 
+      </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84031..84122" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84031..84122"><font size="10px" style="font-size:10px;">Solicitar 
+      la finalizaci&#243;n no implica que el contexto haya quedado efectivamente 
+      finalizado.</font></span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84124..84166" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84124..84166"><font size="10px" style="font-size:10px;">El 
+      Resultado depende de su situaci&#243;n real.</font></span>
+    </p>
+    <h3 font-style="normal" id="383-nota-sobre-trazabilidad" letter-spacing="normal" md-src-pos="84168..84201" style="margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <font size="10px" style="font-size:10px;">Nota sobre trazabilidad </font>
+    </h3>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84203..84214" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84203..84213"><font size="10px" style="font-size:10px;">Asociada 
+      a</font></span><font size="10px" style="font-size:10px;">: </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84216..84230" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <code md-src-pos="84216..84230"><font size="10px" style="font-size:10px;">Trazabilidad</font></code>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84232..84242" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84232..84241"><font size="10px" style="font-size:10px;">Contenido</font></span><font size="10px" style="font-size:10px;">: 
+      </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84244..84341" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84244..84341"><font size="10px" style="font-size:10px;">Un 
+      fallo de trazabilidad posterior a la finalizaci&#243;n efectiva del contexto 
+      no reactiva la sesi&#243;n.</font></span>
+    </p>
+    <h3 font-style="normal" id="384-nota-sobre-comunicación" letter-spacing="normal" md-src-pos="84343..84376" style="margin-top:10;color:rgb(0, 0, 0);font-weight:bold;font-size:medium;font-family:Times New Roman;margin-bottom:10;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <font size="10px" style="font-size:10px;">Nota sobre comunicaci&#243;n </font>
+    </h3>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84378..84389" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84378..84388"><font size="10px" style="font-size:10px;">Asociada 
+      a</font></span><font size="10px" style="font-size:10px;">: </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84391..84420" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <code md-src-pos="84391..84420"><font size="10px" style="font-size:10px;">Comunicaci&#243;n 
+      de incidencias</font></code>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84422..84432" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84422..84431"><font size="10px" style="font-size:10px;">Contenido</font></span><font size="10px" style="font-size:10px;">: 
+      </font>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="84434..84569" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="84434..84569"><font size="10px" style="font-size:10px;">La 
+      comunicaci&#243;n de una incidencia no modifica por s&#237; misma el estado real 
+      del contexto ni implica que la incidencia haya sido resuelta.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_0eeKkgWGAqAkAxde.html" class="ItemLink">Operand18 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_V_eKkgWGAqAkAxdk.html" class="ItemLink">Operand19 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CombinedFragmentAlt.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CombinedFragmentAlt.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="CombinedFragment_xOeKkgWGAqAkAxda.html" class="ItemLink">contexto finalizado de forma fiable : Combined Fragment</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_rwjkkgWGAqAkAxXF.html" class="ItemLink">Operand15 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_YdcEkgWGAqAkAxVo.html" class="ItemLink">Operand13 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InteractionOperand.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InteractionOperand.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionOperand_u_ZqkgWGAqAkAxfX.html" class="ItemLink">Operand21 : Interaction Operand</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Activation.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Activation.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Activation_LM3YkgWGAqAkAxTo.html" class="ItemLink">Activation : Activation</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/LifeLine.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/LifeLine.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionLifeLine_8AwQkgWGAqAkAxRq.html" class="ItemLink">Comunicación de incidencias : Lifeline</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span md-src-pos="75729..75875">Representa la responsabilidad encargada 
+      de originar o gestionar una comunicaci&#243;n cuando una incidencia del 
+      cierre requiera intervenci&#243;n posterior.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="75877..75911" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="75877..75911">Su participaci&#243;n ser&#225; excepcional.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="75913..75926" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="75913..75925">No determina</span>:
+    </p>
+    <ul class="disc" font-style="normal" letter-spacing="normal" margin-left-ltr="50" margin-right-rtl="50" md-src-pos="75928..76031" style="margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <li md-src-pos="75928..75936" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        canal;
+      </li>
+      <li md-src-pos="75937..75960" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        destinatario t&#233;cnico;
+      </li>
+      <li md-src-pos="75961..75973" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        plantilla;
+      </li>
+      <li md-src-pos="75974..75986" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        prioridad;
+      </li>
+      <li md-src-pos="75987..75998" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        servicio;
+      </li>
+      <li md-src-pos="75999..76031" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        ni tecnolog&#237;a de comunicaci&#243;n.
+      </li>
+    </ul>
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      &nbsp;
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/LifeLine.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/LifeLine.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionLifeLine_TFrgkgWGAqAkAxRC.html" class="ItemLink">Trazabilidad : Lifeline</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p font-style="normal" letter-spacing="normal" md-src-pos="75269..75368" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="75269..75368">Representa la responsabilidad encargada 
+      de conservar la trazabilidad aplicable al cierre de sesi&#243;n.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="75370..75455" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="75370..75455">Su Resultado deber&#225; mantenerse 
+      diferenciado del estado real del contexto autenticado.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="75457..75537" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="75457..75537">Un fallo de trazabilidad posterior a un 
+      cierre efectivo no reactiva el contexto.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="75539..75612" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="75539..75599">No representa necesariamente una clase o 
+      servicio denominado</span><span>&nbsp;</span><code md-src-pos="75600..75611">Auditoria</code><span md-src-pos="75611..75612">.</span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/LifeLine.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/LifeLine.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionLifeLine_FprgkgWGAqAkAxQ8.html" class="ItemLink">Contexto autenticado : Lifeline</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span md-src-pos="74816..74933">Representa el contexto de acceso cuya 
+      situaci&#243;n debe determinarse y cuya validez debe finalizarse cuando 
+      corresponda.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="74935..74955" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="74935..74954">Permite diferenciar</span>:
+    </p>
+    <ul class="disc" font-style="normal" letter-spacing="normal" margin-left-ltr="50" margin-right-rtl="50" md-src-pos="74957..75024" style="margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <li md-src-pos="74957..74985" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        solicitar la finalizaci&#243;n;
+      </li>
+      <li md-src-pos="74986..75024" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        de haberla conseguido efectivamente.
+      </li>
+    </ul>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="75026..75055" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="75026..75054">No representa necesariamente</span>:
+    </p>
+    <ul class="disc" font-style="normal" letter-spacing="normal" margin-left-ltr="50" margin-right-rtl="50" md-src-pos="75057..75167" style="margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <li md-src-pos="75057..75065" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        token;
+      </li>
+      <li md-src-pos="75066..75075" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        cookie;
+      </li>
+      <li md-src-pos="75076..75090" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        sesi&#243;n HTTP;
+      </li>
+      <li md-src-pos="75091..75114" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        registro persistente;
+      </li>
+      <li md-src-pos="75115..75134" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        objeto de sesi&#243;n;
+      </li>
+      <li md-src-pos="75135..75167" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        ni mecanismo t&#233;cnico concreto.
+      </li>
+    </ul>
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      &nbsp;
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/LifeLine.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/LifeLine.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionLifeLine_v7BgkgWGAqAkAxQu.html" class="ItemLink">Operación funcional afectada : Lifeline</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p font-style="normal" letter-spacing="normal" md-src-pos="74348..74480" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="74348..74480">Representa la responsabilidad 
+      correspondiente a una operaci&#243;n en curso o actuaci&#243;n pendiente que pueda 
+      verse afectada por el cierre.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="74482..74588" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="74482..74588">Determina qu&#233; tratamientos est&#225;n 
+      realmente permitidos y aplica el tratamiento seleccionado cuando proceda.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="74590..74662" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="74590..74662">No representa una clase gen&#233;rica 
+      obligatoria para todas las operaciones.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="74664..74718" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="74664..74718">Cerrar sesi&#243;n no absorbe su 
+      responsabilidad funcional.</span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/LifeLine.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/LifeLine.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionLifeLine_f2mgkgWGAqAkAxQh.html" class="ItemLink">Gestión del cierre : Lifeline</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p font-style="normal" letter-spacing="normal" md-src-pos="73657..73762" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="73657..73762">Representa la responsabilidad conceptual 
+      encargada de coordinar la finalizaci&#243;n del contexto autenticado.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="73764..73858" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="73764..73857">Recibe la solicitud voluntaria o la 
+      necesidad de cierre originada por otras causas y coordina</span>:
+    </p>
+    <ul class="disc" font-style="normal" letter-spacing="normal" margin-left-ltr="50" margin-right-rtl="50" md-src-pos="73860..74142" style="margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <li md-src-pos="73860..73898" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        determinaci&#243;n del contexto afectado;
+      </li>
+      <li md-src-pos="73899..73940" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        comprobaci&#243;n de operaciones pendientes;
+      </li>
+      <li md-src-pos="73941..73995" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        coordinaci&#243;n con la operaci&#243;n funcional responsable;
+      </li>
+      <li md-src-pos="73996..74024" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        finalizaci&#243;n del contexto;
+      </li>
+      <li md-src-pos="74025..74053" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        comprobaci&#243;n de su estado;
+      </li>
+      <li md-src-pos="74054..74082" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        solicitud de trazabilidad;
+      </li>
+      <li md-src-pos="74083..74110" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        informaci&#243;n al<span>&nbsp;</span><code md-src-pos="74100..74109">Usuario</code>;
+      </li>
+      <li md-src-pos="74111..74142" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        y tratamiento de incidencias.
+      </li>
+    </ul>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="74144..74232" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="74144..74168">No representa una clase,</span><span>&nbsp;</span><span md-src-pos="74169..74178">servicio,</span><span>&nbsp;</span><span md-src-pos="74179..74191">controlador,</span><span>&nbsp;</span><span md-src-pos="74192..74232">componente 
+      ni elemento t&#233;cnico concreto.</span>
+    </p>
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      &nbsp;
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Actor.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Actor.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InteractionActor_LNEAkgWGAqAkAxPs.html" class="ItemLink">Usuario : Actor</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p font-style="normal" letter-spacing="normal" md-src-pos="73128..73221" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="73128..73221">Representa al actor autenticado que 
+      solicita voluntariamente finalizar su contexto de acceso.</span>
+    </p>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="73223..73261" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="73223..73260">Durante el recorrido voluntario puede</span>:
+    </p>
+    <ul class="disc" font-style="normal" letter-spacing="normal" margin-left-ltr="50" margin-right-rtl="50" md-src-pos="73263..73455" style="margin-top:0px;color:rgb(0, 0, 0);list-style-type:disc;font-weight:400;margin-left:40pt;font-size:medium;font-family:Times New Roman;margin-bottom:0px;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <li md-src-pos="73263..73285" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        solicitar el cierre;
+      </li>
+      <li md-src-pos="73286..73309" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        recibir advertencias;
+      </li>
+      <li md-src-pos="73310..73342" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        decidir si cancela o contin&#250;a;
+      </li>
+      <li md-src-pos="73343..73411" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        seleccionar un tratamiento permitido para una operaci&#243;n pendiente;
+      </li>
+      <li md-src-pos="73412..73455" style="margin-top:0;margin-left:0;margin-right:0;margin-bottom:0;">
+        y recibir informaci&#243;n sobre el Resultado.
+      </li>
+    </ul>
+    <p font-style="normal" letter-spacing="normal" md-src-pos="73457..73548" style="margin-top:0pt;color:rgb(0, 0, 0);font-weight:400;margin-left:0pt;margin-right:0pt;font-size:medium;font-family:Times New Roman;margin-bottom:.0001pt;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">
+      <span md-src-pos="73457..73548">No representa un Rol concreto ni implica 
+      ninguna responsabilidad administrativa espec&#237;fica.</span>
+    </p>
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      &nbsp;
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/CombinedFragmentAlt.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/CombinedFragmentAlt.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="CombinedFragment_W1cEkgWGAqAkAxVe.html" class="ItemLink">sin operaciones pendientes : Combined Fragment</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		fav	</div>
+</body>
+</html>

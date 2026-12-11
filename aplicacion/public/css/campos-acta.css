@@ -1,0 +1,33 @@
+.proyecto dl {
+    display: grid;
+    grid-template-columns: minmax(9rem, 14rem) minmax(0, 1fr);
+    margin: 0 0 1.25rem;
+    border: 1px solid var(--borde);
+    border-radius: .5rem;
+    overflow: hidden;
+}
+.proyecto dt, .proyecto dd {
+    margin: 0;
+    padding: .55rem .85rem;
+    overflow-wrap: anywhere;
+}
+.proyecto dt, .proyecto label, .proyecto legend {
+    font-weight: 700;
+    color: var(--tinta);
+}
+.proyecto dt { background: #e8f0ed; }
+.proyecto dd { background: white; font-weight: 400; }
+.proyecto dt:not(:first-child), .proyecto dd:not(:nth-child(2)) { border-top: 1px solid var(--borde); }
+.proyecto label { display: block; }
+.proyecto label :is(input, textarea, select), .proyecto form > p > :is(textarea, select) {
+    display: block;
+    max-width: 100%;
+    font: inherit;
+    font-weight: 400;
+}
+.proyecto label + br, .proyecto label > br { display: none; }
+.proyecto fieldset:disabled label, .proyecto fieldset:disabled legend { color: var(--muted); }
+@media (max-width: 40rem) {
+    .proyecto dl { grid-template-columns: minmax(0, 1fr); }
+    .proyecto dd:not(:nth-child(2)) { border-top: 0; }
+}

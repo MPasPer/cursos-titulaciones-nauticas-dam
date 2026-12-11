@@ -1,0 +1,1524 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Diagrama de Actividad - DA-034 — Generar una Notificacion</title>
+	<META name="Description" content="Representa la generación de una Notificacion con controles de autorización, contexto, necesidad y admisibilidad, preparación de contenido y destinatarios, conservación individual y comunicación del resultado, diferenciando generación realizada, ausencia de necesidad e impedimento. El recorrido solicitado corresponde al Gestor autorizado en el ámbito de gestión pertinente."/>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();showDefaultDocumentationIcon('diagram','814, 1399, 834, 1419', 'areadiagram_map_3LTWGIWGAqAkA0uF_default_documentation_indicator');showDefaultDocumentationIcon('diagram','287, 1135, 467, 1175', 'areadiagram_map_OxRWGIWGAqAkA0te_default_documentation_indicator');showDefaultDocumentationIcon('diagram','287, 1047, 467, 1087', 'areadiagram_map_udiWGIWGAqAkA0sz_default_documentation_indicator');showDefaultDocumentationIcon('diagram','522, 607, 702, 647', 'areadiagram_map_LLYGGIWGAqAkA0sI_default_documentation_indicator');showDefaultDocumentationIcon('diagram','522, 519, 702, 559', 'areadiagram_map_fBD6GIWGAqAkA0rp_default_documentation_indicator');showDefaultDocumentationIcon('diagram','738, 1311, 911, 1351', 'areadiagram_map_u1oqGIWGAqAkA0qn_default_documentation_indicator');showDefaultDocumentationIcon('diagram','734, 1223, 914, 1263', 'areadiagram_map_y9NKGIWGAqAkA0p8_default_documentation_indicator');showDefaultDocumentationIcon('diagram','943, 1311, 1123, 1351', 'areadiagram_map_4w1SGIWGAqAkA0ol_default_documentation_indicator');showDefaultDocumentationIcon('diagram','943, 1223, 1123, 1263', 'areadiagram_map_zZbiGIWGAqAkA0n2_default_documentation_indicator');showDefaultDocumentationIcon('diagram','943, 1135, 1123, 1175', 'areadiagram_map_mb2iGIWGAqAkA0m8_default_documentation_indicator');showDefaultDocumentationIcon('diagram','814, 1135, 834, 1175', 'areadiagram_map_d9GCGIWGAqAkA0mR_default_documentation_indicator');showDefaultDocumentationIcon('diagram','814, 1047, 834, 1087', 'areadiagram_map_zNgCGIWGAqAkA0lU_default_documentation_indicator');showDefaultDocumentationIcon('diagram','734, 959, 914, 999', 'areadiagram_map_uaNcGIWGAqAkA0iQ_default_documentation_indicator');showDefaultDocumentationIcon('diagram','814, 871, 834, 911', 'areadiagram_map_ToccGIWGAqAkA0hd_default_documentation_indicator');showDefaultDocumentationIcon('diagram','743, 783, 905, 823', 'areadiagram_map_evAcGIWGAqAkA0g4_default_documentation_indicator');showDefaultDocumentationIcon('diagram','734, 695, 914, 735', 'areadiagram_map_01JsGIWGAqAkA0gV_default_documentation_indicator');showDefaultDocumentationIcon('diagram','734, 607, 914, 647', 'areadiagram_map_ne_MGIWGAqAkA0fl_default_documentation_indicator');showDefaultDocumentationIcon('diagram','814, 519, 834, 559', 'areadiagram_map_73hMGIWGAqAkA0e0_default_documentation_indicator');showDefaultDocumentationIcon('diagram','734, 431, 914, 471', 'areadiagram_map_EtIf6IWGAqAkA0eJ_default_documentation_indicator');showDefaultDocumentationIcon('diagram','30, 431, 210, 471', 'areadiagram_map_LU6v6IWGAqAkA0c__default_documentation_indicator');showDefaultDocumentationIcon('diagram','814, 343, 834, 383', 'areadiagram_map_DNIP6IWGAqAkA0be_default_documentation_indicator');showDefaultDocumentationIcon('diagram','734, 255, 914, 295', 'areadiagram_map_kF936IWGAqAkA0as_default_documentation_indicator');showDefaultDocumentationIcon('diagram','367, 960, 387, 1000', 'areadiagram_map_OjQX6IWGAqAkA0Zi_default_documentation_indicator');showDefaultDocumentationIcon('diagram','814, 167, 834, 207', 'areadiagram_map_0kln6IWGAqAkA0Y5_default_documentation_indicator');showDefaultDocumentationIcon('diagram','734, 79, 914, 119', 'areadiagram_map_Kryn6IWGAqAkA0Ya_default_documentation_indicator');showDefaultDocumentationIcon('diagram','30, 79, 210, 119', 'areadiagram_map_W2JH6IWGAqAkA0Xx_default_documentation_indicator');showDefaultDocumentationIcon('diagram','100, 31, 140, 51', 'areadiagram_map_pAmH6IWGAqAkA0Xa_default_documentation_indicator');showDefaultDocumentationIcon('diagram','237, 4, 1199, 19', 'areadiagram_map_jbb76IWGAqAkA0W4_default_documentation_indicator');showDefaultDocumentationIcon('diagram','4, 4, 237, 19', 'areadiagram_map_Orb76IWGAqAkA0Wy_default_documentation_indicator');"><a id="top"></a>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		fav	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+<a href="Package_uYqfEgWGAqAkAxKR.html" class="PageParentTitle">DiagramasActividad : Paquete</a>	</p>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Diagrama de Actividad - DA-034 — Generar una Notificacion		</span>
+<a onclick="javascript: showVpLink('fav.vpp://diagram/nS176IWGAqAkA0Wh', 'DA-034 &#x2014; Generar una Notificacion\nfav.vpp://diagram/nS176IWGAqAkA0Wh', 'DA-034 &#x2014; Generar una Notificacion', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|814.0|1399.0|20.0|20.0|ActivityFinalNode_3LTWGIWGAqAkA0uG.html|ActivityFinalNode_3LTWGIWGAqAkA0uG.html|3LTWGIWGAqAkA0uF" id="option3LTWGIWGAqAkA0uF">Fin : Activity Final Node</option>
+<option value="shape|287.0|1135.0|180.0|40.0|ActivityAction_OxRWGIWGAqAkA0tf.html|ActivityAction_OxRWGIWGAqAkA0tf.html|OxRWGIWGAqAkA0te" id="optionOxRWGIWGAqAkA0te">Comunicar generación no realizada : Action</option>
+<option value="shape|287.0|1047.0|180.0|40.0|ActivityAction_udiWGIWGAqAkA0s0.html|ActivityAction_udiWGIWGAqAkA0s0.html|udiWGIWGAqAkA0sz" id="optionudiWGIWGAqAkA0sz">Conservar motivo y alcance de generación impedida : Action</option>
+<option value="shape|522.0|607.0|180.0|40.0|ActivityAction_LLYGGIWGAqAkA0sJ.html|ActivityAction_LLYGGIWGAqAkA0sJ.html|LLYGGIWGAqAkA0sI" id="optionLLYGGIWGAqAkA0sI">Comunicar generación innecesaria : Action</option>
+<option value="shape|522.0|519.0|180.0|40.0|ActivityAction_fBD6GIWGAqAkA0rq.html|ActivityAction_fBD6GIWGAqAkA0rq.html|fBD6GIWGAqAkA0rp" id="optionfBD6GIWGAqAkA0rp">Conservar ausencia de necesidad de comunicación : Action</option>
+<option value="shape|738.0|1311.0|173.0|40.0|ActivityAction_u1oqGIWGAqAkA0qo.html|ActivityAction_u1oqGIWGAqAkA0qo.html|u1oqGIWGAqAkA0qn" id="optionu1oqGIWGAqAkA0qn">Comunicar Notificacion generada : Action</option>
+<option value="shape|734.0|1223.0|180.0|40.0|ActivityAction_K9NKGIWGAqAkA0p9.html|ActivityAction_K9NKGIWGAqAkA0p9.html|y9NKGIWGAqAkA0p8" id="optiony9NKGIWGAqAkA0p8">Conservar contexto y trazabilidad de generación : Action</option>
+<option value="shape|943.0|1311.0|180.0|40.0|ActivityAction_4w1SGIWGAqAkA0om.html|ActivityAction_4w1SGIWGAqAkA0om.html|4w1SGIWGAqAkA0ol" id="option4w1SGIWGAqAkA0ol">Conservar estado individual de comunicación : Action</option>
+<option value="shape|943.0|1223.0|180.0|40.0|ActivityAction_zZbiGIWGAqAkA0n3.html|ActivityAction_zZbiGIWGAqAkA0n3.html|zZbiGIWGAqAkA0n2" id="optionzZbiGIWGAqAkA0n2">Materializar contexto individual del destinatario : Action</option>
+<option value="shape|943.0|1135.0|180.0|40.0|ActivityAction_mb2iGIWGAqAkA0m9.html|ActivityAction_mb2iGIWGAqAkA0m9.html|mb2iGIWGAqAkA0m8" id="optionmb2iGIWGAqAkA0m8">Identificar siguiente destinatario validado : Action</option>
+<option value="shape|814.0|1135.0|20.0|40.0|DecisionNode_d9GCGIWGAqAkA0mS.html|DecisionNode_d9GCGIWGAqAkA0mS.html|d9GCGIWGAqAkA0mR" id="optiond9GCGIWGAqAkA0mR">¿Quedan destinatarios por materializar? : Decision Node</option>
+<option value="shape|814.0|1047.0|20.0|40.0|MergeNode_LNgCGIWGAqAkA0lV.html|MergeNode_LNgCGIWGAqAkA0lV.html|zNgCGIWGAqAkA0lU" id="optionzNgCGIWGAqAkA0lU">Reunir recorrido de materialización individual : Merge Node</option>
+<option value="shape|734.0|959.0|180.0|40.0|ActivityAction_eaNcGIWGAqAkA0iR.html|ActivityAction_eaNcGIWGAqAkA0iR.html|uaNcGIWGAqAkA0iQ" id="optionuaNcGIWGAqAkA0iQ">Generar Notificacion con contexto conservado : Action</option>
+<option value="shape|814.0|871.0|20.0|40.0|DecisionNode_ToccGIWGAqAkA0he.html|DecisionNode_ToccGIWGAqAkA0he.html|ToccGIWGAqAkA0hd" id="optionToccGIWGAqAkA0hd">¿Es admisible generar la Notificacion? : Decision Node</option>
+<option value="shape|743.0|783.0|162.0|40.0|ActivityAction_evAcGIWGAqAkA0g5.html|ActivityAction_evAcGIWGAqAkA0g5.html|evAcGIWGAqAkA0g4" id="optionevAcGIWGAqAkA0g4">Validar conjunto de generación : Action</option>
+<option value="shape|734.0|695.0|180.0|40.0|ActivityAction_01JsGIWGAqAkA0gW.html|ActivityAction_01JsGIWGAqAkA0gW.html|01JsGIWGAqAkA0gV" id="option01JsGIWGAqAkA0gV">Preparar contenido y destinatarios admisibles : Action</option>
+<option value="shape|734.0|607.0|180.0|40.0|ActivityAction_ne_MGIWGAqAkA0fm.html|ActivityAction_ne_MGIWGAqAkA0fm.html|ne_MGIWGAqAkA0fl" id="optionne_MGIWGAqAkA0fl">Resolver clasificación y plantilla aplicables : Action</option>
+<option value="shape|814.0|519.0|20.0|40.0|DecisionNode_73hMGIWGAqAkA0e1.html|DecisionNode_73hMGIWGAqAkA0e1.html|73hMGIWGAqAkA0e0" id="option73hMGIWGAqAkA0e0">¿Existe necesidad de comunicación? : Decision Node</option>
+<option value="shape|734.0|431.0|180.0|40.0|ActivityAction_EtIf6IWGAqAkA0eK.html|ActivityAction_EtIf6IWGAqAkA0eK.html|EtIf6IWGAqAkA0eJ" id="optionEtIf6IWGAqAkA0eJ">Valorar necesidad de comunicación : Action</option>
+<option value="shape|30.0|431.0|180.0|40.0|ActivityAction_LU6v6IWGAqAkA0dA.html|ActivityAction_LU6v6IWGAqAkA0dA.html|LU6v6IWGAqAkA0c_" id="optionLU6v6IWGAqAkA0c_">Precisar contenido y destinatarios propuestos : Action</option>
+<option value="shape|814.0|343.0|20.0|40.0|DecisionNode_DNIP6IWGAqAkA0bf.html|DecisionNode_DNIP6IWGAqAkA0bf.html|DNIP6IWGAqAkA0be" id="optionDNIP6IWGAqAkA0be">¿Es suficiente el contexto de generación? : Decision Node</option>
+<option value="shape|734.0|255.0|180.0|40.0|ActivityAction_kF936IWGAqAkA0at.html|ActivityAction_kF936IWGAqAkA0at.html|kF936IWGAqAkA0as" id="optionkF936IWGAqAkA0as">Recuperar contexto y reglas de generación : Action</option>
+<option value="shape|367.0|960.0|20.0|40.0|MergeNode_OjQX6IWGAqAkA0Zj.html|MergeNode_OjQX6IWGAqAkA0Zj.html|OjQX6IWGAqAkA0Zi" id="optionOjQX6IWGAqAkA0Zi">Reunir impedimentos de generación : Merge Node</option>
+<option value="shape|814.0|167.0|20.0|40.0|DecisionNode_Mkln6IWGAqAkA0Y6.html|DecisionNode_Mkln6IWGAqAkA0Y6.html|0kln6IWGAqAkA0Y5" id="option0kln6IWGAqAkA0Y5">¿Está autorizada la generación solicitada? : Decision Node</option>
+<option value="shape|734.0|79.0|180.0|40.0|ActivityAction_Kryn6IWGAqAkA0Yb.html|ActivityAction_Kryn6IWGAqAkA0Yb.html|Kryn6IWGAqAkA0Ya" id="optionKryn6IWGAqAkA0Ya">Identificar necesidad y ámbito de comunicación : Action</option>
+<option value="shape|30.0|79.0|180.0|40.0|ActivityAction_W2JH6IWGAqAkA0Xy.html|ActivityAction_W2JH6IWGAqAkA0Xy.html|W2JH6IWGAqAkA0Xx" id="optionW2JH6IWGAqAkA0Xx">Solicitar generación de Notificacion : Action</option>
+<option value="shape|100.0|31.0|40.0|20.0|InitialNode_pAmH6IWGAqAkA0Xb.html|InitialNode_pAmH6IWGAqAkA0Xb.html|pAmH6IWGAqAkA0Xa" id="optionpAmH6IWGAqAkA0Xa">Inicio : Initial Node</option>
+<option value="shape|237.0|4.0|962.0|15.0|ActivityPartition_jbb76IWGAqAkA0W5.html|ActivityPartition_jbb76IWGAqAkA0W5.html|jbb76IWGAqAkA0W4" id="optionjbb76IWGAqAkA0W4">Sistema : Activity Partition</option>
+<option value="shape|4.0|4.0|233.0|15.0|ActivityPartition_Orb76IWGAqAkA0Wz.html|ActivityPartition_Orb76IWGAqAkA0Wz.html|Orb76IWGAqAkA0Wy" id="optionOrb76IWGAqAkA0Wy">Gestor : Activity Partition</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/DA034_Generar_una_Notificacion.png" usemap="#diagram_map" class="Image" width="1205" height="1472"/>
+					<map name="diagram_map">
+<area imageId="diagram" coords="113.0, 51.0, 113.0, 79.0, 127.0, 79.0, 127.0, 51.0" coords2="113.0, 51.0, 113.0, 79.0, 127.0, 79.0, 127.0, 51.0" shape="poly" alt=":Control Flow" id="areadiagram_map_IVJH6IWGAqAkA0X4_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="210.0, 92.0, 210.0, 106.0, 734.0, 106.0, 734.0, 92.0" coords2="210.0, 92.0, 210.0, 106.0, 734.0, 106.0, 734.0, 92.0" shape="poly" alt=":Control Flow" id="areadiagram_map_RHyn6IWGAqAkA0Yh_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 119.0, 817.0, 167.0, 831.0, 167.0, 831.0, 119.0" coords2="817.0, 119.0, 817.0, 167.0, 831.0, 167.0, 831.0, 119.0" shape="poly" alt=":Control Flow" id="areadiagram_map_58ln6IWGAqAkA0ZA_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="370.0, 177.0, 370.0, 180.0, 367.0, 180.0, 367.0, 194.0, 370.0, 194.0, 370.0, 960.0, 384.0, 960.0, 384.0, 194.0, 814.0, 194.0, 814.0, 180.0, 384.0, 180.0, 384.0, 177.0" coords2="370.0, 177.0, 370.0, 180.0, 367.0, 180.0, 367.0, 194.0, 370.0, 194.0, 370.0, 960.0, 384.0, 960.0, 384.0, 194.0, 814.0, 194.0, 814.0, 180.0, 384.0, 180.0, 384.0, 177.0" shape="poly" alt=":Control Flow" id="areadiagram_map_oyMX6IWGAqAkA0aA_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 207.0, 817.0, 255.0, 831.0, 255.0, 831.0, 207.0" coords2="817.0, 207.0, 817.0, 255.0, 831.0, 255.0, 831.0, 207.0" shape="poly" alt=":Control Flow" id="areadiagram_map_md936IWGAqAkA0az_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 295.0, 817.0, 343.0, 831.0, 343.0, 831.0, 295.0" coords2="817.0, 295.0, 817.0, 343.0, 831.0, 343.0, 831.0, 295.0" shape="poly" alt=":Control Flow" id="areadiagram_map_BPIP6IWGAqAkA0bl_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="370.0, 353.0, 370.0, 356.0, 367.0, 356.0, 367.0, 370.0, 370.0, 370.0, 370.0, 960.0, 384.0, 960.0, 384.0, 370.0, 814.0, 370.0, 814.0, 356.0, 384.0, 356.0, 384.0, 353.0" coords2="370.0, 353.0, 370.0, 356.0, 367.0, 356.0, 367.0, 370.0, 370.0, 370.0, 370.0, 960.0, 384.0, 960.0, 384.0, 370.0, 814.0, 370.0, 814.0, 356.0, 384.0, 356.0, 384.0, 353.0" shape="poly" alt=":Control Flow" id="areadiagram_map_j9qP6IWGAqAkA0ca_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="113.0, 383.0, 113.0, 386.0, 110.0, 386.0, 110.0, 400.0, 113.0, 400.0, 113.0, 431.0, 127.0, 431.0, 127.0, 400.0, 817.0, 400.0, 817.0, 403.0, 831.0, 403.0, 831.0, 400.0, 834.0, 400.0, 834.0, 386.0, 831.0, 386.0, 831.0, 383.0, 817.0, 383.0, 817.0, 386.0, 127.0, 386.0, 127.0, 383.0" coords2="113.0, 383.0, 113.0, 386.0, 110.0, 386.0, 110.0, 400.0, 113.0, 400.0, 113.0, 431.0, 127.0, 431.0, 127.0, 400.0, 817.0, 400.0, 817.0, 403.0, 831.0, 403.0, 831.0, 400.0, 834.0, 400.0, 834.0, 386.0, 831.0, 386.0, 831.0, 383.0, 817.0, 383.0, 817.0, 386.0, 127.0, 386.0, 127.0, 383.0" shape="poly" alt=":Control Flow" id="areadiagram_map_Ts6v6IWGAqAkA0dG_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="210.0, 444.0, 210.0, 458.0, 734.0, 458.0, 734.0, 444.0" coords2="210.0, 444.0, 210.0, 458.0, 734.0, 458.0, 734.0, 444.0" shape="poly" alt=":Control Flow" id="areadiagram_map_8DIf6IWGAqAkA0eQ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 471.0, 817.0, 519.0, 831.0, 519.0, 831.0, 471.0" coords2="817.0, 471.0, 817.0, 519.0, 831.0, 519.0, 831.0, 471.0" shape="poly" alt=":Control Flow" id="areadiagram_map_sERMGIWGAqAkA0e7_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 559.0, 817.0, 607.0, 831.0, 607.0, 831.0, 559.0" coords2="817.0, 559.0, 817.0, 607.0, 831.0, 607.0, 831.0, 559.0" shape="poly" alt=":Control Flow" id="areadiagram_map_OF_MGIWGAqAkA0fs_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 647.0, 817.0, 695.0, 831.0, 695.0, 831.0, 647.0" coords2="817.0, 647.0, 817.0, 695.0, 831.0, 695.0, 831.0, 647.0" shape="poly" alt=":Control Flow" id="areadiagram_map_1RpsGIWGAqAkA0gc_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 735.0, 817.0, 783.0, 831.0, 783.0, 831.0, 735.0" coords2="817.0, 735.0, 817.0, 783.0, 831.0, 783.0, 831.0, 735.0" shape="poly" alt=":Control Flow" id="areadiagram_map_5AgcGIWGAqAkA0g__default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 823.0, 817.0, 871.0, 831.0, 871.0, 831.0, 823.0" coords2="817.0, 823.0, 817.0, 871.0, 831.0, 871.0, 831.0, 823.0" shape="poly" alt=":Control Flow" id="areadiagram_map_pkccGIWGAqAkA0hk_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 911.0, 817.0, 959.0, 831.0, 959.0, 831.0, 911.0" coords2="817.0, 911.0, 817.0, 959.0, 831.0, 959.0, 831.0, 911.0" shape="poly" alt=":Control Flow" id="areadiagram_map_uONcGIWGAqAkA0iX_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="370.0, 881.0, 370.0, 884.0, 367.0, 884.0, 367.0, 898.0, 370.0, 898.0, 370.0, 960.0, 384.0, 960.0, 384.0, 898.0, 814.0, 898.0, 814.0, 884.0, 384.0, 884.0, 384.0, 881.0" coords2="370.0, 881.0, 370.0, 884.0, 367.0, 884.0, 367.0, 898.0, 370.0, 898.0, 370.0, 960.0, 384.0, 960.0, 384.0, 898.0, 814.0, 898.0, 814.0, 884.0, 384.0, 884.0, 384.0, 881.0" shape="poly" alt=":Control Flow" id="areadiagram_map_U4N8GIWGAqAkA0kv_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 999.0, 817.0, 1047.0, 831.0, 1047.0, 831.0, 999.0" coords2="817.0, 999.0, 817.0, 1047.0, 831.0, 1047.0, 831.0, 999.0" shape="poly" alt=":Control Flow" id="areadiagram_map_tngCGIWGAqAkA0lb_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 1087.0, 817.0, 1135.0, 831.0, 1135.0, 831.0, 1087.0" coords2="817.0, 1087.0, 817.0, 1135.0, 831.0, 1135.0, 831.0, 1087.0" shape="poly" alt=":Control Flow" id="areadiagram_map_1TGCGIWGAqAkA0mY_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="834.0, 1148.0, 834.0, 1162.0, 943.0, 1162.0, 943.0, 1148.0" coords2="834.0, 1148.0, 834.0, 1162.0, 943.0, 1162.0, 943.0, 1148.0" shape="poly" alt=":Control Flow" id="areadiagram_map_cn2iGIWGAqAkA0nD_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1026.0, 1175.0, 1026.0, 1223.0, 1040.0, 1223.0, 1040.0, 1175.0" coords2="1026.0, 1175.0, 1026.0, 1223.0, 1040.0, 1223.0, 1040.0, 1175.0" shape="poly" alt=":Control Flow" id="areadiagram_map_dTbiGIWGAqAkA0n9_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1026.0, 1263.0, 1026.0, 1311.0, 1040.0, 1311.0, 1040.0, 1263.0" coords2="1026.0, 1263.0, 1026.0, 1311.0, 1040.0, 1311.0, 1040.0, 1263.0" shape="poly" alt=":Control Flow" id="areadiagram_map_YY1SGIWGAqAkA0os_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1136.0, 1057.0, 1136.0, 1060.0, 834.0, 1060.0, 834.0, 1074.0, 1136.0, 1074.0, 1136.0, 1324.0, 1123.0, 1324.0, 1123.0, 1338.0, 1136.0, 1338.0, 1136.0, 1341.0, 1150.0, 1341.0, 1150.0, 1338.0, 1153.0, 1338.0, 1153.0, 1324.0, 1150.0, 1324.0, 1150.0, 1074.0, 1153.0, 1074.0, 1153.0, 1060.0, 1150.0, 1060.0, 1150.0, 1057.0" coords2="1136.0, 1057.0, 1136.0, 1060.0, 834.0, 1060.0, 834.0, 1074.0, 1136.0, 1074.0, 1136.0, 1324.0, 1123.0, 1324.0, 1123.0, 1338.0, 1136.0, 1338.0, 1136.0, 1341.0, 1150.0, 1341.0, 1150.0, 1338.0, 1153.0, 1338.0, 1153.0, 1324.0, 1150.0, 1324.0, 1150.0, 1074.0, 1153.0, 1074.0, 1153.0, 1060.0, 1150.0, 1060.0, 1150.0, 1057.0" shape="poly" alt=":Control Flow" id="areadiagram_map_WrcyGIWGAqAkA0pi_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 1175.0, 817.0, 1223.0, 831.0, 1223.0, 831.0, 1175.0" coords2="817.0, 1175.0, 817.0, 1223.0, 831.0, 1223.0, 831.0, 1175.0" shape="poly" alt=":Control Flow" id="areadiagram_map_4bNKGIWGAqAkA0qD_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 1263.0, 817.0, 1311.0, 831.0, 1311.0, 831.0, 1263.0" coords2="817.0, 1263.0, 817.0, 1311.0, 831.0, 1311.0, 831.0, 1263.0" shape="poly" alt=":Control Flow" id="areadiagram_map_6joqGIWGAqAkA0qu_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="702.0, 532.0, 702.0, 546.0, 814.0, 546.0, 814.0, 532.0" coords2="702.0, 532.0, 702.0, 546.0, 814.0, 546.0, 814.0, 532.0" shape="poly" alt=":Control Flow" id="areadiagram_map_M5D6GIWGAqAkA0rw_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="605.0, 559.0, 605.0, 607.0, 619.0, 607.0, 619.0, 559.0" coords2="605.0, 559.0, 605.0, 607.0, 619.0, 607.0, 619.0, 559.0" shape="poly" alt=":Control Flow" id="areadiagram_map_wHYGGIWGAqAkA0sP_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="370.0, 1000.0, 370.0, 1047.0, 384.0, 1047.0, 384.0, 1000.0" coords2="370.0, 1000.0, 370.0, 1047.0, 384.0, 1047.0, 384.0, 1000.0" shape="poly" alt=":Control Flow" id="areadiagram_map_03iWGIWGAqAkA0s6_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="370.0, 1087.0, 370.0, 1135.0, 384.0, 1135.0, 384.0, 1087.0" coords2="370.0, 1087.0, 370.0, 1135.0, 384.0, 1135.0, 384.0, 1087.0" shape="poly" alt=":Control Flow" id="areadiagram_map_wdRWGIWGAqAkA0tl_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="817.0, 1351.0, 817.0, 1399.0, 831.0, 1399.0, 831.0, 1351.0" coords2="817.0, 1351.0, 817.0, 1399.0, 831.0, 1399.0, 831.0, 1351.0" shape="poly" alt=":Control Flow" id="areadiagram_map_P7TWGIWGAqAkA0uM_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="605.0, 647.0, 605.0, 1402.0, 602.0, 1402.0, 602.0, 1416.0, 605.0, 1416.0, 605.0, 1419.0, 619.0, 1419.0, 619.0, 1416.0, 814.0, 1416.0, 814.0, 1402.0, 619.0, 1402.0, 619.0, 647.0" coords2="605.0, 647.0, 605.0, 1402.0, 602.0, 1402.0, 602.0, 1416.0, 605.0, 1416.0, 605.0, 1419.0, 619.0, 1419.0, 619.0, 1416.0, 814.0, 1416.0, 814.0, 1402.0, 619.0, 1402.0, 619.0, 647.0" shape="poly" alt=":Control Flow" id="areadiagram_map_8tt2GIWGAqAkA0vG_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="370.0, 1175.0, 370.0, 1402.0, 367.0, 1402.0, 367.0, 1416.0, 370.0, 1416.0, 370.0, 1419.0, 384.0, 1419.0, 384.0, 1416.0, 814.0, 1416.0, 814.0, 1402.0, 384.0, 1402.0, 384.0, 1175.0" coords2="370.0, 1175.0, 370.0, 1402.0, 367.0, 1402.0, 367.0, 1416.0, 370.0, 1416.0, 370.0, 1419.0, 384.0, 1419.0, 384.0, 1416.0, 814.0, 1416.0, 814.0, 1402.0, 384.0, 1402.0, 384.0, 1175.0" shape="poly" alt=":Control Flow" id="areadiagram_map_Uf72GIWGAqAkA0vd_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;17965..17998&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Finaliza 
+      con generaci&amp;#243;n completa,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;17999..18035&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;ausencia 
+      de necesidad o impedimento,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;18036..18082&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;conservando 
+      hist&amp;#243;rico y l&amp;#237;mites del resultado.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="814, 1399, 834, 1419" coords2="814, 1399, 834, 1419" shape="rect" alt="Fin:Activity Final Node" id="areadiagram_map_3LTWGIWGAqAkA0uF_default" href="ActivityFinalNode_3LTWGIWGAqAkA0uG.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;17569..17640&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Comunica 
+      impedimento y alcance real dentro de la informaci&amp;#243;n permitida,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;17641..17673&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      inventar generaci&amp;#243;n o env&amp;#237;o.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="287, 1135, 467, 1175" coords2="287, 1135, 467, 1175" shape="rect" alt="Comunicar generación no realizada:Action" id="areadiagram_map_OxRWGIWGAqAkA0te_default" href="ActivityAction_OxRWGIWGAqAkA0tf.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;17098..17114&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Conserva 
+      motivo,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;17115..17170&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;situaci&amp;#243;n 
+      real y trazabilidad exigible del impedimento,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;17171..17230&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      comunicar preparaci&amp;#243;n parcial como generaci&amp;#243;n completa.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="287, 1047, 467, 1087" coords2="287, 1047, 467, 1087" shape="rect" alt="Conservar motivo y alcance de generación impedida:Action" id="areadiagram_map_udiWGIWGAqAkA0sz_default" href="ActivityAction_udiWGIWGAqAkA0s0.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Comunica 
+      ausencia v&amp;#225;lida de necesidad y que no se ha generado una Notificacion 
+      por esta actuaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="522, 607, 702, 647" coords2="522, 607, 702, 647" shape="rect" alt="Comunicar generación innecesaria:Action" id="areadiagram_map_LLYGGIWGAqAkA0sI_default" href="ActivityAction_LLYGGIWGAqAkA0sJ.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Conserva 
+      motivo de ausencia de necesidad sin generar por mera disponibilidad 
+      t&amp;#233;cnica ni tratarla por s&amp;#237; sola como error.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="522, 519, 702, 559" coords2="522, 519, 702, 559" shape="rect" alt="Conservar ausencia de necesidad de comunicación:Action" id="areadiagram_map_fBD6GIWGAqAkA0rp_default" href="ActivityAction_fBD6GIWGAqAkA0rq.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;15038..15081&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Comunica 
+      generaci&amp;#243;n completa y sus l&amp;#237;mites,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;15082..15100&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      afirmar env&amp;#237;o,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;15101..15109&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;entrega,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;15110..15133&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;lectura 
+      o confirmaci&amp;#243;n.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="738, 1311, 911, 1351" coords2="738, 1311, 911, 1351" shape="rect" alt="Comunicar Notificacion generada:Action" id="areadiagram_map_u1oqGIWGAqAkA0qn_default" href="ActivityAction_u1oqGIWGAqAkA0qo.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;14568..14587&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Conserva 
+      contenido,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;14588..14601&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;antecedentes,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;14602..14672&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;contextos 
+      individuales e hist&amp;#243;rico funcional y trazabilidad exigibles,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;14673..14705&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      reemplazarlos por Auditoria.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="734, 1223, 914, 1263" coords2="734, 1223, 914, 1263" shape="rect" alt="Conservar contexto y trazabilidad de generación:Action" id="areadiagram_map_y9NKGIWGAqAkA0p8_default" href="ActivityAction_K9NKGIWGAqAkA0p9.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;13956..14027&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Conserva 
+      estado vigente mediante hoja admisible de su apartado de Tipo;&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;14028..14081&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;canal 
+      efectivo y resultado pueden no existir todav&amp;#237;a.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="943, 1311, 1123, 1351" coords2="943, 1311, 1123, 1351" shape="rect" alt="Conservar estado individual de comunicación:Action" id="areadiagram_map_4w1SGIWGAqAkA0ol_default" href="ActivityAction_4w1SGIWGAqAkA0om.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;13453..13517&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Materializa 
+      contexto propio del destinatario en la Notificacion,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;13518..13563&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      agrupar destinatarios o inventar entrega,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;13564..13587&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;lectura 
+      o confirmaci&amp;#243;n.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="943, 1223, 1123, 1263" coords2="943, 1223, 1123, 1263" shape="rect" alt="Materializar contexto individual del destinatario:Action" id="areadiagram_map_zZbiGIWGAqAkA0n2_default" href="ActivityAction_zZbiGIWGAqAkA0n3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;12975..13053&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Identifica 
+      un &amp;#250;nico destinatario pendiente perteneciente al conjunto validado,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;13054..13088&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      sustituirlo por otro supuesto.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="943, 1135, 1123, 1175" coords2="943, 1135, 1123, 1175" shape="rect" alt="Identificar siguiente destinatario validado:Action" id="areadiagram_map_mb2iGIWGAqAkA0m8_default" href="ActivityAction_mb2iGIWGAqAkA0m9.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Comprueba 
+      si queda alg&amp;#250;n destinatario validado sin su contexto individual dentro 
+      del conjunto de generaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="814, 1135, 834, 1175" coords2="814, 1135, 834, 1175" shape="rect" alt="¿Quedan destinatarios por materializar?:Decision Node" id="areadiagram_map_d9GCGIWGAqAkA0mR_default" href="DecisionNode_d9GCGIWGAqAkA0mS.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;11931..12046&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Re&amp;#250;ne 
+      entrada inicial y retorno alternativo del tratamiento individual antes 
+      de comprobar destinatarios pendientes,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;12047..12066&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      sincronizaci&amp;#243;n.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="814, 1047, 834, 1087" coords2="814, 1047, 834, 1087" shape="rect" alt="Reunir recorrido de materialización individual:Merge Node" id="areadiagram_map_zNgCGIWGAqAkA0lU_default" href="MergeNode_LNgCGIWGAqAkA0lV.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;11434..11476&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Genera 
+      Notificacion conservando contenido,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;11477..11508&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;clasificaci&amp;#243;n 
+      y estado general,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;11509..11549&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;y 
+      origen y plantilla cuando corresponda,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;11550..11568&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      afirmar env&amp;#237;o.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="734, 959, 914, 999" coords2="734, 959, 914, 999" shape="rect" alt="Generar Notificacion con contexto conservado:Action" id="areadiagram_map_uaNcGIWGAqAkA0iQ_default" href="ActivityAction_eaNcGIWGAqAkA0iR.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10967..11033&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Determina 
+      si puede conservarse el conjunto validado con contenido,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;11034..11087&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;antecedentes 
+      y contextos individuales interpretables.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="814, 871, 834, 911" coords2="814, 871, 834, 911" shape="rect" alt="¿Es admisible generar la Notificacion?:Decision Node" id="areadiagram_map_ToccGIWGAqAkA0hd_default" href="DecisionNode_ToccGIWGAqAkA0he.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10477..10494&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Valida 
+      contenido,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10495..10509&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;clasificaci&amp;#243;n,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10510..10531&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;plantilla 
+      pertinente,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10532..10584&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;destinatarios 
+      y conservaci&amp;#243;n coherente del conjunto,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10585..10618&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      equiparar generaci&amp;#243;n y env&amp;#237;o.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="743, 783, 905, 823" coords2="743, 783, 905, 823" shape="rect" alt="Validar conjunto de generación:Action" id="areadiagram_map_evAcGIWGAqAkA0g4_default" href="ActivityAction_evAcGIWGAqAkA0g5.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10001..10067&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Prepara 
+      contenido suficiente y uno o varios destinatarios v&amp;#225;lidos,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;10068..10136&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;con 
+      datos de plantilla cuando corresponda y sin imponer canal com&amp;#250;n.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="734, 695, 914, 735" coords2="734, 695, 914, 735" shape="rect" alt="Preparar contenido y destinatarios admisibles:Action" id="areadiagram_map_01JsGIWGAqAkA0gV_default" href="ActivityAction_01JsGIWGAqAkA0gW.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9514..9605&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Resuelve 
+      clasificaci&amp;#243;n y estado general mediante hojas admisibles de sus 
+      apartados de Tipo,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9606..9647&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;y 
+      plantilla aplicable cuando corresponda.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="734, 607, 914, 647" coords2="734, 607, 914, 647" shape="rect" alt="Resolver clasificación y plantilla aplicables:Action" id="areadiagram_map_ne_MGIWGAqAkA0fl_default" href="ActivityAction_ne_MGIWGAqAkA0fm.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9041..9124&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Distingue 
+      comunicaci&amp;#243;n necesaria conforme a reglas de ausencia v&amp;#225;lida de necesidad,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9125..9166&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      generar por mera posibilidad t&amp;#233;cnica.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="814, 519, 834, 559" coords2="814, 519, 834, 559" shape="rect" alt="¿Existe necesidad de comunicación?:Decision Node" id="areadiagram_map_73hMGIWGAqAkA0e0_default" href="DecisionNode_73hMGIWGAqAkA0e1.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;8593..8636&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Valora 
+      necesidad y obligaciones aplicables,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;8637..8665&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      deducirlas de plantilla,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;8666..8697&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;contacto 
+      o posibilidad t&amp;#233;cnica.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="734, 431, 914, 471" coords2="734, 431, 914, 471" shape="rect" alt="Valorar necesidad de comunicación:Action" id="areadiagram_map_EtIf6IWGAqAkA0eJ_default" href="ActivityAction_EtIf6IWGAqAkA0eK.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;8147..8222&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Precisa 
+      contenido y destinatarios propuestos dentro del contexto permitido,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;8223..8256&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      modificar el hecho de origen.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="30, 431, 210, 471" coords2="30, 431, 210, 471" shape="rect" alt="Precisar contenido y destinatarios propuestos:Action" id="areadiagram_map_LU6v6IWGAqAkA0c__default" href="ActivityAction_LU6v6IWGAqAkA0dA.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Determina 
+      si existe contexto esencial suficiente para preparar contenido y 
+      destinatarios sin inventar antecedentes.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="814, 343, 834, 383" coords2="814, 343, 834, 383" shape="rect" alt="¿Es suficiente el contexto de generación?:Decision Node" id="areadiagram_map_DNIP6IWGAqAkA0be_default" href="DecisionNode_DNIP6IWGAqAkA0bf.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;7199..7230&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Recupera 
+      informaci&amp;#243;n del hecho,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;7231..7312&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;origen 
+      cuando sea necesario y reglas responsables para interpretar la 
+      generaci&amp;#243;n.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="734, 255, 914, 295" coords2="734, 255, 914, 295" shape="rect" alt="Recuperar contexto y reglas de generación:Action" id="areadiagram_map_kF936IWGAqAkA0as_default" href="ActivityAction_kF936IWGAqAkA0at.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;16384..16428&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Re&amp;#250;ne 
+      alternativas de falta de autorizaci&amp;#243;n,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;16429..16474&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;contexto 
+      insuficiente o conjunto inadmisible,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;16475..16492&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      concurrencia.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="367, 960, 387, 1000" coords2="367, 960, 387, 1000" shape="rect" alt="Reunir impedimentos de generación:Merge Node" id="areadiagram_map_OjQX6IWGAqAkA0Zi_default" href="MergeNode_OjQX6IWGAqAkA0Zj.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;6707..6791&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Comprueba 
+      autorizaci&amp;#243;n efectiva espec&amp;#237;fica para generar en el contexto 
+      identificado,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;6792..6838&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      presumir permiso universal para comunicar.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="814, 167, 834, 207" coords2="814, 167, 834, 207" shape="rect" alt="¿Está autorizada la generación solicitada?:Decision Node" id="areadiagram_map_0kln6IWGAqAkA0Y5_default" href="DecisionNode_Mkln6IWGAqAkA0Y6.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Identifica 
+      necesidad y contexto funcional necesarios para valorar generaci&amp;#243;n y 
+      autorizaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="734, 79, 914, 119" coords2="734, 79, 914, 119" shape="rect" alt="Identificar necesidad y ámbito de comunicación:Action" id="areadiagram_map_Kryn6IWGAqAkA0Ya_default" href="ActivityAction_Kryn6IWGAqAkA0Yb.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;5837..5897&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Solicita 
+      generar una Notificacion e identifica la necesidad,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;5898..5926&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;sin 
+      afirmar env&amp;#237;o o entrega.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="30, 79, 210, 119" coords2="30, 79, 210, 119" shape="rect" alt="Solicitar generación de Notificacion:Action" id="areadiagram_map_W2JH6IWGAqAkA0Xx_default" href="ActivityAction_W2JH6IWGAqAkA0Xy.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Inicia 
+      una actuaci&amp;#243;n para generar una Notificacion vinculada a una necesidad de 
+      comunicaci&amp;#243;n identificable.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="100, 31, 140, 51" coords2="100, 31, 140, 51" shape="rect" alt="Inicio:Initial Node" id="areadiagram_map_pAmH6IWGAqAkA0Xa_default" href="InitialNode_pAmH6IWGAqAkA0Xb.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;5028..5068&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Representa 
+      comprobaciones de generaci&amp;#243;n,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;5069..5110&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;preparaci&amp;#243;n 
+      de contenido y destinatarios,&amp;lt;/span&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;5111..5174&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;conservaci&amp;#243;n 
+      individual y comunicaci&amp;#243;n de resultados sin env&amp;#237;o.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="237, 4, 1199, 19" coords2="237, 4, 1199, 19" shape="rect" alt="Sistema:Activity Partition" id="areadiagram_map_jbb76IWGAqAkA0W4_default" href="ActivityPartition_jbb76IWGAqAkA0W5.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(242, 247, 250);color:rgb(23, 43, 58);font-weight:400;font-size:medium;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;medium&amp;quot; style=&amp;quot;color:rgb(23, 43, 58);font-size:medium;&amp;quot;&amp;gt;Representa 
+      al Gestor que solicita y precisa la generaci&amp;#243;n de una Notificacion 
+      mediante identidad de acceso y autorizaci&amp;#243;n efectiva espec&amp;#237;ficas.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="4, 4, 237, 19" coords2="4, 4, 237, 19" shape="rect" alt="Gestor:Activity Partition" id="areadiagram_map_Orb76IWGAqAkA0Wy_default" href="ActivityPartition_Orb76IWGAqAkA0Wz.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="4, 4, 1199, 1466" coords2="4, 4, 1199, 1466" shape="rect" alt="Swimlane34:Swimlane" id="areadiagram_map_GNb76IWGAqAkA0Wu_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_3LTWGIWGAqAkA0uF_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_OxRWGIWGAqAkA0te_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_udiWGIWGAqAkA0sz_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_LLYGGIWGAqAkA0sI_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_fBD6GIWGAqAkA0rp_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_u1oqGIWGAqAkA0qn_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_y9NKGIWGAqAkA0p8_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_4w1SGIWGAqAkA0ol_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_zZbiGIWGAqAkA0n2_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_mb2iGIWGAqAkA0m8_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_d9GCGIWGAqAkA0mR_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_zNgCGIWGAqAkA0lU_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_uaNcGIWGAqAkA0iQ_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_ToccGIWGAqAkA0hd_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_evAcGIWGAqAkA0g4_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_01JsGIWGAqAkA0gV_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_ne_MGIWGAqAkA0fl_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_73hMGIWGAqAkA0e0_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_EtIf6IWGAqAkA0eJ_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_LU6v6IWGAqAkA0c__default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_DNIP6IWGAqAkA0be_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_kF936IWGAqAkA0as_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_OjQX6IWGAqAkA0Zi_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_0kln6IWGAqAkA0Y5_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Kryn6IWGAqAkA0Ya_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_W2JH6IWGAqAkA0Xx_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_pAmH6IWGAqAkA0Xa_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_jbb76IWGAqAkA0W4_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Orb76IWGAqAkA0Wy_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0">
+			<tr>
+				<td>
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(242, 247, 250);color:rgb(23, 43, 58);font-weight:400;font-size:medium;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="medium" style="color:rgb(23, 43, 58);font-size:medium;">Representa 
+      la generaci&#243;n de una Notificacion con controles de autorizaci&#243;n, 
+      contexto, necesidad y admisibilidad, preparaci&#243;n de contenido y 
+      destinatarios, conservaci&#243;n individual y comunicaci&#243;n del resultado, 
+      diferenciando generaci&#243;n realizada, ausencia de necesidad e impedimento. 
+      El recorrido solicitado corresponde al Gestor autorizado en el &#225;mbito de 
+      gesti&#243;n pertinente.</font></span>
+    </p>
+  </body></span>				</td>
+			</tr>
+		</table>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Nombre</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityFinial.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityFinial.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityFinalNode_3LTWGIWGAqAkA0uG.html" class="ItemLink">Fin : Activity Final Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="17965..17998" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Finaliza 
+      con generaci&#243;n completa,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="17999..18035" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">ausencia 
+      de necesidad o impedimento,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="18036..18082" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">conservando 
+      hist&#243;rico y l&#237;mites del resultado.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_OxRWGIWGAqAkA0tf.html" class="ItemLink">Comunicar generación no realizada : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="17569..17640" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Comunica 
+      impedimento y alcance real dentro de la informaci&#243;n permitida,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="17641..17673" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      inventar generaci&#243;n o env&#237;o.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_udiWGIWGAqAkA0s0.html" class="ItemLink">Conservar motivo y alcance de generación impedida : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="17098..17114" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Conserva 
+      motivo,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="17115..17170" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">situaci&#243;n 
+      real y trazabilidad exigible del impedimento,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="17171..17230" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      comunicar preparaci&#243;n parcial como generaci&#243;n completa.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_LLYGGIWGAqAkA0sJ.html" class="ItemLink">Comunicar generación innecesaria : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Comunica 
+      ausencia v&#225;lida de necesidad y que no se ha generado una Notificacion 
+      por esta actuaci&#243;n.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_fBD6GIWGAqAkA0rq.html" class="ItemLink">Conservar ausencia de necesidad de comunicación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Conserva 
+      motivo de ausencia de necesidad sin generar por mera disponibilidad 
+      t&#233;cnica ni tratarla por s&#237; sola como error.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_u1oqGIWGAqAkA0qo.html" class="ItemLink">Comunicar Notificacion generada : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="15038..15081" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Comunica 
+      generaci&#243;n completa y sus l&#237;mites,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="15082..15100" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      afirmar env&#237;o,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="15101..15109" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">entrega,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="15110..15133" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">lectura 
+      o confirmaci&#243;n.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_K9NKGIWGAqAkA0p9.html" class="ItemLink">Conservar contexto y trazabilidad de generación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="14568..14587" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Conserva 
+      contenido,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="14588..14601" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">antecedentes,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="14602..14672" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">contextos 
+      individuales e hist&#243;rico funcional y trazabilidad exigibles,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="14673..14705" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      reemplazarlos por Auditoria.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_4w1SGIWGAqAkA0om.html" class="ItemLink">Conservar estado individual de comunicación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="13956..14027" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Conserva 
+      estado vigente mediante hoja admisible de su apartado de Tipo;</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="14028..14081" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">canal 
+      efectivo y resultado pueden no existir todav&#237;a.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_zZbiGIWGAqAkA0n3.html" class="ItemLink">Materializar contexto individual del destinatario : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="13453..13517" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Materializa 
+      contexto propio del destinatario en la Notificacion,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="13518..13563" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      agrupar destinatarios o inventar entrega,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="13564..13587" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">lectura 
+      o confirmaci&#243;n.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_mb2iGIWGAqAkA0m9.html" class="ItemLink">Identificar siguiente destinatario validado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="12975..13053" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Identifica 
+      un &#250;nico destinatario pendiente perteneciente al conjunto validado,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="13054..13088" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      sustituirlo por otro supuesto.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_d9GCGIWGAqAkA0mS.html" class="ItemLink">¿Quedan destinatarios por materializar? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Comprueba 
+      si queda alg&#250;n destinatario validado sin su contexto individual dentro 
+      del conjunto de generaci&#243;n.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_LNgCGIWGAqAkA0lV.html" class="ItemLink">Reunir recorrido de materialización individual : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="11931..12046" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Re&#250;ne 
+      entrada inicial y retorno alternativo del tratamiento individual antes 
+      de comprobar destinatarios pendientes,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="12047..12066" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      sincronizaci&#243;n.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_eaNcGIWGAqAkA0iR.html" class="ItemLink">Generar Notificacion con contexto conservado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="11434..11476" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Genera 
+      Notificacion conservando contenido,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="11477..11508" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">clasificaci&#243;n 
+      y estado general,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="11509..11549" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">y 
+      origen y plantilla cuando corresponda,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="11550..11568" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      afirmar env&#237;o.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_ToccGIWGAqAkA0he.html" class="ItemLink">¿Es admisible generar la Notificacion? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="10967..11033" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Determina 
+      si puede conservarse el conjunto validado con contenido,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="11034..11087" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">antecedentes 
+      y contextos individuales interpretables.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_evAcGIWGAqAkA0g5.html" class="ItemLink">Validar conjunto de generación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="10477..10494" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Valida 
+      contenido,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="10495..10509" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">clasificaci&#243;n,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="10510..10531" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">plantilla 
+      pertinente,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="10532..10584" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">destinatarios 
+      y conservaci&#243;n coherente del conjunto,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="10585..10618" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      equiparar generaci&#243;n y env&#237;o.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_01JsGIWGAqAkA0gW.html" class="ItemLink">Preparar contenido y destinatarios admisibles : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="10001..10067" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Prepara 
+      contenido suficiente y uno o varios destinatarios v&#225;lidos,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="10068..10136" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">con 
+      datos de plantilla cuando corresponda y sin imponer canal com&#250;n.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_ne_MGIWGAqAkA0fm.html" class="ItemLink">Resolver clasificación y plantilla aplicables : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="9514..9605" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Resuelve 
+      clasificaci&#243;n y estado general mediante hojas admisibles de sus 
+      apartados de Tipo,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="9606..9647" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">y 
+      plantilla aplicable cuando corresponda.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_73hMGIWGAqAkA0e1.html" class="ItemLink">¿Existe necesidad de comunicación? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="9041..9124" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Distingue 
+      comunicaci&#243;n necesaria conforme a reglas de ausencia v&#225;lida de necesidad,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="9125..9166" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      generar por mera posibilidad t&#233;cnica.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_EtIf6IWGAqAkA0eK.html" class="ItemLink">Valorar necesidad de comunicación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="8593..8636" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Valora 
+      necesidad y obligaciones aplicables,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="8637..8665" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      deducirlas de plantilla,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="8666..8697" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">contacto 
+      o posibilidad t&#233;cnica.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_LU6v6IWGAqAkA0dA.html" class="ItemLink">Precisar contenido y destinatarios propuestos : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="8147..8222" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Precisa 
+      contenido y destinatarios propuestos dentro del contexto permitido,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="8223..8256" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      modificar el hecho de origen.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_DNIP6IWGAqAkA0bf.html" class="ItemLink">¿Es suficiente el contexto de generación? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Determina 
+      si existe contexto esencial suficiente para preparar contenido y 
+      destinatarios sin inventar antecedentes.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_kF936IWGAqAkA0at.html" class="ItemLink">Recuperar contexto y reglas de generación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="7199..7230" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Recupera 
+      informaci&#243;n del hecho,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="7231..7312" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">origen 
+      cuando sea necesario y reglas responsables para interpretar la 
+      generaci&#243;n.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_OjQX6IWGAqAkA0Zj.html" class="ItemLink">Reunir impedimentos de generación : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="16384..16428" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Re&#250;ne 
+      alternativas de falta de autorizaci&#243;n,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="16429..16474" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">contexto 
+      insuficiente o conjunto inadmisible,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="16475..16492" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      concurrencia.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_Mkln6IWGAqAkA0Y6.html" class="ItemLink">¿Está autorizada la generación solicitada? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="6707..6791" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Comprueba 
+      autorizaci&#243;n efectiva espec&#237;fica para generar en el contexto 
+      identificado,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="6792..6838" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      presumir permiso universal para comunicar.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_Kryn6IWGAqAkA0Yb.html" class="ItemLink">Identificar necesidad y ámbito de comunicación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Identifica 
+      necesidad y contexto funcional necesarios para valorar generaci&#243;n y 
+      autorizaci&#243;n.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_W2JH6IWGAqAkA0Xy.html" class="ItemLink">Solicitar generación de Notificacion : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="5837..5897" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Solicita 
+      generar una Notificacion e identifica la necesidad,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="5898..5926" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">sin 
+      afirmar env&#237;o o entrega.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InitialNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InitialNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InitialNode_pAmH6IWGAqAkA0Xb.html" class="ItemLink">Inicio : Initial Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Inicia 
+      una actuaci&#243;n para generar una Notificacion vinculada a una necesidad de 
+      comunicaci&#243;n identificable.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityPartition.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityPartition.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityPartition_jbb76IWGAqAkA0W5.html" class="ItemLink">Sistema : Activity Partition</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="5028..5068" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Representa 
+      comprobaciones de generaci&#243;n,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="5069..5110" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">preparaci&#243;n 
+      de contenido y destinatarios,</span><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="5111..5174" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">conservaci&#243;n 
+      individual y comunicaci&#243;n de resultados sin env&#237;o.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityPartition.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityPartition.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityPartition_Orb76IWGAqAkA0Wz.html" class="ItemLink">Gestor : Activity Partition</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(242, 247, 250);color:rgb(23, 43, 58);font-weight:400;font-size:medium;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="medium" style="color:rgb(23, 43, 58);font-size:medium;">Representa 
+      al Gestor que solicita y precisa la generaci&#243;n de una Notificacion 
+      mediante identidad de acceso y autorizaci&#243;n efectiva espec&#237;ficas.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityVerticalSwimlane.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityVerticalSwimlane.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivitySwimlane2_GNb76IWGAqAkA0Wv.html" class="ItemLink">Swimlane34 : Swimlane</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		fav	</div>
+</body>
+</html>

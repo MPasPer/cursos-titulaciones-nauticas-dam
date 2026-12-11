@@ -1,0 +1,287 @@
+# =============================================================================
+# cursos-titulaciones-nauticas
+# Archivos y directorios que no deben incorporarse al repositorio
+# =============================================================================
+
+# -----------------------------------------------------------------------------
+# Sistemas operativos
+# -----------------------------------------------------------------------------
+
+.DS_Store
+Thumbs.db
+desktop.ini
+nul
+
+# -----------------------------------------------------------------------------
+# IDEs y editores
+# -----------------------------------------------------------------------------
+
+.idea/
+.vscode/
+
+*.iml
+*.ipr
+*.iws
+
+*.swp
+*.swo
+*~
+
+# -----------------------------------------------------------------------------
+# Variables de entorno, credenciales y secretos
+# -----------------------------------------------------------------------------
+
+.env
+.env.*
+!.env.example
+
+*.key
+*.pem
+*.p12
+*.pfx
+
+auth.json
+
+# Credenciales o secretos locales
+credentials.json
+secrets.json
+
+# -----------------------------------------------------------------------------
+# Logs
+# -----------------------------------------------------------------------------
+
+*.log
+logs/
+
+# -----------------------------------------------------------------------------
+# Cachés y archivos temporales
+# -----------------------------------------------------------------------------
+
+*.tmp
+*.temp
+*.cache
+
+.cache/
+tmp/
+temp/
+
+# -----------------------------------------------------------------------------
+# Copias de seguridad y archivos residuales
+# -----------------------------------------------------------------------------
+
+*.bak
+*.backup
+*.old
+*.orig
+
+*.bak.*
+*.bak_*
+
+.~lock.*
+~$*
+
+# -----------------------------------------------------------------------------
+# Archivos comprimidos y paquetes generados
+# -----------------------------------------------------------------------------
+
+*.zip
+*.rar
+*.7z
+
+# =============================================================================
+# Laravel / PHP
+# =============================================================================
+
+/backend-laravel/vendor/
+/backend-laravel/node_modules/
+
+/backend-laravel/.env
+/backend-laravel/.env.*
+!/backend-laravel/.env.example
+
+/backend-laravel/storage/*.key
+/backend-laravel/storage/logs/*.log
+/backend-laravel/storage/pail/
+
+/backend-laravel/bootstrap/cache/*.php
+
+/backend-laravel/public/build/
+/backend-laravel/public/hot
+/backend-laravel/public/storage
+/backend-laravel/public/fonts-manifest.dev.json
+
+/backend-laravel/.phpunit.cache/
+/backend-laravel/.phpunit.result.cache
+
+/backend-laravel/.phpactor.json
+
+/backend-laravel/_ide_helper.php
+/backend-laravel/_ide_helper_models.php
+
+/backend-laravel/.codex/
+/backend-laravel/.cursor/
+
+# =============================================================================
+# Composer / Node / npm / Vite
+# =============================================================================
+
+vendor/
+node_modules/
+
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+
+.vite/
+
+dist/
+build/
+
+# =============================================================================
+# Android / Gradle
+# =============================================================================
+
+/android/.gradle/
+/android/local.properties
+
+/android/build/
+/android/app/build/
+/android/**/build/
+
+/android/captures/
+/android/.idea/
+/android/*.iml
+
+.gradle/
+
+# =============================================================================
+# Java
+# =============================================================================
+
+/java/.gradle/
+/java/build/
+/java/out/
+/java/target/
+
+/java/.idea/
+/java/*.iml
+
+# =============================================================================
+# Bases de datos y datos locales
+# =============================================================================
+
+*.sqlite
+*.sqlite3
+*.db
+
+*.dump
+*.sql.gz
+*.sql.zip
+
+# Los scripts SQL fuente pueden versionarse.
+# Los volcados, copias o datos reales no deben incorporarse.
+
+/datos-locales/
+/backups/
+/dumps/
+
+# =============================================================================
+# Visual Paradigm 17
+# =============================================================================
+
+# IMPORTANTE:
+# Los modelos .vpp se conservan fuera de Git por decisión del responsable.
+# Mantener una copia recuperable del modelo activo; esta exclusión no autoriza borrarlo.
+
+# Bloqueos
+*.vpp.lck
+*.lck
+.lock
+*.vpp
+
+# Preferencias locales de Visual Paradigm
+.vpprefdata/
+/visual-paradigm/.vpprefdata/
+
+# Temporales
+/visual-paradigm/tmp/
+/visual-paradigm/temp/
+
+# Copias de seguridad generadas por la herramienta
+/visual-paradigm/backup/
+/visual-paradigm/backups/
+
+# Exportaciones/intercambios regenerables.
+# Si posteriormente algún XMI/XML pasa a ser una fuente controlada
+# del proyecto, deberá eliminarse o especializarse esta regla.
+*.xmi
+
+/visual-paradigm/xmi/
+/visual-paradigm/tmp-export/
+
+# =============================================================================
+# Documentación
+# =============================================================================
+
+# Markdown, PDF, imágenes y demás documentación deliberadamente
+# incorporada al proyecto SÍ deben poder versionarse.
+
+# Temporales generados durante revisiones documentales
+/documentacion/**/tmp/
+/documentacion/**/temp/
+
+# =============================================================================
+# Recursos
+# =============================================================================
+
+# Los recursos oficiales del proyecto deben versionarse.
+# Solo se excluyen temporales y copias de trabajo.
+
+/recursos/tmp/
+/recursos/temp/
+
+# =============================================================================
+# Herramientas auxiliares
+# =============================================================================
+
+# Los scripts y herramientas propios del proyecto pueden versionarse.
+# Se excluyen únicamente sus temporales y cachés.
+
+/herramientas/**/__pycache__/
+/herramientas/**/*.pyc
+/herramientas/**/.pytest_cache/
+/herramientas/**/tmp/
+/herramientas/**/temp/
+
+# =============================================================================
+# Despliegue
+# =============================================================================
+
+# Las configuraciones de ejemplo pueden versionarse.
+# Los secretos y configuraciones locales no.
+
+/despliegue/.env
+/despliegue/.env.*
+!/despliegue/.env.example
+
+/despliegue/secrets/
+/despliegue/certificados-privados/
+
+# =============================================================================
+# Archivos locales de trabajo
+# =============================================================================
+
+# Zona opcional para material que nunca debe formar parte del repositorio.
+/local/
+/privado/
+/scratch/
+/mapp/
+
+# IA - revisar antes de subir
+# Si contiene decisiones útiles del proyecto, puedes subirlo.
+# Si contiene conversaciones privadas, tokens, datos personales o prompts sensibles, ignóralo.
+# /conversaciones_ia/
+
+# Respaldo local de MySQL: conservar fuera del repositorio publicado
+/MySQL/Copias-BD/

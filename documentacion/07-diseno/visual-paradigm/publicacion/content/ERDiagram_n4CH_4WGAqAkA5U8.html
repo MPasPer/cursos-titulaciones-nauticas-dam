@@ -1,0 +1,3560 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Diagrama Entidad - Relación - Seleccion contextual de Tipo</title>
+	<META name="Description" content="Define los tipos seleccionables para cada uso y configuración mediante anclajes y reglas de inclusión, disponibilidad, prioridad y propuesta."/>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();showDefaultReferenceIcon('diagram', '1132, 327, 1396, 620', 'areadiagram_map_sPKH_4WGAqAkA5VF_default_references_indicator');showDefaultReferenceIcon('diagram', '2, 2, 225, 187', 'areadiagram_map_8PKH_4WGAqAkA5VP_default_references_indicator');showDefaultDocumentationIcon('diagram','59, 542, 384, 592', 'areadiagram_map_06JhkEWGAqAkA5.9_default_documentation_indicator');"><a id="top"></a>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		fav	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Diagrama Entidad - Relación - Seleccion contextual de Tipo		</span>
+<a onclick="javascript: showVpLink('fav.vpp://diagram/n4CH_4WGAqAkA5U8', 'Seleccion contextual de Tipo\nfav.vpp://diagram/n4CH_4WGAqAkA5U8', 'Seleccion contextual de Tipo', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|59.0|542.0|325.0|50.0|NOTE_06JhkEWGAqAkA5__.html|NOTE_06JhkEWGAqAkA5__.html|06JhkEWGAqAkA5.9" id="option06JhkEWGAqAkA5.9">Unnamed Note : Note</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/Seleccion_contextual_de_Tipo.png" usemap="#diagram_map" class="Image" width="1890" height="679"/>
+					<map name="diagram_map">
+<area imageId="diagram" coords="218.0, 450.0, 218.0, 457.0, 208.0, 457.0, 208.0, 464.0, 503.0, 464.0, 503.0, 450.0" coords2="218.0, 450.0, 218.0, 457.0, 208.0, 457.0, 208.0, 464.0, 503.0, 464.0, 503.0, 450.0" shape="poly" alt="fk_tipos_politica:Relationship" id="areadiagram_map_8PKH_4WGAqAkA5VT_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="218.0, 286.0, 218.0, 300.0, 463.0, 300.0, 463.0, 286.0" coords2="218.0, 286.0, 218.0, 300.0, 463.0, 300.0, 463.0, 286.0" shape="poly" alt="fk_usos_tipo_politica_particularizacion:Relationship" id="areadiagram_map_8PKH_4WGAqAkA5VV_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="750.0, 340.0, 750.0, 354.0, 1132.0, 354.0, 1132.0, 340.0" coords2="750.0, 340.0, 750.0, 354.0, 1132.0, 354.0, 1132.0, 340.0" shape="poly" alt="fk_parametros_configuracion_uso_valores_tipo:Relationship" id="areadiagram_map_8PKH_4WGAqAkA5VX_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="750.0, 180.0, 750.0, 194.0, 1150.0, 194.0, 1150.0, 180.0" coords2="750.0, 180.0, 750.0, 194.0, 1150.0, 194.0, 1150.0, 180.0" shape="poly" alt="fk_selecciones_tipo_configuracion_uso:Relationship" id="areadiagram_map_8PKH_4WGAqAkA5VZ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1378.0, 283.0, 1378.0, 297.0, 1679.0, 297.0, 1679.0, 283.0" coords2="1378.0, 283.0, 1378.0, 297.0, 1679.0, 297.0, 1679.0, 283.0" shape="poly" alt="fk_reglas_seleccion_tipo_seleccion:Relationship" id="areadiagram_map_8PKH_4WGAqAkA5Vb_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="225.0, 81.0, 225.0, 95.0, 1150.0, 95.0, 1150.0, 81.0" coords2="225.0, 81.0, 225.0, 95.0, 1150.0, 95.0, 1150.0, 81.0" shape="poly" alt="fk_selecciones_tipo_configuracion_configuracion:Relationship" id="areadiagram_map_8PKH_4WGAqAkA5Vd_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="446.0, 558.0, 446.0, 561.0, 443.0, 561.0, 443.0, 575.0, 446.0, 575.0, 446.0, 666.0, 443.0, 666.0, 443.0, 680.0, 446.0, 680.0, 446.0, 683.0, 460.0, 683.0, 460.0, 680.0, 600.0, 680.0, 600.0, 683.0, 614.0, 683.0, 614.0, 680.0, 617.0, 680.0, 617.0, 666.0, 614.0, 666.0, 614.0, 623.0, 600.0, 623.0, 600.0, 666.0, 460.0, 666.0, 460.0, 575.0, 503.0, 575.0, 503.0, 561.0, 460.0, 561.0, 460.0, 558.0" coords2="446.0, 558.0, 446.0, 561.0, 443.0, 561.0, 443.0, 575.0, 446.0, 575.0, 446.0, 666.0, 443.0, 666.0, 443.0, 680.0, 446.0, 680.0, 446.0, 683.0, 460.0, 683.0, 460.0, 680.0, 600.0, 680.0, 600.0, 683.0, 614.0, 683.0, 614.0, 680.0, 617.0, 680.0, 617.0, 666.0, 614.0, 666.0, 614.0, 623.0, 600.0, 623.0, 600.0, 666.0, 460.0, 666.0, 460.0, 575.0, 503.0, 575.0, 503.0, 561.0, 460.0, 561.0, 460.0, 558.0" shape="poly" alt="fk_tipos_padre:Relationship" id="areadiagram_map_8PKH_4WGAqAkA5Vf_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="711.0, 528.0, 711.0, 542.0, 1132.0, 542.0, 1132.0, 528.0" coords2="711.0, 528.0, 711.0, 542.0, 1132.0, 542.0, 1132.0, 528.0" shape="poly" alt="fk_parametros_configuracion_tipo_valor:Relationship" id="areadiagram_map_CPKH_4WGAqAkA5Vh_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="711.0, 477.0, 711.0, 491.0, 1132.0, 491.0, 1132.0, 477.0" coords2="711.0, 477.0, 711.0, 491.0, 1132.0, 491.0, 1132.0, 477.0" shape="poly" alt="fk_parametros_configuracion_grupo_valores_tipo:Relationship" id="areadiagram_map_CPKH_4WGAqAkA5Vj_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1775.0, 541.0, 1775.0, 667.96954, 1775.0, 667.96954, 692.0, 666.03046, 692.0, 666.03046, 692.0, 623.0, 678.0, 623.0, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 675.0, 666.0, 675.0, 680.0, 678.0, 680.0054, 678.0, 680.0054, 678.0, 683.0, 692.0, 683.0, 692.0, 680.03046, 692.0, 680.03046, 1775.0, 681.96954, 1775.0, 681.96954, 1775.0, 685.0, 1789.0, 685.0, 1789.0, 681.9946, 1789.0, 681.9946, 1792.0, 682.0, 1792.0, 668.0, 1789.0, 667.9946, 1789.0, 667.9946, 1789.0, 541.0" coords2="1775.0, 541.0, 1775.0, 667.96954, 1775.0, 667.96954, 692.0, 666.03046, 692.0, 666.03046, 692.0, 623.0, 678.0, 623.0, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 678.0, 666.0054, 675.0, 666.0, 675.0, 680.0, 678.0, 680.0054, 678.0, 680.0054, 678.0, 683.0, 692.0, 683.0, 692.0, 680.03046, 692.0, 680.03046, 1775.0, 681.96954, 1775.0, 681.96954, 1775.0, 685.0, 1789.0, 685.0, 1789.0, 681.9946, 1789.0, 681.9946, 1792.0, 682.0, 1792.0, 668.0, 1789.0, 667.9946, 1789.0, 667.9946, 1789.0, 541.0" shape="poly" alt="fk_reglas_seleccion_tipo_tipo:Relationship" id="areadiagram_map_CPKH_4WGAqAkA5Vl_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1053.0, 260.0, 1053.0, 263.0, 1050.0, 263.0, 1050.0, 277.0, 1053.0, 277.0, 1053.0, 418.0, 711.0, 418.0, 711.0, 432.0, 1053.0, 432.0, 1053.0, 435.0, 1067.0, 435.0, 1067.0, 432.0, 1070.0, 432.0, 1070.0, 418.0, 1067.0, 418.0, 1067.0, 277.0, 1150.0, 277.0, 1150.0, 263.0, 1067.0, 263.0, 1067.0, 260.0" coords2="1053.0, 260.0, 1053.0, 263.0, 1050.0, 263.0, 1050.0, 277.0, 1053.0, 277.0, 1053.0, 418.0, 711.0, 418.0, 711.0, 432.0, 1053.0, 432.0, 1053.0, 435.0, 1067.0, 435.0, 1067.0, 432.0, 1070.0, 432.0, 1070.0, 418.0, 1067.0, 418.0, 1067.0, 277.0, 1150.0, 277.0, 1150.0, 263.0, 1067.0, 263.0, 1067.0, 260.0" shape="poly" alt="fk_selecciones_tipo_configuracion_anclaje:Relationship" id="areadiagram_map_CPKH_4WGAqAkA5Vn_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;La FK hacia tipos acredita la 
+      existencia del Tipo, pero no su admisibilidad para un uso concreto. La 
+      selecci&amp;#243;n debe respetar la configuraci&amp;#243;n, el anclaje y las reglas 
+      aplicables&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="59, 542, 384, 592" coords2="59, 542, 384, 592" shape="rect" alt="La FK hacia tipos acredita la existencia del Tipo, pero no su admisibilidad para un uso concreto. La selección debe respetar la configuración, el anclaje y las reglas aplicables:Note" id="areadiagram_map_06JhkEWGAqAkA5.9_default" href="NOTE_06JhkEWGAqAkA5__.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="1132, 327, 1396, 620" coords2="1132, 327, 1396, 620" shape="rect" alt="parametros_configuracion:Entity" id="areadiagram_map_sPKH_4WGAqAkA5VF_default" onmouseover="storeReferenceAndSubdiagramInfos('diagram','1132, 327, 1396, 620',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('Class_x4XgsYWGAqAkA2n8.html/ParametroConfiguracion/Class'),new Array(),new Array()),hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="8, 272, 218, 457" coords2="8, 272, 218, 457" shape="rect" alt="politicas_tipo:Entity" id="areadiagram_map_cPKH_4WGAqAkA5VH_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="463, 151, 750, 372" coords2="463, 151, 750, 372" shape="rect" alt="usos_tipo:Entity" id="areadiagram_map_cPKH_4WGAqAkA5VJ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1150, 68, 1378, 307" coords2="1150, 68, 1378, 307" shape="rect" alt="selecciones_tipo_configuracion:Entity" id="areadiagram_map_cPKH_4WGAqAkA5VL_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1679, 266, 1886, 541" coords2="1679, 266, 1886, 541" shape="rect" alt="reglas_seleccion_tipo:Entity" id="areadiagram_map_cPKH_4WGAqAkA5VN_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="2, 2, 225, 187" coords2="2, 2, 225, 187" shape="rect" alt="configuraciones:Entity" id="areadiagram_map_8PKH_4WGAqAkA5VP_default" onmouseover="storeReferenceAndSubdiagramInfos('diagram','2, 2, 225, 187',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('Class_FYQQuQWGAqAkAx25.html/Configuracion/Class'),new Array(),new Array()),hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="503, 402, 711, 623" coords2="503, 402, 711, 623" shape="rect" alt="tipos:Entity" id="areadiagram_map_8PKH_4WGAqAkA5VR_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_sPKH_4WGAqAkA5VF_default_references_indicator" onmouseover="storeReferenceAndSubdiagramInfos('diagram','1132, 327, 1396, 620',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('Class_x4XgsYWGAqAkA2n8.html/ParametroConfiguracion/Class'),new Array(),new Array())">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_8PKH_4WGAqAkA5VP_default_references_indicator" onmouseover="storeReferenceAndSubdiagramInfos('diagram','2, 2, 225, 187',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('Class_FYQQuQWGAqAkAx25.html/Configuracion/Class'),new Array(),new Array())">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_06JhkEWGAqAkA5.9_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0">
+			<tr>
+				<td>
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Define los tipos seleccionables para cada uso y configuraci&#243;n mediante 
+      anclajes y reglas de inclusi&#243;n, disponibilidad, prioridad y propuesta.
+    </p>
+  </body></span>				</td>
+			</tr>
+		</table>
+	</p>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+Database Tables			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="25%">
+<span class="TableHeaderText">Nombre</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Entity.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Entity.png'); background-repeat: no-repeat;">
+					</div>
+&nbsp;<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">parametros_configuracion : Entidad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Entity.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Entity.png'); background-repeat: no-repeat;">
+					</div>
+&nbsp;<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">politicas_tipo : Entidad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Entity.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Entity.png'); background-repeat: no-repeat;">
+					</div>
+&nbsp;<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">usos_tipo : Entidad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Entity.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Entity.png'); background-repeat: no-repeat;">
+					</div>
+&nbsp;<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">selecciones_tipo_configuracion : Entidad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Entity.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Entity.png'); background-repeat: no-repeat;">
+					</div>
+&nbsp;<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">reglas_seleccion_tipo : Entidad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent"></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Entity.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Entity.png'); background-repeat: no-repeat;">
+					</div>
+&nbsp;<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">configuraciones : Entidad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Entity.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Entity.png'); background-repeat: no-repeat;">
+					</div>
+&nbsp;<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">tipos : Entidad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+parametros_configuracion Table			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="10" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="15%">
+<span class="TableHeaderText">Nombre de columna</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">Tipo de Datos</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="7%">
+<span class="TableHeaderText">PK / FK</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="5%">
+<span class="TableHeaderText">Anulable</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="*">
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+PK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      PK estable, sin reutilizaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">clave</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(100)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Clave funcional estable y &#250;nica del ajuste, no reutilizable para otro 
+      significado
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">nombre</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(255)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Denominaci&#243;n reconocible y no blanca
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">descripcion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Explicaci&#243;n del contrato; no c&#243;digo, expresi&#243;n o consulta ejecutables
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">editable</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Admisibilidad de mantener valores; se informa expresamente, sin inicial 
+      supuesto ni permiso impl&#237;cito
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">admite_especifica</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Admite valor propio en perfil espec&#237;fico; se informa expresamente
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">obligatorio_en_general</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Exige valor general admisible; false no elimina exigencia de un uso 
+      concreto
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">observaciones</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Anotaci&#243;n complementaria; no sustituye contenido tipado o hist&#243;rico
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">activo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad de esta fila; sin cascada ni permisos impl&#237;citos
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">created_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Creaci&#243;n t&#233;cnica de la fila
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">updated_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      &#218;ltima modificaci&#243;n t&#233;cnica; coincide con created_at al crear
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">deleted_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Eliminaci&#243;n l&#243;gica bajo actuaci&#243;n admitida; conserva identidad y 
+      referencias
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">tipo_valor_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Tipo que define la &#250;nica representaci&#243;n de contenido admitida
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">grupo_valores_tipo_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Anclaje general admitido; obligatorio para contenido Tipo y ausente para 
+      otros tipos de contenido
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_Y1nKf4WGAqAkAwvJ.html" class="ItemLink">uso_valores_tipo_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Uso de selecci&#243;n s&#243;lo para contenido RefTipo; comprobar coherencia
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+politicas_tipo Table			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="10" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="15%">
+<span class="TableHeaderText">Nombre de columna</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">Tipo de Datos</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="7%">
+<span class="TableHeaderText">PK / FK</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="5%">
+<span class="TableHeaderText">Anulable</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="*">
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+PK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Identidad estable propia, sin reutilizaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">clave</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(100)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Clave estable &#250;nica, incluidos registros retirados
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">nombre</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(255)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Denominaci&#243;n sin unicidad por etiqueta
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">descripcion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Diferencias y alcance de la pol&#237;tica
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">fundamento</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Justificaci&#243;n de l&#237;mites; exige conservar significado anterior
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">activo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad propia; no autorizaci&#243;n ni baja autom&#225;tica
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">created_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Instante t&#233;cnico de creaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">updated_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      &#218;ltima modificaci&#243;n t&#233;cnica; no historial
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_aW7b_4WGAqAkA5Rq.html" class="ItemLink">deleted_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Baja l&#243;gica; no se informa por desactivar
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+usos_tipo Table			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="10" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="15%">
+<span class="TableHeaderText">Nombre de columna</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">Tipo de Datos</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="7%">
+<span class="TableHeaderText">PK / FK</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="5%">
+<span class="TableHeaderText">Anulable</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="*">
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+PK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Identidad estable propia, sin reutilizaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">clave</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(160)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Clave estable del uso; no SQL ni c&#243;digo de Tipo
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">nombre</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(255)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Denominaci&#243;n del contexto de clasificaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">descripcion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Qu&#233; se clasifica y distinci&#243;n respecto de otros usos
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">referencia_contrato</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Contrato registrado; texto no ejecutable
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">referencia_condiciones</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Obligaciones, cardinalidad y l&#237;mites no eludibles
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">activo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad propia; no autorizaci&#243;n ni baja autom&#225;tica
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">created_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Instante t&#233;cnico de creaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">updated_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      &#218;ltima modificaci&#243;n t&#233;cnica; no historial
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">deleted_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Baja l&#243;gica; no se informa por desactivar
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_rd7b_4WGAqAkA5Ss.html" class="ItemLink">politica_particularizacion_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia a politicas_tipo
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+selecciones_tipo_configuracion Table			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="10" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="15%">
+<span class="TableHeaderText">Nombre de columna</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">Tipo de Datos</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="7%">
+<span class="TableHeaderText">PK / FK</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="5%">
+<span class="TableHeaderText">Anulable</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="*">
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+PK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Identidad estable propia, sin reutilizaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">modo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(24)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      valores_finales, agrupaciones o mixto; NULL hereda
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">criterio_inclusion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(24)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      rama_admisible o nodos_explicitos; NULL hereda
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">admitir_anclaje</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      false informado es distinto de ausencia
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">fundamento</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Origen y alcance del contenido propio
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">activo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad propia; no autorizaci&#243;n ni baja autom&#225;tica
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">created_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Instante t&#233;cnico de creaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">updated_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      &#218;ltima modificaci&#243;n t&#233;cnica; no historial
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">deleted_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Baja l&#243;gica; no se informa por desactivar
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">configuracion_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia a configuraciones
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">uso_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia a usos_tipo
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_317b_4WGAqAkA5Se.html" class="ItemLink">anclaje_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia a tipos
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+reglas_seleccion_tipo Table			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="10" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="15%">
+<span class="TableHeaderText">Nombre de columna</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">Tipo de Datos</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="7%">
+<span class="TableHeaderText">PK / FK</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="5%">
+<span class="TableHeaderText">Anulable</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="*">
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+PK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Identidad estable propia, sin reutilizaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">alcance</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(16)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      nodo o descendientes; descendientes excluye la referencia
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">funcion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(16)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      agrupador, valor o ambos; no inferir por ser hoja
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">inclusion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(16)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      incluir o excluir, sujeto a contrato
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">disponible</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad local; true no reactiva Tipo maestro
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">prioridad</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">int(10)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      No negativa; mayor primero; cero expl&#237;cito no es NULL
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">propuesta</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      S&#243;lo alcance nodo; false retira propuesta heredada
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">fundamento</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Justificaci&#243;n del contenido propio y sus l&#237;mites
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">activo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad propia; no autorizaci&#243;n ni baja autom&#225;tica
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">created_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Instante t&#233;cnico de creaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">updated_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      &#218;ltima modificaci&#243;n t&#233;cnica; no historial
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">deleted_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Baja l&#243;gica; no se informa por desactivar
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">seleccion_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia a selecciones_tipo_configuracion
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_fF7b_4WGAqAkA5SP.html" class="ItemLink">tipo_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia a tipos
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+configuraciones Table			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="10" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="15%">
+<span class="TableHeaderText">Nombre de columna</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">Tipo de Datos</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="7%">
+<span class="TableHeaderText">PK / FK</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="5%">
+<span class="TableHeaderText">Anulable</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="*">
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+PK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      PK estable, sin reutilizaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">codigo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(100)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      C&#243;digo funcional estable y &#250;nico; el texto 1 queda reservado a la 
+      general, sin imponer id=1
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">nombre</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(255)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Denominaci&#243;n no blanca; coincidencia no permite fusionar perfiles
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">descripcion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Finalidad del perfil, sin propiedad exclusiva de una Empresa
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">observaciones</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Anotaci&#243;n complementaria; no sustituye contenido tipado o hist&#243;rico
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">activo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad de esta fila; sin cascada ni permisos impl&#237;citos
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">created_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Creaci&#243;n t&#233;cnica de la fila
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">updated_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      &#218;ltima modificaci&#243;n t&#233;cnica; coincide con created_at al crear
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_8Y0AP4WGAqAkAxBj.html" class="ItemLink">deleted_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Eliminaci&#243;n l&#243;gica bajo actuaci&#243;n admitida; conserva identidad y 
+      referencias
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<p>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+tipos Table			</td>
+		</tr>
+		<tr>
+			<td class="TableCellSpaceHolder5PxTall">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="10" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="15%">
+<span class="TableHeaderText">Nombre de columna</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="10%">
+<span class="TableHeaderText">Tipo de Datos</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="7%">
+<span class="TableHeaderText">PK / FK</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="5%">
+<span class="TableHeaderText">Anulable</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td width="*">
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="10" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+PK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      PK estable, sin reutilizaci&#243;n
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">codigo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(100)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia funcional &#250;nica del cat&#225;logo, incluidos antecedentes; 
+      conserva ceros y no codifica nivel/padre
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">nombre</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">varchar(255)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Denominaci&#243;n comprensible en su contexto; no UK global
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">descripcion</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">text</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Explicaci&#243;n exigible cuando el uso o significado la necesite; no 
+      dep&#243;sito de reglas ejecutables
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">orden</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">int(10)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      No negativo, relativo a hermanos o ra&#237;ces; admite empates y desempate 
+      estable por id
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">activo</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">tinyint(1)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Disponibilidad operativa; no vigencia ni cascada
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">created_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Creaci&#243;n t&#233;cnica de la fila
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">updated_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+No			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      &#218;ltima modificaci&#243;n t&#233;cnica; coincide con created_at al crear
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">deleted_at</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">datetime(6)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Eliminaci&#243;n l&#243;gica bajo actuaci&#243;n admitida; conserva identidad y 
+      referencias
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">padre_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Referencia a tipos.id; ausencia para ra&#237;z, sin autopadre o ciclos
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td class="TableContent">
+				<span class="TableContent">
+<a href="DBTable_WecAP4WGAqAkAxCW.html" class="ItemLink">politica_id</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td>
+<span class="TableContent">bigint(19)</span>			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+FK			</td>
+			<td>
+			</td>
+			<td class="TableContent">
+Sí			</td>
+			<td>
+			</td>
+			<td class="TableContent Documentation">
+<html>
+  <head>
+    
+  </head>
+  <body>
+    <p style="margin-top:0;">
+      Pol&#237;tica expl&#237;cita del nodo; ausencia no permite mantenimiento
+    </p>
+  </body>
+</html>
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<p>
+	</p>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		fav	</div>
+</body>
+</html>

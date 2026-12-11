@@ -1,0 +1,600 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Diagrama de Casos de Uso - Preferencias y preparación de comunicaciones</title>
+	<META name="Description" content="Agrupa el mantenimiento de preferencias por Gestor o por Usuario en autogestión propia habilitada por Empresa, junto con la generación y programación de Notificaciones por Gestor, conservando autorización y límites de cada objetivo sin equiparar preparación con realización de la comunicación."/>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();showDefaultTransitorIcon('diagram','708, 187, 738, 247', 'areadiagram_map_BbXWr4WGAqAkAzW3_default_transitor_indicator');showDefaultTransitorIcon('diagram','14, 187, 44, 247', 'areadiagram_map_cXlnL4WGAqAkAzDe_default_transitor_indicator');showDefaultDocumentationIcon('diagram','253.0, 81.21429, 44.0, 196.91072, 44.0, 213.23215, 253.0, 97.53571, 253.0, 81.21429', 'areadiagram_map_GrbnL4WGAqAkAzEj_default_documentation_indicator');showDefaultDocumentationIcon('diagram','44.0, 199.03534, 44.0, 213.03534, 44.0, 213.03534, 307.0, 213.96466, 307.0, 213.96466, 307.0, 199.96466, 307.0, 199.96466, 44.0, 199.03534', 'areadiagram_map_TbYXL4WGAqAkAzFg_default_documentation_indicator');showDefaultDocumentationIcon('diagram','44.0, 198.248, 44.0, 213.568, 44.0, 213.568, 276.0, 321.216, 276.0, 305.896, 276.0, 305.896, 44.0, 198.248', 'areadiagram_map_D9SXL4WGAqAkAzGp_default_documentation_indicator');showDefaultDocumentationIcon('diagram','493.0, 82.75536, 493.0, 98.43777, 708.0, 213.78111, 708.0, 198.09871, 493.0, 82.75536', 'areadiagram_map_Wv02r4WGAqAkAzXf_default_documentation_indicator');showDefaultDocumentationIcon('diagram','708, 187, 738, 247', 'areadiagram_map_BbXWr4WGAqAkAzW3_default_documentation_indicator');showDefaultDocumentationIcon('diagram','276, 294, 471, 334', 'areadiagram_map_pYSXL4WGAqAkAzGP_default_documentation_indicator');showDefaultDocumentationIcon('diagram','307, 187, 439, 227', 'areadiagram_map_pdYXL4WGAqAkAzFG_default_documentation_indicator');showDefaultDocumentationIcon('diagram','253, 61, 493, 120', 'areadiagram_map__jbnL4WGAqAkAzEJ_default_documentation_indicator');showDefaultDocumentationIcon('diagram','14, 187, 44, 247', 'areadiagram_map_cXlnL4WGAqAkAzDe_default_documentation_indicator');showDefaultDocumentationIcon('diagram','213, 2, 534, 411', 'areadiagram_map_yXlnL4WGAqAkAzDg_default_documentation_indicator');"><a id="top"></a>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		fav	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+<a href="Package_Qc33UQWGAqAkAx80.html" class="PageParentTitle">DiagramasCasoUso : Paquete</a>	</p>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Diagrama de Casos de Uso - Preferencias y preparación de comunicaciones		</span>
+<a onclick="javascript: showVpLink('fav.vpp://diagram/EdtLL4WGAqAkAzC9', 'Preferencias y preparaci&#xf3;n de comunicaciones\nfav.vpp://diagram/EdtLL4WGAqAkAzC9', 'Preferencias y preparaci&#xf3;n de comunicaciones', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|708.0|187.0|30.0|60.0|Actor_AQm3UQWGAqAkAx7O.html|Actor_AQm3UQWGAqAkAx7O.html|BbXWr4WGAqAkAzW3" id="optionBbXWr4WGAqAkAzW3">Usuario : Actor</option>
+<option value="shape|276.0|294.0|195.0|40.0|UseCase_pYSXL4WGAqAkAzGQ.html|UseCase_pYSXL4WGAqAkAzGQ.html|pYSXL4WGAqAkAzGP" id="optionpYSXL4WGAqAkAzGP">Programar una Notificacion pendiente : Use Case</option>
+<option value="shape|307.0|187.0|132.0|40.0|UseCase_pdYXL4WGAqAkAzFH.html|UseCase_pdYXL4WGAqAkAzFH.html|pdYXL4WGAqAkAzFG" id="optionpdYXL4WGAqAkAzFG">Generar una Notificacion : Use Case</option>
+<option value="shape|253.0|61.0|240.0|59.0|UseCase__jbnL4WGAqAkAzEK.html|UseCase__jbnL4WGAqAkAzEK.html|_jbnL4WGAqAkAzEJ" id="option_jbnL4WGAqAkAzEJ">Mantener las preferencias de comunicación de una Persona : Use Case</option>
+<option value="shape|14.0|187.0|30.0|60.0|Actor_3mbXUQWGAqAkAx6_.html|Actor_3mbXUQWGAqAkAx6_.html|cXlnL4WGAqAkAzDe" id="optioncXlnL4WGAqAkAzDe">Gestor : Actor</option>
+<option value="shape|213.0|2.0|321.0|409.0|System_8zSKlwWGAqAkAz3c.html|System_8zSKlwWGAqAkAz3c.html|yXlnL4WGAqAkAzDg" id="optionyXlnL4WGAqAkAzDg">Sistema : System</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/Preferencias_y_preparacin_de_comunicaciones.png" usemap="#diagram_map" class="Image" width="756" height="415"/>
+					<map name="diagram_map">
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Gestor 
+      solicita y precisa el mantenimiento de preferencias de comunicaci&amp;#243;n de 
+      una Persona dentro de su &amp;#225;mbito de gesti&amp;#243;n bajo autorizaci&amp;#243;n efectiva 
+      espec&amp;#237;fica, sin que su identidad o papel funcional impliquen permiso 
+      universal ni que el mantenimiento realice una comunicaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="253.0, 81.21429, 44.0, 196.91072, 44.0, 213.23215, 253.0, 97.53571, 253.0, 81.21429" coords2="253.0, 81.21429, 44.0, 196.91072, 44.0, 213.23215, 253.0, 97.53571, 253.0, 81.21429" shape="poly" alt=":Association" id="areadiagram_map_GrbnL4WGAqAkAzEj_default" href="Association_4LbnL4WGAqAkAzEe.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Gestor 
+      solicita y precisa la generaci&amp;#243;n de una Notificacion bajo autorizaci&amp;#243;n 
+      efectiva y contexto espec&amp;#237;ficos, sin que su intervenci&amp;#243;n implique 
+      permiso universal para comunicar o que los destinatarios participen 
+      directamente en la actuaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="44.0, 199.03534, 44.0, 213.03534, 44.0, 213.03534, 307.0, 213.96466, 307.0, 213.96466, 307.0, 199.96466, 307.0, 199.96466, 44.0, 199.03534" coords2="44.0, 199.03534, 44.0, 213.03534, 44.0, 213.03534, 307.0, 213.96466, 307.0, 213.96466, 307.0, 199.96466, 307.0, 199.96466, 44.0, 199.03534" shape="poly" alt=":Association" id="areadiagram_map_TbYXL4WGAqAkAzFg_default" href="Association_mrYXL4WGAqAkAzFb.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Gestor 
+      solicita y precisa condiciones de programaci&amp;#243;n de una Notificacion 
+      pendiente bajo autorizaci&amp;#243;n efectiva y contexto espec&amp;#237;ficos, sin que su 
+      intervenci&amp;#243;n implique permiso universal ni realizaci&amp;#243;n de la 
+      comunicaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="44.0, 198.248, 44.0, 213.568, 44.0, 213.568, 276.0, 321.216, 276.0, 305.896, 276.0, 305.896, 44.0, 198.248" coords2="44.0, 198.248, 44.0, 213.568, 44.0, 213.568, 276.0, 321.216, 276.0, 305.896, 276.0, 305.896, 44.0, 198.248" shape="poly" alt=":Association" id="areadiagram_map_D9SXL4WGAqAkAzGp_default" href="Association_nmSXL4WGAqAkAzGk.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(239, 248, 250);color:rgb(0, 0, 0);font-weight:400;font-size:16px;font-family:Arial;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial&amp;quot; size=&amp;quot;16px&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:16px;&amp;quot;&amp;gt;Usuario 
+      solicita y precisa &amp;#250;nicamente sus propias preferencias de comunicaci&amp;#243;n 
+      cuando la Empresa habilita la autogesti&amp;#243;n y se comprueban su 
+      autorizaci&amp;#243;n y vinculaci&amp;#243;n con la Persona, sin acceder a preferencias 
+      ajenas ni delimitar mensajes o destinatarios.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="493.0, 82.75536, 493.0, 98.43777, 708.0, 213.78111, 708.0, 198.09871, 493.0, 82.75536" coords2="493.0, 82.75536, 493.0, 98.43777, 708.0, 213.78111, 708.0, 198.09871, 493.0, 82.75536" shape="poly" alt=":Association" id="areadiagram_map_Wv02r4WGAqAkAzXf_default" href="Association_fB02r4WGAqAkAzXa.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Actor funcional externo que interact&amp;#250;a con el Sistema mediante una 
+      identidad de acceso cuando el objetivo representado requiere su 
+      participaci&amp;#243;n directa, manteni&amp;#233;ndose diferenciado de la Persona, de los 
+      papeles funcionales que pueda desempe&amp;#241;ar y de la autorizaci&amp;#243;n efectiva 
+      aplicable a cada actuaci&amp;#243;n.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="708, 187, 738, 247" coords2="708, 187, 738, 247" shape="rect" alt="Usuario:Actor" id="areadiagram_map_BbXWr4WGAqAkAzW3_default" href="Actor_AQm3UQWGAqAkAx7O.html" onmouseover="storeReferenceAndSubdiagramInfos('diagram','708, 187, 738, 247',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('InteractionDiagram_SGMH5gWGAqAkAwkK.html?shapeid=gl6H5gWGAqAkAwpw/Usuario/Actor','InteractionDiagram_8mwx_AWGAqAkAwlJ.html?shapeid=1dMx_AWGAqAkAwla/Usuario/Actor','InteractionDiagram_vST_zgWGAqAkAxMd.html?shapeid=ed7QLgWGAqAkAxPZ/Usuario/Actor','InteractionDiagram_ie4yOgWGAqAkAwu_.html?shapeid=HbiKOgWGAqAkAwwW/Usuario/Actor','InteractionDiagram_BIu_EgWGAqAkAxON.html?shapeid=LNEAkgWGAqAkAxPr/Usuario/Actor')),hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado establecer o ajustar la programaci&amp;#243;n de una 
+      Notificacion existente y pendiente, conservando condiciones temporales 
+      interpretables e hist&amp;#243;rico relevante, sin equiparar programaci&amp;#243;n con 
+      realizaci&amp;#243;n de la comunicaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="276, 294, 471, 334" coords2="276, 294, 471, 334" shape="rect" alt="Programar una Notificacion pendiente:Use Case" id="areadiagram_map_pYSXL4WGAqAkAzGP_default" href="UseCase_pYSXL4WGAqAkAzGQ.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado generar una Notificacion cuando exista una 
+      necesidad de comunicaci&amp;#243;n v&amp;#225;lida, conservando origen cuando corresponda, 
+      clasificaci&amp;#243;n, contenido y contexto individual de sus destinatarios, sin 
+      interpretar la generaci&amp;#243;n como env&amp;#237;o, entrega, lectura o confirmaci&amp;#243;n.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="307, 187, 439, 227" coords2="307, 187, 439, 227" shape="rect" alt="Generar una Notificacion:Use Case" id="areadiagram_map_pdYXL4WGAqAkAzFG_default" href="UseCase_pdYXL4WGAqAkAzFH.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(239, 248, 250);color:rgb(0, 0, 0);font-weight:400;font-size:16px;font-family:Arial;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial&amp;quot; size=&amp;quot;16px&amp;quot; style=&amp;quot;color:rgb(0, 0, 0);font-size:16px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado mantener las preferencias de comunicaci&amp;#243;n de una 
+      Persona y, cuando la Empresa habilite la autogesti&amp;#243;n, a la propia 
+      Persona mantenerlas mediante su Usuario autorizado y vinculado, 
+      conservando particularizaciones por clasificaci&amp;#243;n y canal dentro de los 
+      l&amp;#237;mites aplicables, usando la configuraci&amp;#243;n efectiva para valores no 
+      particularizados y preservando las comunicaciones hist&amp;#243;ricas.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="253, 61, 493, 120" coords2="253, 61, 493, 120" shape="rect" alt="Mantener las preferencias de comunicación de una Persona:Use Case" id="areadiagram_map__jbnL4WGAqAkAzEJ_default" href="UseCase__jbnL4WGAqAkAzEK.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Actor funcional externo que act&amp;#250;a bajo el contexto de gesti&amp;#243;n 
+      correspondiente para iniciar y participar en objetivos funcionales del 
+      Sistema cuya realizaci&amp;#243;n requiere la intervenci&amp;#243;n de un Gestor, sin que 
+      su condici&amp;#243;n implique por s&amp;#237; misma autorizaci&amp;#243;n universal para cualquier 
+      actuaci&amp;#243;n.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="14, 187, 44, 247" coords2="14, 187, 44, 247" shape="rect" alt="Gestor:Actor" id="areadiagram_map_cXlnL4WGAqAkAzDe_default" href="Actor_3mbXUQWGAqAkAx6_.html" onmouseover="storeReferenceAndSubdiagramInfos('diagram','14, 187, 44, 247',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('InteractionDiagram_3HuaQQWGAqAkAxd1.html?shapeid=D3n6QQWGAqAkAxfA/Gestor/Actor','InteractionDiagram_u8NmsQWGAqAkAwmC.html?shapeid=jtsWsQWGAqAkAwmp/Gestor/Actor','InteractionDiagram_2sP9zQWGAqAkAwka.html?shapeid=BlNDzQWGAqAkAw3Y/Gestor/Actor','InteractionDiagram_sOYinQWGAqAkAw5K.html?shapeid=4eWinQWGAqAkAw6t/Gestor/Actor','InteractionDiagram_cZffwwWGAqAkAyQt.html?shapeid=8KY_wwWGAqAkAyQ7/Gestor/Actor','InteractionDiagram_Ccw58wWGAqAkAyyH.html?shapeid=AXE58wWGAqAkAyyV/Gestor/Actor','InteractionDiagram_1iaAmwWGAqAkAyll.html?shapeid=gnmAmwWGAqAkAyl4/Gestor/Actor','InteractionDiagram_fWkF_wWGAqAkA0Or.html?shapeid=adeF.wWGAqAkA0Qs/Gestor/Actor','InteractionDiagram_lm_KFwWGAqAkAzZO.html?shapeid=58VOFwWGAqAkAzc6/Gestor/Actor','InteractionDiagram_gXYqtwWGAqAkAzW8.html?shapeid=gfMqtwWGAqAkAzXQ/Gestor/Actor','InteractionDiagram_V9gA7wWGAqAkAwkq.html?shapeid=8UoA7wWGAqAkAwqU/Gestor/Actor','InteractionDiagram_bvRWzoWGAqAkA2Bj.html?shapeid=ALjWzoWGAqAkA2B3/Gestor/Actor','InteractionDiagram_QoK4noWGAqAkA3Bb.html?shapeid=GdN4noWGAqAkA3CC/Gestor/Actor','InteractionDiagram_wKVCXoWGAqAkA4X4.html?shapeid=W4TCXoWGAqAkA4YI/Gestor/Actor','InteractionDiagram_jhM5yoWGAqAkA1UN.html?shapeid=PYtM_oWGAqAkA2x4/Gestor/Actor','InteractionDiagram_mNBuuIWGAqAkAwkk.html?shapeid=fUFtr4WGAqAkA08n/Gestor/Actor')),hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9760..9835&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Delimita 
+      los objetivos representados dentro del Sistema FAVM en esta vista,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9836..9946&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;manteniendo 
+      fuera a los Actores externos y sin definir una nueva entidad funcional o 
+      subsistema independiente.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="213, 2, 534, 411" coords2="213, 2, 534, 411" shape="rect" alt="Sistema:System" id="areadiagram_map_yXlnL4WGAqAkAzDg_default" href="System_8zSKlwWGAqAkAz3c.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_BbXWr4WGAqAkAzW3_default_transitor_indicator" onmouseover="storeReferenceAndSubdiagramInfos('diagram','708, 187, 738, 247',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('InteractionDiagram_SGMH5gWGAqAkAwkK.html?shapeid=gl6H5gWGAqAkAwpw/Usuario/Actor','InteractionDiagram_8mwx_AWGAqAkAwlJ.html?shapeid=1dMx_AWGAqAkAwla/Usuario/Actor','InteractionDiagram_vST_zgWGAqAkAxMd.html?shapeid=ed7QLgWGAqAkAxPZ/Usuario/Actor','InteractionDiagram_ie4yOgWGAqAkAwu_.html?shapeid=HbiKOgWGAqAkAwwW/Usuario/Actor','InteractionDiagram_BIu_EgWGAqAkAxON.html?shapeid=LNEAkgWGAqAkAxPr/Usuario/Actor'))">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_cXlnL4WGAqAkAzDe_default_transitor_indicator" onmouseover="storeReferenceAndSubdiagramInfos('diagram','14, 187, 44, 247',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('InteractionDiagram_3HuaQQWGAqAkAxd1.html?shapeid=D3n6QQWGAqAkAxfA/Gestor/Actor','InteractionDiagram_u8NmsQWGAqAkAwmC.html?shapeid=jtsWsQWGAqAkAwmp/Gestor/Actor','InteractionDiagram_2sP9zQWGAqAkAwka.html?shapeid=BlNDzQWGAqAkAw3Y/Gestor/Actor','InteractionDiagram_sOYinQWGAqAkAw5K.html?shapeid=4eWinQWGAqAkAw6t/Gestor/Actor','InteractionDiagram_cZffwwWGAqAkAyQt.html?shapeid=8KY_wwWGAqAkAyQ7/Gestor/Actor','InteractionDiagram_Ccw58wWGAqAkAyyH.html?shapeid=AXE58wWGAqAkAyyV/Gestor/Actor','InteractionDiagram_1iaAmwWGAqAkAyll.html?shapeid=gnmAmwWGAqAkAyl4/Gestor/Actor','InteractionDiagram_fWkF_wWGAqAkA0Or.html?shapeid=adeF.wWGAqAkA0Qs/Gestor/Actor','InteractionDiagram_lm_KFwWGAqAkAzZO.html?shapeid=58VOFwWGAqAkAzc6/Gestor/Actor','InteractionDiagram_gXYqtwWGAqAkAzW8.html?shapeid=gfMqtwWGAqAkAzXQ/Gestor/Actor','InteractionDiagram_V9gA7wWGAqAkAwkq.html?shapeid=8UoA7wWGAqAkAwqU/Gestor/Actor','InteractionDiagram_bvRWzoWGAqAkA2Bj.html?shapeid=ALjWzoWGAqAkA2B3/Gestor/Actor','InteractionDiagram_QoK4noWGAqAkA3Bb.html?shapeid=GdN4noWGAqAkA3CC/Gestor/Actor','InteractionDiagram_wKVCXoWGAqAkA4X4.html?shapeid=W4TCXoWGAqAkA4YI/Gestor/Actor','InteractionDiagram_jhM5yoWGAqAkA1UN.html?shapeid=PYtM_oWGAqAkA2x4/Gestor/Actor','InteractionDiagram_mNBuuIWGAqAkAwkk.html?shapeid=fUFtr4WGAqAkA08n/Gestor/Actor'))">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_GrbnL4WGAqAkAzEj_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_TbYXL4WGAqAkAzFg_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_D9SXL4WGAqAkAzGp_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Wv02r4WGAqAkAzXf_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_BbXWr4WGAqAkAzW3_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_pYSXL4WGAqAkAzGP_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_pdYXL4WGAqAkAzFG_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map__jbnL4WGAqAkAzEJ_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_cXlnL4WGAqAkAzDe_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_yXlnL4WGAqAkAzDg_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0">
+			<tr>
+				<td>
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(239, 248, 250);color:rgb(0, 0, 0);font-weight:400;font-size:16px;font-family:Arial;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial" size="16px" style="color:rgb(0, 0, 0);font-size:16px;">Agrupa 
+      el mantenimiento de preferencias por Gestor o por Usuario en autogesti&#243;n 
+      propia habilitada por Empresa, junto con la generaci&#243;n y programaci&#243;n de 
+      Notificaciones por Gestor, conservando autorizaci&#243;n y l&#237;mites de cada 
+      objetivo sin equiparar preparaci&#243;n con realizaci&#243;n de la comunicaci&#243;n.</font></span>
+    </p>
+  </body></span>				</td>
+			</tr>
+		</table>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Nombre</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Actor.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Actor.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Actor_AQm3UQWGAqAkAx7O.html" class="ItemLink">Usuario : Actor</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Actor funcional externo que interact&#250;a con el Sistema mediante una 
+      identidad de acceso cuando el objetivo representado requiere su 
+      participaci&#243;n directa, manteni&#233;ndose diferenciado de la Persona, de los 
+      papeles funcionales que pueda desempe&#241;ar y de la autorizaci&#243;n efectiva 
+      aplicable a cada actuaci&#243;n.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase_pYSXL4WGAqAkAzGQ.html" class="ItemLink">Programar una Notificacion pendiente : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="17px" style="color:rgb(23, 33, 43);font-size:17px;">Permite 
+      al Gestor autorizado establecer o ajustar la programaci&#243;n de una 
+      Notificacion existente y pendiente, conservando condiciones temporales 
+      interpretables e hist&#243;rico relevante, sin equiparar programaci&#243;n con 
+      realizaci&#243;n de la comunicaci&#243;n.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase_pdYXL4WGAqAkAzFH.html" class="ItemLink">Generar una Notificacion : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="17px" style="color:rgb(23, 33, 43);font-size:17px;">Permite 
+      al Gestor autorizado generar una Notificacion cuando exista una 
+      necesidad de comunicaci&#243;n v&#225;lida, conservando origen cuando corresponda, 
+      clasificaci&#243;n, contenido y contexto individual de sus destinatarios, sin 
+      interpretar la generaci&#243;n como env&#237;o, entrega, lectura o confirmaci&#243;n.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase__jbnL4WGAqAkAzEK.html" class="ItemLink">Mantener las preferencias de comunicación de una Persona : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(239, 248, 250);color:rgb(0, 0, 0);font-weight:400;font-size:16px;font-family:Arial;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial" size="16px" style="color:rgb(0, 0, 0);font-size:16px;">Permite 
+      al Gestor autorizado mantener las preferencias de comunicaci&#243;n de una 
+      Persona y, cuando la Empresa habilite la autogesti&#243;n, a la propia 
+      Persona mantenerlas mediante su Usuario autorizado y vinculado, 
+      conservando particularizaciones por clasificaci&#243;n y canal dentro de los 
+      l&#237;mites aplicables, usando la configuraci&#243;n efectiva para valores no 
+      particularizados y preservando las comunicaciones hist&#243;ricas.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Actor.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Actor.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Actor_3mbXUQWGAqAkAx6_.html" class="ItemLink">Gestor : Actor</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Actor funcional externo que act&#250;a bajo el contexto de gesti&#243;n 
+      correspondiente para iniciar y participar en objetivos funcionales del 
+      Sistema cuya realizaci&#243;n requiere la intervenci&#243;n de un Gestor, sin que 
+      su condici&#243;n implique por s&#237; misma autorizaci&#243;n universal para cualquier 
+      actuaci&#243;n.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/System.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/System.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="System_8zSKlwWGAqAkAz3c.html" class="ItemLink">Sistema : Sistema</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="9760..9835" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Delimita 
+      los objetivos representados dentro del Sistema FAVM en esta vista,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="9836..9946" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">manteniendo 
+      fuera a los Actores externos y sin definir una nueva entidad funcional o 
+      subsistema independiente.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		fav	</div>
+</body>
+</html>

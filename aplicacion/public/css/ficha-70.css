@@ -1,0 +1,16 @@
+body>header:has(.pantalla70){position:sticky;top:0;z-index:50;display:grid;grid-template-columns:1fr minmax(0,1.3fr) 1fr;align-items:center;gap:.5rem;background:var(--cabecera,Canvas);color:var(--tinta,CanvasText)}
+.pantalla70{text-align:center}.pantalla70+form{justify-self:end}
+.dato70{border-inline-start:.28rem solid currentColor;padding:.55rem .8rem;margin:.5rem 0;font-weight:600;background:color-mix(in srgb,currentColor 7%,transparent)}
+.nuevo70{margin:1rem 0}.nuevo70>summary{font-weight:bold;padding:.65rem 0}.nuevo70 button{margin:.65rem .25rem .4rem 0}
+#ficha-persona [data-registrado]{font-weight:650;border-inline-start:4px solid currentColor}
+[id]{scroll-margin-top:6rem}dialog.cierre70{max-width:min(90vw,32rem);color:CanvasText;background:Canvas}dialog.cierre70 button{margin:.35rem}
+[aria-invalid=true]{outline:2px solid #b3202e}
+@media(max-width:600px){body>header:has(.pantalla70){grid-template-columns:1fr auto}.pantalla70{grid-row:2;grid-column:1/-1}.pantalla70+form{grid-column:2;grid-row:1}}
+
+.barra70{grid-column:1/-1;display:flex;align-items:center;justify-content:space-between;gap:.5rem;background:var(--banda,Canvas);color:var(--tinta,CanvasText);padding:.25rem .5rem}
+.barra70 .menu-principal{display:flex;align-items:center;flex-wrap:wrap;gap:.25rem}
+.acciones70{display:flex;justify-content:flex-end;gap:.4rem;flex-shrink:0}.acciones70[hidden],.acciones70 [hidden]{display:none}
+@media(max-width:750px){.barra70{align-items:flex-start}.barra70 nav.menu-principal{display:block;max-height:45vh;overflow:auto}.barra70 .submenu{position:static}.acciones70{flex-wrap:wrap;max-width:55%}}
+
+.pantalla70{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#identidad summary,#notificaciones summary{cursor:pointer;padding:.6rem 0;font-weight:600}

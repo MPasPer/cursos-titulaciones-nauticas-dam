@@ -1,0 +1,90 @@
+clase_xmi,tabla,estado
+Acreditacion,acreditaciones,Ejecutado y verificado OK por usuario; ERD recibido
+AcreditacionEvidencia,acreditaciones_evidencias,Ejecutado y verificado OK por usuario; ERD recibido
+Acta,actas,Correspondencia directa identificada
+ActaBuque,actas_buques,Usuario confirma 00–05 sin errores; ERD y fav(3).xmi contrastados
+ActaCentro,centros_acta,Correspondencia directa identificada
+ActaInstructor,actas_instructores,Usuario confirma 00–05 sin errores; ERD y fav(8).xmi contrastados
+ActaPractica,actas_practicas,Usuario confirma 00–05 sin errores; ERD y fav(20261123-154630).xmi contrastados
+ActaPracticaInstructor,actas_practicas_instructores,Usuario confirma 00–05 sin errores; ERD y fav(1).xmi contrastados
+ActividadTeorica,actividades_teoricas,Usuario confirma 00–05 sin errores; ERD y fav(7).xmi contrastados
+ActividadTeoricaInstructor,actividades_teoricas_instructores,Usuario confirma 00–05 sin errores; ERD y fav(7).xmi contrastados
+Alumno,alumnos,Correspondencia directa identificada
+AlumnoActa,alumnos_acta,Correspondencia directa identificada
+AlumnoActaActividadTeorica,alumnos_acta_actividades_teoricas,Usuario confirma 00–05 sin errores; ERD y fav(7).xmi contrastados
+AlumnoActaConvocatoria,alumnos_acta_convocatorias,DDL bloque 13 entregado; ejecución pendiente
+AlumnoActaInstructor,alumnos_acta_instructores,Usuario confirma 00–05 sin errores; ERD y fav(8).xmi contrastados
+AlumnoActaPractica,alumnos_acta_practicas,Usuario confirma 00–05 sin errores; ERD y fav(1).xmi contrastados
+AlumnoActaTraslado,alumnos_acta_traslados,Usuario confirma 00–05 sin errores; ERD y fav(9).xmi contrastados
+AlumnoExamenGeneral,alumnos_examen_general,DDL bloque 13 entregado; ejecución pendiente
+AlumnoExamenMateria,alumnos_examen_materia,Ejecutado por usuario; consultas de UK vacías aclaradas; XMI y ERD contrastados
+AlumnoExamenModulo,alumnos_examen_modulo,Ejecutado por usuario; consultas de UK vacías aclaradas; XMI y ERD contrastados
+ApunteCausante,apuntes_causantes,Bloque 28 ejecutado sin errores; ERD recibidos; ajuste gráfico 0..1 de correspondencia pendiente
+ApunteContable,apuntes_contables,Bloque 28 ejecutado; JPG Apuntes corregido; segunda vista pendiente de confirmar
+Auditoria,auditorias,Bloque 29 ejecutado sin errores por responsable; JPG y perfil XMI contrastados
+Buque,buques,Usuario confirma 00–05 sin errores; ERD y fav(3).xmi contrastados
+BuqueBase,buques_bases,Usuario confirma carga sin errores; ERD y fav(5).xmi contrastados
+Centro,centros,Correspondencia directa identificada
+Configuracion,configuraciones,Correspondencia directa identificada
+ContenidoPractica,contenidos_practicas,Carga realizada por usuario; vistas ERD revisadas; recuentos detallados sujetos a resultado 03
+ContenidoTeorico,contenidos_teoricos,Carga realizada por usuario; vistas ERD revisadas; recuentos detallados sujetos a resultado 03
+CumplimientoRequisito,cumplimientos_requisitos,Ejecutado y verificado OK por usuario tras corrección 3812; imagen ERD recibida
+Desplazamiento,desplazamientos,Usuario confirma bloque 25; ERD y fav(6).xmi contrastados
+DesplazamientoPersona,desplazamientos_personas,Usuario confirma bloque 25; ERD y fav(6).xmi contrastados
+Direccion,direcciones,Correspondencia directa identificada
+Documento,documentos,Ejecutado y verificado OK por usuario; ERD recibido
+Email,emails,Correspondencia directa identificada
+Empresa,empresas,Correspondencia directa identificada
+Enlace,enlaces,Correspondencia directa identificada
+EventoCalendario,eventos_calendario,Usuario confirma bloque 26; ERD y fav(8).xmi contrastados; ajuste gráfico de cardinalidad pendiente
+Fecha,fechas,Correspondencia directa identificada
+Instructor,instructores,Correspondencia directa identificada
+LugarExamen,lugares_examen,DDL bloque 14 preparado; ejecución pendiente
+LugarPractica,lugares_practica,Usuario confirma 00–05 sin errores; ERD y fav(10).xmi contrastados
+Normativa,normativas,Correspondencia directa identificada
+Notificacion,notificaciones,Usuario confirma bloque 26; ERD y fav(8).xmi contrastados; ajuste gráfico de cardinalidad pendiente
+NotificacionDestinatario,notificaciones_destinatarios,Usuario confirma bloque 26; ERD y fav(8).xmi contrastados; ajuste gráfico de cardinalidad pendiente
+ObligacionEconomica,obligaciones_economicas,Bloque 28 ejecutado sin errores; ERD recibidos; ajuste gráfico 0..1 de correspondencia pendiente
+Pago,pagos,Bloque 28 ejecutado sin errores; ERD recibidos; ajuste gráfico 0..1 de correspondencia pendiente
+PagoObligacion,pagos_obligaciones,Bloque 28 ejecutado sin errores; ERD recibidos; ajuste gráfico 0..1 de correspondencia pendiente
+ParametroConfiguracion,parametros_configuracion,Correspondencia directa identificada
+Permiso,permisos,Correspondencia directa identificada
+PermisoRol,permisos_rol,Correspondencia directa identificada
+Persona,personas,Correspondencia directa identificada
+PersonaContacto,personas_contacto,Correspondencia directa identificada
+PlantillaActa,plantillas_acta,Usuario confirma bloque 27; dos ERD recibidos y fav(9).xmi contrastados
+PlantillaNotificacion,plantillas_notificacion,Usuario confirma bloque 26; ERD y fav(8).xmi contrastados; ajuste gráfico de cardinalidad pendiente
+PlantillaPractica,plantillas_practica,Usuario confirma bloque 27; dos ERD recibidos y fav(9).xmi contrastados
+PlantillaRecurso,plantillas_recurso,Usuario confirma bloque 27; dos ERD recibidos y fav(9).xmi contrastados
+PoliticaTipo,politicas_tipo,Correspondencia directa identificada; bloque 06 contrastado
+Practica,practicas,Carga realizada por usuario; vistas ERD revisadas; recuentos detallados sujetos a resultado 03
+PreferenciaComunicacion,preferencias_comunicacion,Usuario confirma bloque 26; ERD y fav(8).xmi contrastados; ajuste gráfico de cardinalidad pendiente
+Prerrequisito,prerrequisitos,Ejecutado y verificado OK por usuario tras corrección 3812; imagen ERD recibida
+ProcedenciaTipo,procedencias_tipo,Correspondencia directa identificada; bloque 06 contrastado
+ProgramaPractica,programas_practicas,Carga realizada por usuario; vistas ERD revisadas; recuentos detallados sujetos a resultado 03
+ProgramaTeorico,programas_teoricos,Carga realizada por usuario; vistas ERD revisadas; recuentos detallados sujetos a resultado 03
+RealizacionPracticaCombinada,realizaciones_practicas_combinadas,Usuario confirma 00–05 sin errores; ERD y fav(20261123-154630).xmi contrastados
+Reconocimiento,reconocimientos,Ejecutado y verificado OK por usuario tras corrección 3812; imagen ERD recibida
+Recordatorio,recordatorios,Usuario confirma bloque 26; ERD y fav(8).xmi contrastados; ajuste gráfico de cardinalidad pendiente
+RectificacionEconomica,rectificaciones_economicas,Bloque 28 ejecutado; JPG Apuntes corregido; segunda vista pendiente de confirmar
+RectificacionEconomicaEfecto,rectificaciones_economicas_efectos,Bloque 28 ejecutado sin errores; ERD recibidos; ajuste gráfico 0..1 de correspondencia pendiente
+ReglaPoliticaTipo,reglas_politica_tipo,Correspondencia directa identificada; bloque 06 contrastado
+ReglaSeleccionTipo,reglas_seleccion_tipo,Correspondencia directa identificada; bloque 06 contrastado
+Remolque,remolques,Usuario confirma bloque 25; ERD y fav(6).xmi contrastados
+Requisito,requisitos,Ejecutado y verificado OK por usuario tras corrección 3812; imagen ERD recibida
+RevisionResultadoExamen,revisiones_resultado_examen,Ejecutado por usuario; consultas de UK vacías aclaradas; XMI y ERD contrastados
+Rol,roles,Correspondencia directa identificada
+SeleccionTipoConfiguracion,selecciones_tipo_configuracion,Correspondencia directa identificada; bloque 06 contrastado
+Telefono,telefonos,Correspondencia directa identificada
+Tipo,tipos,Correspondencia directa identificada
+Titulo,titulos,Correspondencia directa identificada
+TituloConvocatoriaExamen,titulos_convocatorias_examen,DDL bloque 13 entregado; ejecución pendiente
+TituloExamenMateria,titulos_examen_materias,Ejecutado y verificado OK por usuario; ERD recibido
+TituloExamenModulo,titulos_examen_modulos,Ejecutado y verificado OK por usuario; ERD recibido
+TituloPractica,titulos_practicas,Carga realizada por usuario; vistas ERD revisadas; recuentos detallados sujetos a resultado 03
+TramoActaPractica,tramos_actas_practicas,Usuario confirma 00–05 sin errores; ERD y fav(2).xmi contrastados
+UsoTipo,usos_tipo,Correspondencia directa identificada; bloque 06 contrastado
+Usuario,usuarios,Correspondencia directa identificada
+UsuarioRol,usuarios_rol,Correspondencia directa identificada
+ValorConfiguracion,valores_configuracion,Correspondencia directa identificada
+Vehiculo,vehiculos,Usuario confirma bloque 25; ERD y fav(6).xmi contrastados

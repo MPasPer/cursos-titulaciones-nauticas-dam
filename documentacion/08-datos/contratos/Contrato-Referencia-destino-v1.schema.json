@@ -1,0 +1,50 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "objetivo": {
+      "type": "object",
+      "properties": {
+        "origen": {
+          "enum": [
+            "interno"
+          ]
+        },
+        "naturaleza": {
+          "type": "string",
+          "enum": [
+            "requisito",
+            "titulo_practica"
+          ]
+        },
+        "identificador": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^ \\t\\r\\n]"
+        },
+        "referencia_contexto": {
+          "type": "string",
+          "minLength": 1,
+          "pattern": "[^ \\t\\r\\n]"
+        }
+      },
+      "required": [
+        "origen",
+        "naturaleza",
+        "identificador",
+        "referencia_contexto"
+      ],
+      "additionalProperties": false
+    }
+  },
+  "required": [
+    "version",
+    "objetivo"
+  ],
+  "additionalProperties": false
+}

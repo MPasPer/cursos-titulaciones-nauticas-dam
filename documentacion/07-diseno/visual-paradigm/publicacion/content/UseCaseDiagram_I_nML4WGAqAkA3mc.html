@@ -1,0 +1,642 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Diagrama de Casos de Uso - Registro de recursos y lugares</title>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();showDefaultTransitorIcon('diagram','14, 248, 44, 308', 'areadiagram_map_Bd4sL4WGAqAkA3mw_default_transitor_indicator');showDefaultDocumentationIcon('diagram','336.0, 78.89577, 44.0, 263.41693, 44.0, 279.47232, 44.0, 279.47232, 336.0, 94.95114, 336.0, 78.89577', 'areadiagram_map_5Lb6L4WGAqAkA3p__default_documentation_indicator');showDefaultDocumentationIcon('diagram','330.0, 173.21053, 44.0, 263.5263, 44.0, 263.5263, 44.0, 278.78217, 44.0, 278.78217, 330.0, 188.16832, 330.0, 188.16832, 330.0, 173.21053', 'areadiagram_map_FR_6L4WGAqAkA3qu_default_documentation_indicator');showDefaultDocumentationIcon('diagram','44.0, 265.06622, 44.0, 279.06622, 44.0, 279.06622, 326.0, 280.93378, 326.0, 280.93378, 326.0, 266.93378, 326.0, 266.93378, 44.0, 265.06622', 'areadiagram_map_v5mGL4WGAqAkA3r3_default_documentation_indicator');showDefaultDocumentationIcon('diagram','44.0, 264.4138, 44.0, 279.78006, 317.0, 373.5945, 317.0, 358.55173, 44.0, 264.4138', 'areadiagram_map_MxdGL4WGAqAkA3tE_default_documentation_indicator');showDefaultDocumentationIcon('diagram','44.0, 263.74048, 44.0, 280.22147, 44.0, 280.22147, 318.0, 467.94464, 318.0, 467.94464, 318.0, 451.46365, 318.0, 451.46365, 44.0, 263.74048', 'areadiagram_map_sOAmL4WGAqAkA3uN_default_documentation_indicator');showDefaultDocumentationIcon('diagram','318, 440, 459, 480', 'areadiagram_map_RSAmL4WGAqAkA3tz_default_documentation_indicator');showDefaultDocumentationIcon('diagram','317, 347, 459, 387', 'areadiagram_map_w2dGL4WGAqAkA3sq_default_documentation_indicator');showDefaultDocumentationIcon('diagram','326, 254, 450, 294', 'areadiagram_map_DEmGL4WGAqAkA3rd_default_documentation_indicator');showDefaultDocumentationIcon('diagram','330, 161, 446, 201', 'areadiagram_map_NS_6L4WGAqAkA3qU_default_documentation_indicator');showDefaultDocumentationIcon('diagram','336, 68, 441, 108', 'areadiagram_map_Sf96L4WGAqAkA3pT_default_documentation_indicator');showDefaultDocumentationIcon('diagram','184, 2, 597, 554', 'areadiagram_map_B5PaL4WGAqAkA3oI_default_documentation_indicator');showDefaultDocumentationIcon('diagram','14, 248, 44, 308', 'areadiagram_map_Bd4sL4WGAqAkA3mw_default_documentation_indicator');"><a id="top"></a>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		fav	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+<a href="Package_Qc33UQWGAqAkAx80.html" class="PageParentTitle">DiagramasCasoUso : Paquete</a>	</p>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Diagrama de Casos de Uso - Registro de recursos y lugares		</span>
+<a onclick="javascript: showVpLink('fav.vpp://diagram/I.nML4WGAqAkA3mc', 'Registro de recursos y lugares\nfav.vpp://diagram/I.nML4WGAqAkA3mc', 'Registro de recursos y lugares', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|318.0|440.0|141.0|40.0|UseCase_RSAmL4WGAqAkA3t0.html|UseCase_RSAmL4WGAqAkA3t0.html|RSAmL4WGAqAkA3tz" id="optionRSAmL4WGAqAkA3tz">Registrar un LugarPractica : Use Case</option>
+<option value="shape|317.0|347.0|142.0|40.0|UseCase_w2dGL4WGAqAkA3sr.html|UseCase_w2dGL4WGAqAkA3sr.html|w2dGL4WGAqAkA3sq" id="optionw2dGL4WGAqAkA3sq">Registrar un LugarExamen : Use Case</option>
+<option value="shape|326.0|254.0|124.0|40.0|UseCase_DEmGL4WGAqAkA3re.html|UseCase_DEmGL4WGAqAkA3re.html|DEmGL4WGAqAkA3rd" id="optionDEmGL4WGAqAkA3rd">Registrar un Remolque : Use Case</option>
+<option value="shape|330.0|161.0|116.0|40.0|UseCase_NS_6L4WGAqAkA3qV.html|UseCase_NS_6L4WGAqAkA3qV.html|NS_6L4WGAqAkA3qU" id="optionNS_6L4WGAqAkA3qU">Registrar un Vehiculo : Use Case</option>
+<option value="shape|336.0|68.0|105.0|40.0|UseCase_Sf96L4WGAqAkA3pU.html|UseCase_Sf96L4WGAqAkA3pU.html|Sf96L4WGAqAkA3pT" id="optionSf96L4WGAqAkA3pT">Registrar un Buque : Use Case</option>
+<option value="shape|184.0|2.0|413.0|552.0|System_8zSKlwWGAqAkAz3c.html|System_8zSKlwWGAqAkAz3c.html|B5PaL4WGAqAkA3oI" id="optionB5PaL4WGAqAkA3oI">Sistema : System</option>
+<option value="shape|14.0|248.0|30.0|60.0|Actor_3mbXUQWGAqAkAx6_.html|Actor_3mbXUQWGAqAkAx6_.html|Bd4sL4WGAqAkA3mw" id="optionBd4sL4WGAqAkA3mw">Gestor : Actor</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/Registro_de_recursos_y_lugares.png" usemap="#diagram_map" class="Image" width="601" height="558"/>
+					<map name="diagram_map">
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;El 
+      Gestor solicita registrar un Buque, precisa informaci&amp;#243;n, caracter&amp;#237;sticas 
+      y alcance pertinentes, confirma o descarta la propuesta de identidad 
+      nueva y recibe la identidad conservada o reconocida, los impedimentos o 
+      los l&amp;#237;mites conocidos.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="336.0, 78.89577, 44.0, 263.41693, 44.0, 279.47232, 44.0, 279.47232, 336.0, 94.95114, 336.0, 78.89577" coords2="336.0, 78.89577, 44.0, 263.41693, 44.0, 279.47232, 44.0, 279.47232, 336.0, 94.95114, 336.0, 78.89577" shape="poly" alt=":Association" id="areadiagram_map_5Lb6L4WGAqAkA3p__default" href="Association_Izb6L4WGAqAkA3p6.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;El 
+      Gestor solicita registrar un Vehiculo, precisa informaci&amp;#243;n, 
+      caracter&amp;#237;sticas y alcance pertinentes, confirma o descarta la propuesta 
+      de identidad nueva y recibe la identidad conservada o reconocida, los 
+      impedimentos o los l&amp;#237;mites conocidos.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="330.0, 173.21053, 44.0, 263.5263, 44.0, 263.5263, 44.0, 278.78217, 44.0, 278.78217, 330.0, 188.16832, 330.0, 188.16832, 330.0, 173.21053" coords2="330.0, 173.21053, 44.0, 263.5263, 44.0, 263.5263, 44.0, 278.78217, 44.0, 278.78217, 330.0, 188.16832, 330.0, 188.16832, 330.0, 173.21053" shape="poly" alt=":Association" id="areadiagram_map_FR_6L4WGAqAkA3qu_default" href="Association_Yh_6L4WGAqAkA3qp.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;El 
+      Gestor solicita registrar un Remolque, precisa informaci&amp;#243;n, 
+      caracter&amp;#237;sticas y alcance pertinentes, confirma o descarta la propuesta 
+      de identidad nueva y recibe la identidad conservada o reconocida, los 
+      impedimentos o los l&amp;#237;mites conocidos.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="44.0, 265.06622, 44.0, 279.06622, 44.0, 279.06622, 326.0, 280.93378, 326.0, 280.93378, 326.0, 266.93378, 326.0, 266.93378, 44.0, 265.06622" coords2="44.0, 265.06622, 44.0, 279.06622, 44.0, 279.06622, 326.0, 280.93378, 326.0, 280.93378, 326.0, 266.93378, 326.0, 266.93378, 44.0, 265.06622" shape="poly" alt=":Association" id="areadiagram_map_v5mGL4WGAqAkA3r3_default" href="Association_7imGL4WGAqAkA3ry.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Gestor 
+      solicita y precisa el registro de un lugar de examen bajo autorizaci&amp;#243;n 
+      espec&amp;#237;fica y recibe la identidad y alcance conservados o sus l&amp;#237;mites, 
+      sin adquirir autorizaci&amp;#243;n general de uso ni asignar el lugar a una 
+      convocatoria o alumno.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="44.0, 264.4138, 44.0, 279.78006, 317.0, 373.5945, 317.0, 358.55173, 44.0, 264.4138" coords2="44.0, 264.4138, 44.0, 279.78006, 317.0, 373.5945, 317.0, 358.55173, 44.0, 264.4138" shape="poly" alt=":Association" id="areadiagram_map_MxdGL4WGAqAkA3tE_default" href="Association_thdGL4WGAqAkA3s_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Gestor 
+      solicita y precisa el registro de un lugar de pr&amp;#225;ctica bajo autorizaci&amp;#243;n 
+      espec&amp;#237;fica y recibe la identidad y alcance conservados o sus l&amp;#237;mites, 
+      sin asignarlo a una actividad ni acreditar su adecuaci&amp;#243;n o utilizaci&amp;#243;n 
+      efectiva.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="44.0, 263.74048, 44.0, 280.22147, 44.0, 280.22147, 318.0, 467.94464, 318.0, 467.94464, 318.0, 451.46365, 318.0, 451.46365, 44.0, 263.74048" coords2="44.0, 263.74048, 44.0, 280.22147, 44.0, 280.22147, 318.0, 467.94464, 318.0, 467.94464, 318.0, 451.46365, 318.0, 451.46365, 44.0, 263.74048" shape="poly" alt=":Association" id="areadiagram_map_sOAmL4WGAqAkA3uN_default" href="Association_DWAmL4WGAqAkA3uI.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado registrar una identidad funcional reutilizable de 
+      lugar de pr&amp;#225;ctica con informaci&amp;#243;n y alcance suficientes, sin duplicar 
+      lugares existentes, crear localizaciones espec&amp;#237;ficas innecesarias cuando 
+      basta el Centro ni acreditar aptitud universal, asignaci&amp;#243;n o utilizaci&amp;#243;n 
+      efectiva.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="318, 440, 459, 480" coords2="318, 440, 459, 480" shape="rect" alt="Registrar un LugarPractica:Use Case" id="areadiagram_map_RSAmL4WGAqAkA3tz_default" href="UseCase_RSAmL4WGAqAkA3t0.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado registrar una identidad funcional reutilizable de 
+      lugar de examen, con informaci&amp;#243;n y alcance suficientes, sin duplicar 
+      lugares existentes, confundirla con Centro o lugar de pr&amp;#225;ctica ni 
+      acreditar aptitud universal o asignaci&amp;#243;n a una convocatoria o alumno.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="317, 347, 459, 387" coords2="317, 347, 459, 387" shape="rect" alt="Registrar un LugarExamen:Use Case" id="areadiagram_map_w2dGL4WGAqAkA3sq_default" href="UseCase_w2dGL4WGAqAkA3sr.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado registrar la identidad funcional reutilizable de un 
+      Remolque o reconocer uno existente inequ&amp;#237;voco admisible sin duplicarlo, 
+      conservando informaci&amp;#243;n y fundamento exigibles y comunicando el 
+      resultado real, sin acreditar disponibilidad, capacidad o compatibilidad 
+      ni crear conductor, relaciones o traslados autom&amp;#225;ticamente.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="326, 254, 450, 294" coords2="326, 254, 450, 294" shape="rect" alt="Registrar un Remolque:Use Case" id="areadiagram_map_DEmGL4WGAqAkA3rd_default" href="UseCase_DEmGL4WGAqAkA3re.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado registrar la identidad funcional reutilizable de un 
+      Vehiculo o reconocer uno existente inequ&amp;#237;voco admisible sin duplicarlo, 
+      conservando informaci&amp;#243;n y fundamento exigibles y comunicando el 
+      resultado real, sin acreditar disponibilidad o compatibilidad ni crear 
+      conductor, relaciones o traslados autom&amp;#225;ticamente.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="330, 161, 446, 201" coords2="330, 161, 446, 201" shape="rect" alt="Registrar un Vehiculo:Use Case" id="areadiagram_map_NS_6L4WGAqAkA3qU_default" href="UseCase_NS_6L4WGAqAkA3qV.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Arial, sans-serif&amp;quot; size=&amp;quot;17px&amp;quot; style=&amp;quot;color:rgb(23, 33, 43);font-size:17px;&amp;quot;&amp;gt;Permite 
+      al Gestor autorizado registrar la identidad funcional reutilizable de un 
+      Buque o reconocer uno existente inequ&amp;#237;voco admisible sin duplicarlo, 
+      conservando informaci&amp;#243;n y fundamento exigibles y comunicando el 
+      resultado real, sin acreditar disponibilidad o aptitud ni crear 
+      relaciones o usos autom&amp;#225;ticamente.&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="336, 68, 441, 108" coords2="336, 68, 441, 108" shape="rect" alt="Registrar un Buque:Use Case" id="areadiagram_map_Sf96L4WGAqAkA3pT_default" href="UseCase_Sf96L4WGAqAkA3pU.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9760..9835&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;Delimita 
+      los objetivos representados dentro del Sistema FAVM en esta vista,&amp;lt;/font&amp;gt;&amp;lt;/span&amp;gt;&amp;lt;font face=&amp;quot;Helvetica, Arial, freesans, sans-serif&amp;quot; size=&amp;quot;13px&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-size:13px;&amp;quot;&amp;gt;&amp;lt;span display=&amp;quot;inline !important&amp;quot; float=&amp;quot;none&amp;quot; font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;&amp;nbsp;&amp;lt;/span&amp;gt;&amp;lt;span font-style=&amp;quot;normal&amp;quot; letter-spacing=&amp;quot;normal&amp;quot; md-src-pos=&amp;quot;9836..9946&amp;quot; style=&amp;quot;color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;&amp;quot; text-indent=&amp;quot;0px&amp;quot; text-transform=&amp;quot;none&amp;quot; white-space=&amp;quot;normal&amp;quot; word-spacing=&amp;quot;0px&amp;quot;&amp;gt;manteniendo 
+      fuera a los Actores externos y sin definir una nueva entidad funcional o 
+      subsistema independiente.&amp;lt;/span&amp;gt;&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="184, 2, 597, 554" coords2="184, 2, 597, 554" shape="rect" alt="Sistema:System" id="areadiagram_map_B5PaL4WGAqAkA3oI_default" href="System_8zSKlwWGAqAkAz3c.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Actor funcional externo que act&amp;#250;a bajo el contexto de gesti&amp;#243;n 
+      correspondiente para iniciar y participar en objetivos funcionales del 
+      Sistema cuya realizaci&amp;#243;n requiere la intervenci&amp;#243;n de un Gestor, sin que 
+      su condici&amp;#243;n implique por s&amp;#237; misma autorizaci&amp;#243;n universal para cualquier 
+      actuaci&amp;#243;n.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="14, 248, 44, 308" coords2="14, 248, 44, 308" shape="rect" alt="Gestor:Actor" id="areadiagram_map_Bd4sL4WGAqAkA3mw_default" href="Actor_3mbXUQWGAqAkAx6_.html" onmouseover="storeReferenceAndSubdiagramInfos('diagram','14, 248, 44, 308',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('InteractionDiagram_3HuaQQWGAqAkAxd1.html?shapeid=D3n6QQWGAqAkAxfA/Gestor/Actor','InteractionDiagram_u8NmsQWGAqAkAwmC.html?shapeid=jtsWsQWGAqAkAwmp/Gestor/Actor','InteractionDiagram_2sP9zQWGAqAkAwka.html?shapeid=BlNDzQWGAqAkAw3Y/Gestor/Actor','InteractionDiagram_sOYinQWGAqAkAw5K.html?shapeid=4eWinQWGAqAkAw6t/Gestor/Actor','InteractionDiagram_cZffwwWGAqAkAyQt.html?shapeid=8KY_wwWGAqAkAyQ7/Gestor/Actor','InteractionDiagram_Ccw58wWGAqAkAyyH.html?shapeid=AXE58wWGAqAkAyyV/Gestor/Actor','InteractionDiagram_1iaAmwWGAqAkAyll.html?shapeid=gnmAmwWGAqAkAyl4/Gestor/Actor','InteractionDiagram_fWkF_wWGAqAkA0Or.html?shapeid=adeF.wWGAqAkA0Qs/Gestor/Actor','InteractionDiagram_lm_KFwWGAqAkAzZO.html?shapeid=58VOFwWGAqAkAzc6/Gestor/Actor','InteractionDiagram_gXYqtwWGAqAkAzW8.html?shapeid=gfMqtwWGAqAkAzXQ/Gestor/Actor','InteractionDiagram_V9gA7wWGAqAkAwkq.html?shapeid=8UoA7wWGAqAkAwqU/Gestor/Actor','InteractionDiagram_bvRWzoWGAqAkA2Bj.html?shapeid=ALjWzoWGAqAkA2B3/Gestor/Actor','InteractionDiagram_QoK4noWGAqAkA3Bb.html?shapeid=GdN4noWGAqAkA3CC/Gestor/Actor','InteractionDiagram_wKVCXoWGAqAkA4X4.html?shapeid=W4TCXoWGAqAkA4YI/Gestor/Actor','InteractionDiagram_jhM5yoWGAqAkA1UN.html?shapeid=PYtM_oWGAqAkA2x4/Gestor/Actor','InteractionDiagram_mNBuuIWGAqAkAwkk.html?shapeid=fUFtr4WGAqAkA08n/Gestor/Actor')),hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Bd4sL4WGAqAkA3mw_default_transitor_indicator" onmouseover="storeReferenceAndSubdiagramInfos('diagram','14, 248, 44, 308',new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array(),new Array('InteractionDiagram_3HuaQQWGAqAkAxd1.html?shapeid=D3n6QQWGAqAkAxfA/Gestor/Actor','InteractionDiagram_u8NmsQWGAqAkAwmC.html?shapeid=jtsWsQWGAqAkAwmp/Gestor/Actor','InteractionDiagram_2sP9zQWGAqAkAwka.html?shapeid=BlNDzQWGAqAkAw3Y/Gestor/Actor','InteractionDiagram_sOYinQWGAqAkAw5K.html?shapeid=4eWinQWGAqAkAw6t/Gestor/Actor','InteractionDiagram_cZffwwWGAqAkAyQt.html?shapeid=8KY_wwWGAqAkAyQ7/Gestor/Actor','InteractionDiagram_Ccw58wWGAqAkAyyH.html?shapeid=AXE58wWGAqAkAyyV/Gestor/Actor','InteractionDiagram_1iaAmwWGAqAkAyll.html?shapeid=gnmAmwWGAqAkAyl4/Gestor/Actor','InteractionDiagram_fWkF_wWGAqAkA0Or.html?shapeid=adeF.wWGAqAkA0Qs/Gestor/Actor','InteractionDiagram_lm_KFwWGAqAkAzZO.html?shapeid=58VOFwWGAqAkAzc6/Gestor/Actor','InteractionDiagram_gXYqtwWGAqAkAzW8.html?shapeid=gfMqtwWGAqAkAzXQ/Gestor/Actor','InteractionDiagram_V9gA7wWGAqAkAwkq.html?shapeid=8UoA7wWGAqAkAwqU/Gestor/Actor','InteractionDiagram_bvRWzoWGAqAkA2Bj.html?shapeid=ALjWzoWGAqAkA2B3/Gestor/Actor','InteractionDiagram_QoK4noWGAqAkA3Bb.html?shapeid=GdN4noWGAqAkA3CC/Gestor/Actor','InteractionDiagram_wKVCXoWGAqAkA4X4.html?shapeid=W4TCXoWGAqAkA4YI/Gestor/Actor','InteractionDiagram_jhM5yoWGAqAkA1UN.html?shapeid=PYtM_oWGAqAkA2x4/Gestor/Actor','InteractionDiagram_mNBuuIWGAqAkAwkk.html?shapeid=fUFtr4WGAqAkA08n/Gestor/Actor'))">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_5Lb6L4WGAqAkA3p__default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_FR_6L4WGAqAkA3qu_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_v5mGL4WGAqAkA3r3_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_MxdGL4WGAqAkA3tE_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_sOAmL4WGAqAkA3uN_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_RSAmL4WGAqAkA3tz_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_w2dGL4WGAqAkA3sq_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_DEmGL4WGAqAkA3rd_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_NS_6L4WGAqAkA3qU_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Sf96L4WGAqAkA3pT_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_B5PaL4WGAqAkA3oI_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Bd4sL4WGAqAkA3mw_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Nombre</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase_RSAmL4WGAqAkA3t0.html" class="ItemLink">Registrar un LugarPractica : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="17px" style="color:rgb(23, 33, 43);font-size:17px;">Permite 
+      al Gestor autorizado registrar una identidad funcional reutilizable de 
+      lugar de pr&#225;ctica con informaci&#243;n y alcance suficientes, sin duplicar 
+      lugares existentes, crear localizaciones espec&#237;ficas innecesarias cuando 
+      basta el Centro ni acreditar aptitud universal, asignaci&#243;n o utilizaci&#243;n 
+      efectiva.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase_w2dGL4WGAqAkA3sr.html" class="ItemLink">Registrar un LugarExamen : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="17px" style="color:rgb(23, 33, 43);font-size:17px;">Permite 
+      al Gestor autorizado registrar una identidad funcional reutilizable de 
+      lugar de examen, con informaci&#243;n y alcance suficientes, sin duplicar 
+      lugares existentes, confundirla con Centro o lugar de pr&#225;ctica ni 
+      acreditar aptitud universal o asignaci&#243;n a una convocatoria o alumno.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase_DEmGL4WGAqAkA3re.html" class="ItemLink">Registrar un Remolque : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="17px" style="color:rgb(23, 33, 43);font-size:17px;">Permite 
+      al Gestor autorizado registrar la identidad funcional reutilizable de un 
+      Remolque o reconocer uno existente inequ&#237;voco admisible sin duplicarlo, 
+      conservando informaci&#243;n y fundamento exigibles y comunicando el 
+      resultado real, sin acreditar disponibilidad, capacidad o compatibilidad 
+      ni crear conductor, relaciones o traslados autom&#225;ticamente.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase_NS_6L4WGAqAkA3qV.html" class="ItemLink">Registrar un Vehiculo : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="17px" style="color:rgb(23, 33, 43);font-size:17px;">Permite 
+      al Gestor autorizado registrar la identidad funcional reutilizable de un 
+      Vehiculo o reconocer uno existente inequ&#237;voco admisible sin duplicarlo, 
+      conservando informaci&#243;n y fundamento exigibles y comunicando el 
+      resultado real, sin acreditar disponibilidad o compatibilidad ni crear 
+      conductor, relaciones o traslados autom&#225;ticamente.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/UseCase.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/UseCase.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="UseCase_Sf96L4WGAqAkA3pU.html" class="ItemLink">Registrar un Buque : Use Case</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="background-color:rgb(241, 247, 248);color:rgb(23, 33, 43);font-weight:400;font-size:17px;font-family:Arial, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Arial, sans-serif" size="17px" style="color:rgb(23, 33, 43);font-size:17px;">Permite 
+      al Gestor autorizado registrar la identidad funcional reutilizable de un 
+      Buque o reconocer uno existente inequ&#237;voco admisible sin duplicarlo, 
+      conservando informaci&#243;n y fundamento exigibles y comunicando el 
+      resultado real, sin acreditar disponibilidad o aptitud ni crear 
+      relaciones o usos autom&#225;ticamente.</font></span>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/System.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/System.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="System_8zSKlwWGAqAkAz3c.html" class="ItemLink">Sistema : Sistema</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <span font-style="normal" letter-spacing="normal" md-src-pos="9760..9835" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px"><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;">Delimita 
+      los objetivos representados dentro del Sistema FAVM en esta vista,</font></span><font face="Helvetica, Arial, freesans, sans-serif" size="13px" style="color:rgb(8, 8, 8);font-size:13px;"><span display="inline !important" float="none" font-style="normal" letter-spacing="normal" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">&nbsp;</span><span font-style="normal" letter-spacing="normal" md-src-pos="9836..9946" style="color:rgb(8, 8, 8);font-weight:400;font-size:13px;font-family:Helvetica, Arial, freesans, sans-serif;text-align:start;" text-indent="0px" text-transform="none" white-space="normal" word-spacing="0px">manteniendo 
+      fuera a los Actores externos y sin definir una nueva entidad funcional o 
+      subsistema independiente.</span></font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Actor.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Actor.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="Actor_3mbXUQWGAqAkAx6_.html" class="ItemLink">Gestor : Actor</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Actor funcional externo que act&#250;a bajo el contexto de gesti&#243;n 
+      correspondiente para iniciar y participar en objetivos funcionales del 
+      Sistema cuya realizaci&#243;n requiere la intervenci&#243;n de un Gestor, sin que 
+      su condici&#243;n implique por s&#237; misma autorizaci&#243;n universal para cualquier 
+      actuaci&#243;n.
+    </p>
+  </body></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		fav	</div>
+</body>
+</html>

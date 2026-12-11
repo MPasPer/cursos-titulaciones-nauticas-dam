@@ -1,0 +1,2439 @@
+<html>
+<head>
+	<META http-equiv="Content-Type" content="text/html; charset=UTF-8">
+	<link rel="stylesheet" href="report.css" type="text/css"/>
+	<title>Diagrama de Actividad - DA-004 — Restablecer administrativamente credenciales</title>
+	<META name="Description" content="Representa funcionalmente el restablecimiento administrativo de las credenciales o evidencias de autenticación de otro Usuario por un Administrador del Sistema, incluyendo identificación del Usuario afectado, comprobación del contexto administrativo y de la autorización efectiva, causa funcional, aplicación del restablecimiento, determinación del estado efectivo, tratamiento del estado inicialmente indeterminado, credenciales provisionales, trazabilidad, incidencias y comunicación posterior al Usuario."/>
+	<script type="text/javascript" src="report.js"></script>
+	<script type="text/javascript" src="link_popup.js"></script>
+	<script type="text/javascript" src="tooltip.js"></script>
+</head>
+<body style="margin-left: 10px; margin-right: 10px; margin-top: 10px; margin-bottom: 10px;" onload="initPage();initDiagram();initGridDiagram();showDefaultDocumentationIcon('diagram','649, 1930, 669, 1970', 'areadiagram_map_KkUOzgWGAqAkAwjc_default_documentation_indicator');showDefaultDocumentationIcon('diagram','246, 2489, 578, 2555', 'areadiagram_map_zptozgWGAqAkAyua_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 2672, 669, 2692', 'areadiagram_map_Eg5IzgWGAqAkAytP_default_documentation_indicator');showDefaultDocumentationIcon('diagram','909, 2566, 929, 2606', 'areadiagram_map_F.qQzgWGAqAkAyqE_default_documentation_indicator');showDefaultDocumentationIcon('diagram','569, 2566, 749, 2606', 'areadiagram_map_zQgQzgWGAqAkAyp4_default_documentation_indicator');showDefaultDocumentationIcon('diagram','909, 2354, 929, 2394', 'areadiagram_map_rc8jTgWGAqAkAyod_default_documentation_indicator');showDefaultDocumentationIcon('diagram','1619, 2616, 1799, 2656', 'areadiagram_map_OGH9TgWGAqAkAynb_default_documentation_indicator');showDefaultDocumentationIcon('diagram','586, 2354, 733, 2394', 'areadiagram_map_DIC9TgWGAqAkAyl8_default_documentation_indicator');showDefaultDocumentationIcon('diagram','831, 2460, 1008, 2500', 'areadiagram_map_3zGdTgWGAqAkAyk3_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 2248, 669, 2288', 'areadiagram_map_nXhtTgWGAqAkAyjN_default_documentation_indicator');showDefaultDocumentationIcon('diagram','909, 2248, 929, 2288', 'areadiagram_map_JKYtTgWGAqAkAyiW_default_documentation_indicator');showDefaultDocumentationIcon('diagram','829, 2142, 1009, 2182', 'areadiagram_map_V0mNTgWGAqAkAyhs_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 2142, 669, 2182', 'areadiagram_map_Xw31TgWGAqAkAygh_default_documentation_indicator');showDefaultDocumentationIcon('diagram','569, 2036, 749, 2076', 'areadiagram_map_4AJ1TgWGAqAkAyfn_default_documentation_indicator');showDefaultDocumentationIcon('diagram','569, 1824, 749, 1864', 'areadiagram_map_icRVTgWGAqAkAyeB_default_documentation_indicator');showDefaultDocumentationIcon('diagram','569, 1718, 749, 1758', 'areadiagram_map_zmIVTgWGAqAkAydO_default_documentation_indicator');showDefaultDocumentationIcon('diagram','909, 1728, 929, 1748', 'areadiagram_map_MmypTgWGAqAkAyNm_default_documentation_indicator');showDefaultDocumentationIcon('diagram','834, 1612, 1004, 1652', 'areadiagram_map_DNYpTgWGAqAkAyNa_default_documentation_indicator');showDefaultDocumentationIcon('diagram','829, 1506, 1009, 1546', 'areadiagram_map_SWqxTgWGAqAkAyLo_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 1506, 669, 1546', 'areadiagram_map_u8HhTgWGAqAkAyIt_default_documentation_indicator');showDefaultDocumentationIcon('diagram','909, 1400, 929, 1440', 'areadiagram_map_TyihTgWGAqAkAyH9_default_documentation_indicator');showDefaultDocumentationIcon('diagram','829, 1294, 1009, 1334', 'areadiagram_map_2h0BTgWGAqAkAyG4_default_documentation_indicator');showDefaultDocumentationIcon('diagram','755, 921, 1084, 976', 'areadiagram_map_WC..TgWGAqAkAyFt_default_documentation_indicator');showDefaultDocumentationIcon('diagram','829, 1188, 1009, 1228', 'areadiagram_map_jiU.TgWGAqAkAyFF_default_documentation_indicator');showDefaultDocumentationIcon('diagram','829, 1082, 1009, 1122', 'areadiagram_map_TRbeTgWGAqAkAyEt_default_documentation_indicator');showDefaultDocumentationIcon('diagram','579, 1612, 740, 1652', 'areadiagram_map_eTvuTgWGAqAkAyDH_default_documentation_indicator');showDefaultDocumentationIcon('diagram','405, 1400, 585, 1440', 'areadiagram_map_v0CuTgWGAqAkAyBM_default_documentation_indicator');showDefaultDocumentationIcon('diagram','374, 1506, 394, 1546', 'areadiagram_map_KPfOTgWGAqAkAyAI_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 1400, 669, 1440', 'areadiagram_map_ntm2TgWGAqAkAx99_default_documentation_indicator');showDefaultDocumentationIcon('diagram','588, 1294, 730, 1334', 'areadiagram_map_zBg2TgWGAqAkAx9G_default_documentation_indicator');showDefaultDocumentationIcon('diagram','596, 1188, 723, 1228', 'areadiagram_map_ajBWTgWGAqAkAx8I_default_documentation_indicator');showDefaultDocumentationIcon('diagram','374, 1622, 394, 1642', 'areadiagram_map_OhyWTgWGAqAkAx7N_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 1082, 669, 1122', 'areadiagram_map_J4.6TgWGAqAkAx3L_default_documentation_indicator');showDefaultDocumentationIcon('diagram','569, 976, 749, 1016', 'areadiagram_map_r286TgWGAqAkAx2W_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 870, 669, 910', 'areadiagram_map_9nlaTgWGAqAkAx0q_default_documentation_indicator');showDefaultDocumentationIcon('diagram','847, 764, 992, 804', 'areadiagram_map_Tj3qTgWGAqAkAxy__default_documentation_indicator');showDefaultDocumentationIcon('diagram','294, 1294, 474, 1334', 'areadiagram_map__v9qTgWGAqAkAxy2_default_documentation_indicator');showDefaultDocumentationIcon('diagram','575, 764, 744, 804', 'areadiagram_map_f9nKTgWGAqAkAxxM_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 658, 669, 698', 'areadiagram_map_eeHyTgWGAqAkAxvL_default_documentation_indicator');showDefaultDocumentationIcon('diagram','575, 552, 744, 592', 'areadiagram_map_k2wyTgWGAqAkAxt1_default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 446, 669, 486', 'areadiagram_map_BLQSTgWGAqAkAxmw_default_documentation_indicator');showDefaultDocumentationIcon('diagram','374, 1188, 394, 1228', 'areadiagram_map_jYBiTgWGAqAkAxli_default_documentation_indicator');showDefaultDocumentationIcon('diagram','569, 340, 749, 380', 'areadiagram_map_SvlCTgWGAqAkAxj._default_documentation_indicator');showDefaultDocumentationIcon('diagram','649, 234, 669, 274', 'areadiagram_map_.fDsTgWGAqAkAxiY_default_documentation_indicator');showDefaultDocumentationIcon('diagram','587, 128, 731, 168', 'areadiagram_map_csu_jgWGAqAkAxhZ_default_documentation_indicator');showDefaultDocumentationIcon('diagram','30, 128, 210, 168', 'areadiagram_map_BkvrjgWGAqAkAxfZ_default_documentation_indicator');showDefaultDocumentationIcon('diagram','1593, 4, 1826, 19', 'areadiagram_map_U78rjgWGAqAkAxes_default_documentation_indicator');showDefaultDocumentationIcon('diagram','236, 4, 1593, 19', 'areadiagram_map_AhVjjgWGAqAkAwtQ_default_documentation_indicator');showDefaultDocumentationIcon('diagram','4, 4, 236, 19', 'areadiagram_map_s.VjjgWGAqAkAwtK_default_documentation_indicator');"><a id="top"></a>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_top">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-top: 2px #FF0000 solid;" id="spotlight_bottom">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_left">
+	</div>
+	<div style="position:absolute; z-index:2; visibility:hidden;border-left: 2px #FF0000 solid;" id="spotlight_right">
+	</div>
+	<canvas width="100" style="position:absolute; z-index:2; visibility:hidden" id="spotlight_c" height="100">
+	</canvas>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesTop">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; width:100px; height:100px; z-index:1; visibility:hidden" id="spotLightResourcesRight">
+		<table border="0" cellpadding="0" cellspacing="0">
+			<tr>
+				<td>
+<a href="#top"><img style="border:none" src="../images/icons/BackToTop.gif" alt="Back to top"/></a>				</td>
+			</tr>
+			<tr>
+				<td>
+<a href="javascript:clearSpotLightFromOpenSpecButton();"><img style="border:none" src="../images/icons/OpenSpecification.gif" alt="Open specification"/></a>				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute;z-index:4;visibility:hidden" id="linkPopupMenuLayer">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="linkPopupMenuTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="referenceIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Ref.gif" style="border:none" onclick="movePopupPositionToReferenceIconPosition();resetPopupForReference();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="subdiagramIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Subdiagram.gif" style="border:none" onclick="movePopupPositionToSubdiagramIconPosition();resetPopupForSubdiagram();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="transitorIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Transitor.gif" style="border:none" onclick="movePopupPositionToTransitorIconPosition();resetPopupForTransitor();switchPopupShowHideStatus();" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:1; visibility:hidden; " id="documentationIconLayer">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div class="HeaderText">
+		fav	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="HeaderLine1">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine2">
+			</td>
+		</tr>
+		<tr>
+			<td class="HeaderLine3">
+			</td>
+		</tr>
+	</table>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="referencedBys">
+		<table border="0" width="100%" style="border-style:solid; border-width:1px; border-color:#000000; background:#FFFFFF; width:250px" id="referencedBysTable">
+		</table>
+	</div>
+	<div style="position:absolute; z-index:21; visibility:hidden" id="vplink">
+		<table border="1" cellpadding="0" cellspacing="0" bordercolor="#A9BFD3">
+			<tr>
+				<td>
+					<table border="0" cellpadding="0" width="100%" cellspacing="0">
+						<tr style="background:#DDDDDD">
+							<td style="font-size: 12px;" align="left">
+								<select onchange="vpLinkToggleName()" id="vplink-linkType">
+	<option value="Project Link">Project Link</option>
+	<option value="Page URL">Page URL</option>
+</select>
+							</td>
+							<td style="font-size: 12px;" align="right">
+								<input onclick="javascript: vpLinkToggleName()" id="vplink-checkbox" type="checkbox" />
+								<label for="vplink-checkbox">with Name</label>							</td>
+						</tr>
+					</table>
+				</td>
+			</tr>
+			<tr>
+				<td>
+					<textarea id="vplink-text" style="width: 348px; height: 60px; border-color: #7EADD9; outline: none;"></textarea>				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+<a href="Package_uYqfEgWGAqAkAxKR.html" class="PageParentTitle">DiagramasActividad : Paquete</a>	</p>
+	<p class="PageTitle">
+		<span id="PageTitleText">
+			Diagrama de Actividad - DA-004 — Restablecer administrativamente credenciales		</span>
+<a onclick="javascript: showVpLink('fav.vpp://diagram/cIgjjgWGAqAkAwm4', 'DA-004 &#x2014; Restablecer administrativamente credenciales\nfav.vpp://diagram/cIgjjgWGAqAkAwm4', 'DA-004 &#x2014; Restablecer administrativamente credenciales', this); return false;" style="padding-left: 16px; font-size: 12px" href="#"><img src="../images/icons/link.png" border="0"> link</a>	</p>
+	<div style="position: relative; padding-bottom: 20px;">
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: absolute; top: 0; left: 0; z-index: 20;" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),hideLinkPopup(),hideReferencedBys();">
+			<tr>
+				<td>
+<span class="TableContent">Jump to:</span>					<select id="SelectShape" class="TableContent" onChange="scrollWin('diagram', this.value);hideLinkPopup();showSpotLight('diagram', this.value)">
+<option value="">Please select a model element</option>
+<option value="shape|649.0|1930.0|20.0|40.0|DecisionNode_KkUOzgWGAqAkAwjd.html|DecisionNode_KkUOzgWGAqAkAwjd.html|KkUOzgWGAqAkAwjc" id="optionKkUOzgWGAqAkAwjc">¿Procede comunicación al Usuario? : Decision Node</option>
+<option value="shape|246.0|2489.0|332.0|66.0|NOTE_zptozgWGAqAkAyub.html|NOTE_zptozgWGAqAkAyub.html|zptozgWGAqAkAyua" id="optionzptozgWGAqAkAyua">Unnamed Note : Note</option>
+<option value="shape|649.0|2672.0|20.0|20.0|ActivityFinalNode_kg5IzgWGAqAkAytQ.html|ActivityFinalNode_kg5IzgWGAqAkAytQ.html|Eg5IzgWGAqAkAytP" id="optionEg5IzgWGAqAkAytP">Unnamed Activity Final Node : Activity Final Node</option>
+<option value="shape|909.0|2566.0|20.0|40.0|MergeNode_F_qQzgWGAqAkAyqF.html|MergeNode_F_qQzgWGAqAkAyqF.html|F.qQzgWGAqAkAyqE" id="optionF.qQzgWGAqAkAyqE">Unnamed Merge Node : Merge Node</option>
+<option value="shape|569.0|2566.0|180.0|40.0|ActivityAction_LQgQzgWGAqAkAyp5.html|ActivityAction_LQgQzgWGAqAkAyp5.html|zQgQzgWGAqAkAyp4" id="optionzQgQzgWGAqAkAyp4">Conservar Resultado de comunicación : Action</option>
+<option value="shape|909.0|2354.0|20.0|40.0|MergeNode_rc8jTgWGAqAkAyoe.html|MergeNode_rc8jTgWGAqAkAyoe.html|rc8jTgWGAqAkAyod" id="optionrc8jTgWGAqAkAyod">Unnamed Merge Node : Merge Node</option>
+<option value="shape|1619.0|2616.0|180.0|40.0|ActivityAction_OGH9TgWGAqAkAync.html|ActivityAction_OGH9TgWGAqAkAync.html|OGH9TgWGAqAkAynb" id="optionOGH9TgWGAqAkAynb">Recibir información de restablecimiento : Action</option>
+<option value="shape|586.0|2354.0|147.0|40.0|ActivityAction_DIC9TgWGAqAkAyl9.html|ActivityAction_DIC9TgWGAqAkAyl9.html|DIC9TgWGAqAkAyl8" id="optionDIC9TgWGAqAkAyl8">Comunicar restablecimiento : Action</option>
+<option value="shape|831.0|2460.0|177.0|40.0|ActivityAction_3zGdTgWGAqAkAyk4.html|ActivityAction_3zGdTgWGAqAkAyk4.html|3zGdTgWGAqAkAyk3" id="option3zGdTgWGAqAkAyk3">Tratar incidencia de comunicación : Action</option>
+<option value="shape|649.0|2248.0|20.0|40.0|MergeNode_nXhtTgWGAqAkAyjO.html|MergeNode_nXhtTgWGAqAkAyjO.html|nXhtTgWGAqAkAyjN" id="optionnXhtTgWGAqAkAyjN">Unnamed Merge Node : Merge Node</option>
+<option value="shape|909.0|2248.0|20.0|40.0|DecisionNode_JKYtTgWGAqAkAyiX.html|DecisionNode_JKYtTgWGAqAkAyiX.html|JKYtTgWGAqAkAyiW" id="optionJKYtTgWGAqAkAyiW">¿Existe mecanismo alternativo permitido? : Decision Node</option>
+<option value="shape|829.0|2142.0|180.0|40.0|ActivityAction_V0mNTgWGAqAkAyht.html|ActivityAction_V0mNTgWGAqAkAyht.html|V0mNTgWGAqAkAyhs" id="optionV0mNTgWGAqAkAyhs">Determinar mecanismo alternativo permitido : Action</option>
+<option value="shape|649.0|2142.0|20.0|40.0|DecisionNode_Xw31TgWGAqAkAygi.html|DecisionNode_Xw31TgWGAqAkAygi.html|Xw31TgWGAqAkAygh" id="optionXw31TgWGAqAkAygh">¿Mecanismo permitido y adecuado? : Decision Node</option>
+<option value="shape|569.0|2036.0|180.0|40.0|ActivityAction_4AJ1TgWGAqAkAyfo.html|ActivityAction_4AJ1TgWGAqAkAyfo.html|4AJ1TgWGAqAkAyfn" id="option4AJ1TgWGAqAkAyfn">Determinar mecanismo de comunicación permitido : Action</option>
+<option value="shape|569.0|1824.0|180.0|40.0|ActivityAction_icRVTgWGAqAkAyeC.html|ActivityAction_icRVTgWGAqAkAyeC.html|icRVTgWGAqAkAyeB" id="optionicRVTgWGAqAkAyeB">Determinar condiciones de comunicación : Action</option>
+<option value="shape|569.0|1718.0|180.0|40.0|ActivityAction_zmIVTgWGAqAkAydP.html|ActivityAction_zmIVTgWGAqAkAydP.html|zmIVTgWGAqAkAydO" id="optionzmIVTgWGAqAkAydO">Conservar trazabilidad del restablecimiento realizado : Action</option>
+<option value="shape|909.0|1728.0|20.0|20.0|ActivityFinalNode_MmypTgWGAqAkAyNn.html|ActivityFinalNode_MmypTgWGAqAkAyNn.html|MmypTgWGAqAkAyNm" id="optionMmypTgWGAqAkAyNm">Unnamed Activity Final Node : Activity Final Node</option>
+<option value="shape|834.0|1612.0|170.0|40.0|ActivityAction_DNYpTgWGAqAkAyNb.html|ActivityAction_DNYpTgWGAqAkAyNb.html|DNYpTgWGAqAkAyNa" id="optionDNYpTgWGAqAkAyNa">Conservar estado indeterminado : Action</option>
+<option value="shape|829.0|1506.0|180.0|40.0|ActivityAction_SWqxTgWGAqAkAyLp.html|ActivityAction_SWqxTgWGAqAkAyLp.html|SWqxTgWGAqAkAyLo" id="optionSWqxTgWGAqAkAyLo">Actualizar trazabilidad como restablecimiento no realizado : Action</option>
+<option value="shape|649.0|1506.0|20.0|40.0|MergeNode_u8HhTgWGAqAkAyIu.html|MergeNode_u8HhTgWGAqAkAyIu.html|u8HhTgWGAqAkAyIt" id="optionu8HhTgWGAqAkAyIt">Unnamed Merge Node : Merge Node</option>
+<option value="shape|909.0|1400.0|20.0|40.0|DecisionNode_TyihTgWGAqAkAyH_.html|DecisionNode_TyihTgWGAqAkAyH_.html|TyihTgWGAqAkAyH9" id="optionTyihTgWGAqAkAyH9">¿Estado posteriormente determinado? : Decision Node</option>
+<option value="shape|829.0|1294.0|180.0|40.0|ActivityAction_2h0BTgWGAqAkAyG5.html|ActivityAction_2h0BTgWGAqAkAyG5.html|2h0BTgWGAqAkAyG4" id="option2h0BTgWGAqAkAyG4">Intentar resolver estado indeterminado : Action</option>
+<option value="shape|755.0|921.0|329.0|55.0|NOTE_WC__TgWGAqAkAyFu.html|NOTE_WC__TgWGAqAkAyFu.html|WC..TgWGAqAkAyFt" id="optionWC..TgWGAqAkAyFt">Unnamed Note : Note</option>
+<option value="shape|829.0|1188.0|180.0|40.0|ActivityAction_jiU_TgWGAqAkAyFG.html|ActivityAction_jiU_TgWGAqAkAyFG.html|jiU.TgWGAqAkAyFF" id="optionjiU.TgWGAqAkAyFF">Tratar incidencia de estado indeterminado : Action</option>
+<option value="shape|829.0|1082.0|180.0|40.0|ActivityAction_TRbeTgWGAqAkAyEu.html|ActivityAction_TRbeTgWGAqAkAyEu.html|TRbeTgWGAqAkAyEt" id="optionTRbeTgWGAqAkAyEt">Conservar trazabilidad del estado indeterminado : Action</option>
+<option value="shape|579.0|1612.0|161.0|40.0|ActivityAction_eTvuTgWGAqAkAyDI.html|ActivityAction_eTvuTgWGAqAkAyDI.html|eTvuTgWGAqAkAyDH" id="optioneTvuTgWGAqAkAyDH">Establecer carácter provisional : Action</option>
+<option value="shape|405.0|1400.0|180.0|40.0|ActivityAction_v0CuTgWGAqAkAyBN.html|ActivityAction_v0CuTgWGAqAkAyBN.html|v0CuTgWGAqAkAyBM" id="optionv0CuTgWGAqAkAyBM">Conservar trazabilidad del restablecimiento no realizado : Action</option>
+<option value="shape|374.0|1506.0|20.0|40.0|MergeNode_KPfOTgWGAqAkAyAJ.html|MergeNode_KPfOTgWGAqAkAyAJ.html|KPfOTgWGAqAkAyAI" id="optionKPfOTgWGAqAkAyAI">Unnamed Merge Node : Merge Node</option>
+<option value="shape|649.0|1400.0|20.0|40.0|DecisionNode_ntm2TgWGAqAkAx9_.html|DecisionNode_ntm2TgWGAqAkAx9_.html|ntm2TgWGAqAkAx99" id="optionntm2TgWGAqAkAx99">¿Estado efectivo del restablecimiento? : Decision Node</option>
+<option value="shape|588.0|1294.0|142.0|40.0|ActivityAction_zBg2TgWGAqAkAx9H.html|ActivityAction_zBg2TgWGAqAkAx9H.html|zBg2TgWGAqAkAx9G" id="optionzBg2TgWGAqAkAx9G">Determinar estado efectivo : Action</option>
+<option value="shape|596.0|1188.0|127.0|40.0|ActivityAction_ajBWTgWGAqAkAx8J.html|ActivityAction_ajBWTgWGAqAkAx8J.html|ajBWTgWGAqAkAx8I" id="optionajBWTgWGAqAkAx8I">Aplicar restablecimiento : Action</option>
+<option value="shape|374.0|1622.0|20.0|20.0|ActivityFinalNode_OhyWTgWGAqAkAx7O.html|ActivityFinalNode_OhyWTgWGAqAkAx7O.html|OhyWTgWGAqAkAx7N" id="optionOhyWTgWGAqAkAx7N">Unnamed Activity Final Node : Activity Final Node</option>
+<option value="shape|649.0|1082.0|20.0|40.0|DecisionNode_J4_6TgWGAqAkAx3M.html|DecisionNode_J4_6TgWGAqAkAx3M.html|J4.6TgWGAqAkAx3L" id="optionJ4.6TgWGAqAkAx3L">¿Condiciones permiten restablecimiento? : Decision Node</option>
+<option value="shape|569.0|976.0|180.0|40.0|ActivityAction_b286TgWGAqAkAx2X.html|ActivityAction_b286TgWGAqAkAx2X.html|r286TgWGAqAkAx2W" id="optionr286TgWGAqAkAx2W">Determinar condiciones del restablecimiento : Action</option>
+<option value="shape|649.0|870.0|20.0|40.0|DecisionNode_9nlaTgWGAqAkAx0r.html|DecisionNode_9nlaTgWGAqAkAx0r.html|9nlaTgWGAqAkAx0q" id="option9nlaTgWGAqAkAx0q">¿Causa funcional suficiente? : Decision Node</option>
+<option value="shape|847.0|764.0|145.0|40.0|ActivityAction_Tj3qTgWGAqAkAxzA.html|ActivityAction_Tj3qTgWGAqAkAxzA.html|Tj3qTgWGAqAkAxy_" id="optionTj3qTgWGAqAkAxy_">Comprobar causa funcional : Action</option>
+<option value="shape|294.0|1294.0|180.0|40.0|ActivityAction_Af9qTgWGAqAkAxy3.html|ActivityAction_Af9qTgWGAqAkAxy3.html|_v9qTgWGAqAkAxy2" id="option_v9qTgWGAqAkAxy2">Conservar trazabilidad de finalización sin restablecimiento : Action</option>
+<option value="shape|575.0|764.0|169.0|40.0|ActivityAction_f9nKTgWGAqAkAxxN.html|ActivityAction_f9nKTgWGAqAkAxxN.html|f9nKTgWGAqAkAxxM" id="optionf9nKTgWGAqAkAxxM">Tratar incidencia de autorización : Action</option>
+<option value="shape|649.0|658.0|20.0|40.0|DecisionNode_eeHyTgWGAqAkAxvM.html|DecisionNode_eeHyTgWGAqAkAxvM.html|eeHyTgWGAqAkAxvL" id="optioneeHyTgWGAqAkAxvL">¿Autorización efectiva? : Decision Node</option>
+<option value="shape|575.0|552.0|169.0|40.0|ActivityAction_k2wyTgWGAqAkAxt2.html|ActivityAction_k2wyTgWGAqAkAxt2.html|k2wyTgWGAqAkAxt1" id="optionk2wyTgWGAqAkAxt1">Comprobar autorización efectiva : Action</option>
+<option value="shape|649.0|446.0|20.0|40.0|DecisionNode_BLQSTgWGAqAkAxmx.html|DecisionNode_BLQSTgWGAqAkAxmx.html|BLQSTgWGAqAkAxmw" id="optionBLQSTgWGAqAkAxmw">¿Actúa como Administrador del Sistema? : Decision Node</option>
+<option value="shape|374.0|1188.0|20.0|40.0|MergeNode_jYBiTgWGAqAkAxlj.html|MergeNode_jYBiTgWGAqAkAxlj.html|jYBiTgWGAqAkAxli" id="optionjYBiTgWGAqAkAxli">Unnamed Merge Node : Merge Node</option>
+<option value="shape|569.0|340.0|180.0|40.0|ActivityAction_SvlCTgWGAqAkAxj_.html|ActivityAction_SvlCTgWGAqAkAxj_.html|SvlCTgWGAqAkAxj." id="optionSvlCTgWGAqAkAxj.">Comprobar contexto administrativo : Action</option>
+<option value="shape|649.0|234.0|20.0|40.0|DecisionNode_BfDsTgWGAqAkAxiZ.html|DecisionNode_BfDsTgWGAqAkAxiZ.html|.fDsTgWGAqAkAxiY" id="option.fDsTgWGAqAkAxiY">¿Usuario identificado inequívocamente? : Decision Node</option>
+<option value="shape|587.0|128.0|144.0|40.0|ActivityAction_csu_jgWGAqAkAxha.html|ActivityAction_csu_jgWGAqAkAxha.html|csu_jgWGAqAkAxhZ" id="optioncsu_jgWGAqAkAxhZ">Identificar Usuario afectado : Action</option>
+<option value="shape|30.0|128.0|180.0|40.0|ActivityAction_BkvrjgWGAqAkAxfa.html|ActivityAction_BkvrjgWGAqAkAxfa.html|BkvrjgWGAqAkAxfZ" id="optionBkvrjgWGAqAkAxfZ">Solicitar restablecimiento administrativo : Action</option>
+<option value="shape|1593.0|4.0|233.0|15.0|ActivityPartition_U78rjgWGAqAkAxet.html|ActivityPartition_U78rjgWGAqAkAxet.html|U78rjgWGAqAkAxes" id="optionU78rjgWGAqAkAxes">Usuario : Activity Partition</option>
+<option value="shape|236.0|4.0|1357.0|15.0|ActivityPartition_AhVjjgWGAqAkAwtR.html|ActivityPartition_AhVjjgWGAqAkAwtR.html|AhVjjgWGAqAkAwtQ" id="optionAhVjjgWGAqAkAwtQ">Sistema : Activity Partition</option>
+<option value="shape|4.0|4.0|232.0|15.0|ActivityPartition_c_VjjgWGAqAkAwtL.html|ActivityPartition_c_VjjgWGAqAkAwtL.html|s.VjjgWGAqAkAwtK" id="options.VjjgWGAqAkAwtK">Administrador del Sistema : Activity Partition</option>
+</select>				</td>
+			</tr>
+		</table>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0" style="position: relative; top: 24;">
+			<tr>
+				<td>
+					<img id="diagram" src="../images/DA004_Restablecer_administrativamente_credenciales.png" usemap="#diagram_map" class="Image" width="1832" height="2874"/>
+					<map name="diagram_map">
+<area imageId="diagram" coords="113.0, 73.0, 113.0, 128.0, 127.0, 128.0, 127.0, 73.0" coords2="113.0, 73.0, 113.0, 128.0, 127.0, 128.0, 127.0, 73.0" shape="poly" alt=":Control Flow" id="areadiagram_map_d8EbjgWGAqAkAxf4_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="210.0, 141.0, 210.0, 155.0, 587.0, 155.0, 587.0, 141.0" coords2="210.0, 141.0, 210.0, 155.0, 587.0, 155.0, 587.0, 141.0" shape="poly" alt=":Control Flow" id="areadiagram_map_R_gQTgWGAqAkAxhv_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 168.0, 652.0, 234.0, 666.0, 234.0, 666.0, 168.0" coords2="652.0, 168.0, 652.0, 234.0, 666.0, 234.0, 666.0, 168.0" shape="poly" alt=":Control Flow" id="areadiagram_map_xcEcTgWGAqAkAxi1_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 274.0, 652.0, 340.0, 666.0, 340.0, 666.0, 274.0" coords2="652.0, 274.0, 652.0, 340.0, 666.0, 340.0, 666.0, 274.0" shape="poly" alt=":Control Flow" id="areadiagram_map_MvnCTgWGAqAkAxkb_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="379.0, 244.0, 378.99377, 247.0, 376.0, 247.0, 376.0, 261.0, 378.96466, 261.0, 377.0374, 1188.0, 391.0374, 1188.0, 392.96466, 261.0, 649.0, 261.0, 649.0, 247.0, 392.99377, 247.0, 393.0, 244.0" coords2="379.0, 244.0, 378.99377, 247.0, 376.0, 247.0, 376.0, 261.0, 378.96466, 261.0, 377.0374, 1188.0, 391.0374, 1188.0, 392.96466, 261.0, 649.0, 261.0, 649.0, 247.0, 392.99377, 247.0, 393.0, 244.0" shape="poly" alt=":Control Flow" id="areadiagram_map_hXRiTgWGAqAkAxl3_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 380.0, 652.0, 446.0, 666.0, 446.0, 666.0, 380.0" coords2="652.0, 380.0, 652.0, 446.0, 666.0, 446.0, 666.0, 380.0" shape="poly" alt=":Control Flow" id="areadiagram_map_YU0STgWGAqAkAxnF_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="379.0, 458.0, 378.99203, 460.97916, 378.99203, 460.97916, 376.0, 461.0, 376.0, 475.0, 378.9546, 474.9794, 378.9546, 474.9794, 377.04813, 1188.0, 391.04813, 1188.0, 392.95486, 474.88184, 392.95486, 474.88184, 649.0, 473.09756, 649.0, 473.09756, 649.0, 459.09756, 649.0, 459.09756, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 393.0, 458.0" coords2="379.0, 458.0, 378.99203, 460.97916, 378.99203, 460.97916, 376.0, 461.0, 376.0, 475.0, 378.9546, 474.9794, 378.9546, 474.9794, 377.04813, 1188.0, 391.04813, 1188.0, 392.95486, 474.88184, 392.95486, 474.88184, 649.0, 473.09756, 649.0, 473.09756, 649.0, 459.09756, 649.0, 459.09756, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 392.9923, 460.8816, 393.0, 458.0" shape="poly" alt=":Control Flow" id="areadiagram_map_91OSTgWGAqAkAxn._default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 486.0, 652.0, 552.0, 666.0, 552.0, 666.0, 486.0" coords2="652.0, 486.0, 652.0, 552.0, 666.0, 552.0, 666.0, 486.0" shape="poly" alt=":Control Flow" id="areadiagram_map_jtyyTgWGAqAkAxud_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 592.0, 652.0, 658.0, 666.0, 658.0, 666.0, 592.0" coords2="652.0, 592.0, 652.0, 658.0, 666.0, 658.0, 666.0, 592.0" shape="poly" alt=":Control Flow" id="areadiagram_map_BSAKTgWGAqAkAxvg_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="379.0, 670.0, 378.9889, 672.9792, 378.9889, 672.9792, 376.0, 673.0, 376.0, 687.0, 378.93665, 686.97955, 378.93665, 686.97955, 377.06717, 1188.0, 391.06717, 1188.0, 392.937, 686.88196, 392.937, 686.88196, 649.0, 685.09753, 649.0, 685.09753, 649.0, 671.09753, 649.0, 671.09753, 392.98926, 672.8816, 392.98926, 672.8816, 393.0, 670.0" coords2="379.0, 670.0, 378.9889, 672.9792, 378.9889, 672.9792, 376.0, 673.0, 376.0, 687.0, 378.93665, 686.97955, 378.93665, 686.97955, 377.06717, 1188.0, 391.06717, 1188.0, 392.937, 686.88196, 392.937, 686.88196, 649.0, 685.09753, 649.0, 685.09753, 649.0, 671.09753, 649.0, 671.09753, 392.98926, 672.8816, 392.98926, 672.8816, 393.0, 670.0" shape="poly" alt=":Control Flow" id="areadiagram_map_DeeKTgWGAqAkAxwo_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 698.0, 652.0, 764.0, 666.0, 764.0, 666.0, 698.0" coords2="652.0, 698.0, 652.0, 764.0, 666.0, 764.0, 666.0, 698.0" shape="poly" alt=":Control Flow" id="areadiagram_map_Ey8qTgWGAqAkAxx9_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="379.0, 773.0, 378.98615, 776.0, 376.0, 776.0, 376.0, 790.0, 378.92148, 790.0, 377.08313, 1188.0, 391.08313, 1188.0, 392.92148, 790.0, 575.0, 790.0, 575.0, 776.0, 392.98615, 776.0, 393.0, 773.0" coords2="379.0, 773.0, 378.98615, 776.0, 376.0, 776.0, 376.0, 790.0, 378.92148, 790.0, 377.08313, 1188.0, 391.08313, 1188.0, 392.92148, 790.0, 575.0, 790.0, 575.0, 776.0, 392.98615, 776.0, 393.0, 773.0" shape="poly" alt=":Control Flow" id="areadiagram_map_B7kaTgWGAqAkAxzf_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 670.0, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 669.0, 671.1022, 669.0, 671.1022, 669.0, 685.1022, 669.0, 685.1022, 912.0, 686.8759, 912.0, 686.8759, 912.0, 764.0, 926.0, 764.0, 926.0, 686.9781, 926.0, 686.9781, 926.0, 686.9781, 926.0, 686.9781, 929.0, 687.0, 929.0, 673.0, 926.0, 672.9781, 926.0, 672.9781, 926.0, 670.0" coords2="912.0, 670.0, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 912.0, 672.8759, 669.0, 671.1022, 669.0, 671.1022, 669.0, 685.1022, 669.0, 685.1022, 912.0, 686.8759, 912.0, 686.8759, 912.0, 764.0, 926.0, 764.0, 926.0, 686.9781, 926.0, 686.9781, 926.0, 686.9781, 926.0, 686.9781, 929.0, 687.0, 929.0, 673.0, 926.0, 672.9781, 926.0, 672.9781, 926.0, 670.0" shape="poly" alt=":Control Flow" id="areadiagram_map_hBKaTgWGAqAkAxz._default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 804.0, 912.0, 884.8759, 912.0, 884.8759, 912.0, 884.8759, 912.0, 884.8759, 669.0, 883.1022, 669.0, 883.1022, 669.0, 897.1022, 669.0, 897.1022, 912.0, 898.8759, 912.0, 898.8759, 912.0, 902.0, 926.0, 902.0, 926.0, 898.9781, 926.0, 898.9781, 929.0, 899.0, 929.0, 885.0, 926.0, 884.9781, 926.0, 884.9781, 926.0, 804.0" coords2="912.0, 804.0, 912.0, 884.8759, 912.0, 884.8759, 912.0, 884.8759, 912.0, 884.8759, 669.0, 883.1022, 669.0, 883.1022, 669.0, 897.1022, 669.0, 897.1022, 912.0, 898.8759, 912.0, 898.8759, 912.0, 902.0, 926.0, 902.0, 926.0, 898.9781, 926.0, 898.9781, 929.0, 899.0, 929.0, 885.0, 926.0, 884.9781, 926.0, 884.9781, 926.0, 804.0" shape="poly" alt=":Control Flow" id="areadiagram_map_HYTaTgWGAqAkAx0__default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="649.0, 883.09753, 649.0, 883.09753, 649.0, 883.09753, 649.0, 883.09753, 379.0, 882.0, 378.9816, 884.97925, 378.9816, 884.97925, 376.0, 885.0, 376.0, 899.0, 378.89517, 898.9798, 378.89517, 898.9798, 377.1111, 1188.0, 391.1111, 1188.0, 392.89578, 898.88226, 392.89578, 898.88226, 649.0, 897.09753, 649.0, 897.09753, 649.0, 883.09753, 649.0, 883.09753, 392.9822, 884.88165, 392.9822, 884.88165, 392.9822, 884.88165, 392.9822, 884.88165, 393.0, 882.0" coords2="649.0, 883.09753, 649.0, 883.09753, 649.0, 883.09753, 649.0, 883.09753, 379.0, 882.0, 378.9816, 884.97925, 378.9816, 884.97925, 376.0, 885.0, 376.0, 899.0, 378.89517, 898.9798, 378.89517, 898.9798, 377.1111, 1188.0, 391.1111, 1188.0, 392.89578, 898.88226, 392.89578, 898.88226, 649.0, 897.09753, 649.0, 897.09753, 649.0, 883.09753, 649.0, 883.09753, 392.9822, 884.88165, 392.9822, 884.88165, 392.9822, 884.88165, 392.9822, 884.88165, 393.0, 882.0" shape="poly" alt=":Control Flow" id="areadiagram_map_oWg6TgWGAqAkAx1u_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 910.0, 652.0, 976.0, 666.0, 976.0, 666.0, 910.0" coords2="652.0, 910.0, 652.0, 976.0, 666.0, 976.0, 666.0, 910.0" shape="poly" alt=":Control Flow" id="areadiagram_map_B.W6TgWGAqAkAx22_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1016.0, 652.0, 1082.0, 666.0, 1082.0, 666.0, 1016.0" coords2="652.0, 1016.0, 652.0, 1082.0, 666.0, 1082.0, 666.0, 1016.0" shape="poly" alt=":Control Flow" id="areadiagram_map_gKZ6TgWGAqAkAx3c_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="377.0, 1092.0, 377.0, 1095.0, 374.0, 1095.0, 374.0, 1109.0, 377.0, 1109.0, 377.0, 1188.0, 391.0, 1188.0, 391.0, 1109.0, 649.0, 1109.0, 649.0, 1095.0, 391.0, 1095.0, 391.0, 1092.0" coords2="377.0, 1092.0, 377.0, 1095.0, 374.0, 1095.0, 374.0, 1109.0, 377.0, 1109.0, 377.0, 1188.0, 391.0, 1188.0, 391.0, 1109.0, 649.0, 1109.0, 649.0, 1095.0, 391.0, 1095.0, 391.0, 1092.0" shape="poly" alt=":Control Flow" id="areadiagram_map_ye36TgWGAqAkAx4T_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="377.0, 1228.0, 377.0, 1294.0, 391.0, 1294.0, 391.0, 1228.0" coords2="377.0, 1228.0, 377.0, 1294.0, 391.0, 1294.0, 391.0, 1228.0" shape="poly" alt=":Control Flow" id="areadiagram_map_ABpmTgWGAqAkAx6y_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="377.0, 1334.0, 377.0, 1506.0, 391.0, 1506.0, 391.0, 1334.0" coords2="377.0, 1334.0, 377.0, 1506.0, 391.0, 1506.0, 391.0, 1334.0" shape="poly" alt=":Control Flow" id="areadiagram_map_9DmWTgWGAqAkAx71_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1122.0, 652.0, 1188.0, 666.0, 1188.0, 666.0, 1122.0" coords2="652.0, 1122.0, 652.0, 1188.0, 666.0, 1188.0, 666.0, 1122.0" shape="poly" alt=":Control Flow" id="areadiagram_map_.rdWTgWGAqAkAx8s_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1228.0, 652.0, 1294.0, 666.0, 1294.0, 666.0, 1228.0" coords2="652.0, 1228.0, 652.0, 1294.0, 666.0, 1294.0, 666.0, 1228.0" shape="poly" alt=":Control Flow" id="areadiagram_map_8ZS2TgWGAqAkAx9m_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1334.0, 652.0, 1400.0, 666.0, 1400.0, 666.0, 1334.0" coords2="652.0, 1334.0, 652.0, 1400.0, 666.0, 1400.0, 666.0, 1334.0" shape="poly" alt=":Control Flow" id="areadiagram_map_gWB2TgWGAqAkAx.O_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="377.0, 1546.0, 377.0, 1622.0, 391.0, 1622.0, 391.0, 1546.0" coords2="377.0, 1546.0, 377.0, 1622.0, 391.0, 1622.0, 391.0, 1546.0" shape="poly" alt=":Control Flow" id="areadiagram_map_V8EuTgWGAqAkAyA5_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="585.0, 1413.0, 585.0, 1427.0, 649.0, 1427.0, 649.0, 1413.0" coords2="585.0, 1413.0, 585.0, 1427.0, 649.0, 1427.0, 649.0, 1413.0" shape="poly" alt=":Control Flow" id="areadiagram_map_2rBuTgWGAqAkAyBs_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="377.0, 1410.0, 377.0, 1413.0, 374.0, 1413.0, 374.0, 1427.0, 377.0, 1427.0, 377.0, 1506.0, 391.0, 1506.0, 391.0, 1427.0, 405.0, 1427.0, 405.0, 1413.0, 391.0, 1413.0, 391.0, 1410.0" coords2="377.0, 1410.0, 377.0, 1413.0, 374.0, 1413.0, 374.0, 1427.0, 377.0, 1427.0, 377.0, 1506.0, 391.0, 1506.0, 391.0, 1427.0, 405.0, 1427.0, 405.0, 1413.0, 391.0, 1413.0, 391.0, 1410.0" shape="poly" alt=":Control Flow" id="areadiagram_map_LJ1uTgWGAqAkAyCi_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1440.0, 652.0, 1506.0, 666.0, 1506.0, 666.0, 1440.0" coords2="652.0, 1440.0, 652.0, 1506.0, 666.0, 1506.0, 666.0, 1440.0" shape="poly" alt=":Control Flow" id="areadiagram_map_RVkeTgWGAqAkAyDv_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 1122.0, 912.0, 1188.0, 926.0, 1188.0, 926.0, 1122.0" coords2="912.0, 1122.0, 912.0, 1188.0, 926.0, 1188.0, 926.0, 1122.0" shape="poly" alt=":Control Flow" id="areadiagram_map_jds.TgWGAqAkAyFa_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1084.0, 966.4286, 1084.0, 976.0, 1075.1149, 976.0, 1000.2383, 1188.0, 1009.0, 1188.0, 1009.0, 1202.7858, 1009.0, 1202.7858, 1010.0, 1203.0, 1093.0, 969.0, 1084.0, 966.4286" coords2="1084.0, 966.4286, 1084.0, 976.0, 1075.1149, 976.0, 1000.2383, 1188.0, 1009.0, 1188.0, 1009.0, 1202.7858, 1009.0, 1202.7858, 1010.0, 1203.0, 1093.0, 969.0, 1084.0, 966.4286" shape="poly" alt=":Anchor" id="areadiagram_map_GjX.TgWGAqAkAyGV_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 1228.0, 912.0, 1294.0, 926.0, 1294.0, 926.0, 1228.0" coords2="912.0, 1228.0, 912.0, 1294.0, 926.0, 1294.0, 926.0, 1228.0" shape="poly" alt=":Control Flow" id="areadiagram_map_KdiBTgWGAqAkAyHJ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 1334.0, 912.0, 1400.0, 926.0, 1400.0, 926.0, 1334.0" coords2="912.0, 1334.0, 912.0, 1400.0, 926.0, 1400.0, 926.0, 1334.0" shape="poly" alt=":Control Flow" id="areadiagram_map__p6hTgWGAqAkAyIS_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="789.0, 1410.0, 789.0, 1413.0, 786.0, 1413.0, 786.0, 1427.0, 789.0, 1427.0, 789.0, 1519.0, 669.0, 1519.0, 669.0, 1533.0, 789.0, 1533.0, 789.0, 1536.0, 803.0, 1536.0, 803.0, 1533.0, 806.0, 1533.0, 806.0, 1519.0, 803.0, 1519.0, 803.0, 1427.0, 909.0, 1427.0, 909.0, 1413.0, 803.0, 1413.0, 803.0, 1410.0" coords2="789.0, 1410.0, 789.0, 1413.0, 786.0, 1413.0, 786.0, 1427.0, 789.0, 1427.0, 789.0, 1519.0, 669.0, 1519.0, 669.0, 1533.0, 789.0, 1533.0, 789.0, 1536.0, 803.0, 1536.0, 803.0, 1533.0, 806.0, 1533.0, 806.0, 1519.0, 803.0, 1519.0, 803.0, 1427.0, 909.0, 1427.0, 909.0, 1413.0, 803.0, 1413.0, 803.0, 1410.0" shape="poly" alt=":Control Flow" id="areadiagram_map_bycRTgWGAqAkAyJu_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1546.0, 652.0, 1612.0, 666.0, 1612.0, 666.0, 1546.0" coords2="652.0, 1546.0, 652.0, 1612.0, 666.0, 1612.0, 666.0, 1546.0" shape="poly" alt=":Control Flow" id="areadiagram_map_3NoxTgWGAqAkAyLF_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 1440.0, 912.0, 1506.0, 926.0, 1506.0, 926.0, 1440.0" coords2="912.0, 1440.0, 912.0, 1506.0, 926.0, 1506.0, 926.0, 1440.0" shape="poly" alt=":Control Flow" id="areadiagram_map_bbJxTgWGAqAkAyL._default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="768.0, 1092.0, 768.0, 1095.0, 765.0, 1095.0, 765.0, 1109.0, 768.0, 1109.0, 768.0, 1413.0, 669.0, 1413.0, 669.0, 1427.0, 768.0, 1427.0, 768.0, 1430.0, 782.0, 1430.0, 782.0, 1427.0, 785.0, 1427.0, 785.0, 1413.0, 782.0, 1413.0, 782.0, 1109.0, 829.0, 1109.0, 829.0, 1095.0, 782.0, 1095.0, 782.0, 1092.0" coords2="768.0, 1092.0, 768.0, 1095.0, 765.0, 1095.0, 765.0, 1109.0, 768.0, 1109.0, 768.0, 1413.0, 669.0, 1413.0, 669.0, 1427.0, 768.0, 1427.0, 768.0, 1430.0, 782.0, 1430.0, 782.0, 1427.0, 785.0, 1427.0, 785.0, 1413.0, 782.0, 1413.0, 782.0, 1109.0, 829.0, 1109.0, 829.0, 1095.0, 782.0, 1095.0, 782.0, 1092.0" shape="poly" alt=":Control Flow" id="areadiagram_map_yjOJTgWGAqAkAyMu_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="444.0, 1516.0, 444.0, 1519.0, 394.0, 1519.0, 394.0, 1533.0, 444.0, 1533.0, 444.0, 1568.0, 441.0, 1568.0, 441.0, 1582.0, 444.0, 1582.0, 444.0, 1585.0, 458.0, 1585.0, 458.0, 1582.0, 912.0, 1582.0, 912.0, 1585.0, 926.0, 1585.0, 926.0, 1582.0, 929.0, 1582.0, 929.0, 1568.0, 926.0, 1568.0, 926.0, 1546.0, 912.0, 1546.0, 912.0, 1568.0, 458.0, 1568.0, 458.0, 1533.0, 461.0, 1533.0, 461.0, 1519.0, 458.0, 1519.0, 458.0, 1516.0" coords2="444.0, 1516.0, 444.0, 1519.0, 394.0, 1519.0, 394.0, 1533.0, 444.0, 1533.0, 444.0, 1568.0, 441.0, 1568.0, 441.0, 1582.0, 444.0, 1582.0, 444.0, 1585.0, 458.0, 1585.0, 458.0, 1582.0, 912.0, 1582.0, 912.0, 1585.0, 926.0, 1585.0, 926.0, 1582.0, 929.0, 1582.0, 929.0, 1568.0, 926.0, 1568.0, 926.0, 1546.0, 912.0, 1546.0, 912.0, 1568.0, 458.0, 1568.0, 458.0, 1533.0, 461.0, 1533.0, 461.0, 1519.0, 458.0, 1519.0, 458.0, 1516.0" shape="poly" alt=":Control Flow" id="areadiagram_map_fetJTgWGAqAkAyNN_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 1652.0, 912.0, 1728.0, 926.0, 1728.0, 926.0, 1652.0" coords2="912.0, 1652.0, 912.0, 1728.0, 926.0, 1728.0, 926.0, 1652.0" shape="poly" alt=":Control Flow" id="areadiagram_map_WWmpTgWGAqAkAyOC_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1065.0, 1410.0, 1065.0, 1413.0, 929.0, 1413.0, 929.0, 1427.0, 1065.0, 1427.0, 1065.0, 1625.0, 1004.0, 1625.0, 1004.0, 1639.0, 1065.0, 1639.0, 1065.0, 1642.0, 1079.0, 1642.0, 1079.0, 1639.0, 1082.0, 1639.0, 1082.0, 1625.0, 1079.0, 1625.0, 1079.0, 1427.0, 1082.0, 1427.0, 1082.0, 1413.0, 1079.0, 1413.0, 1079.0, 1410.0" coords2="1065.0, 1410.0, 1065.0, 1413.0, 929.0, 1413.0, 929.0, 1427.0, 1065.0, 1427.0, 1065.0, 1625.0, 1004.0, 1625.0, 1004.0, 1639.0, 1065.0, 1639.0, 1065.0, 1642.0, 1079.0, 1642.0, 1079.0, 1639.0, 1082.0, 1639.0, 1082.0, 1625.0, 1079.0, 1625.0, 1079.0, 1427.0, 1082.0, 1427.0, 1082.0, 1413.0, 1079.0, 1413.0, 1079.0, 1410.0" shape="poly" alt=":Control Flow" id="areadiagram_map_mRBpTgWGAqAkAyOd_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1652.0, 652.0, 1718.0, 666.0, 1718.0, 666.0, 1652.0" coords2="652.0, 1652.0, 652.0, 1718.0, 666.0, 1718.0, 666.0, 1652.0" shape="poly" alt=":Control Flow" id="areadiagram_map_UGMVTgWGAqAkAydf_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1758.0, 652.0, 1824.0, 666.0, 1824.0, 666.0, 1758.0" coords2="652.0, 1758.0, 652.0, 1824.0, 666.0, 1824.0, 666.0, 1758.0" shape="poly" alt=":Control Flow" id="areadiagram_map_nHpVTgWGAqAkAyeS_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1864.0, 652.0, 1930.0, 666.0, 1930.0, 666.0, 1864.0" coords2="652.0, 1864.0, 652.0, 1930.0, 666.0, 1930.0, 666.0, 1864.0" shape="poly" alt=":Control Flow" id="areadiagram_map_Xt3VTgWGAqAkAyfB_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 2076.0, 652.0, 2142.0, 666.0, 2142.0, 666.0, 2076.0" coords2="652.0, 2076.0, 652.0, 2142.0, 666.0, 2142.0, 666.0, 2076.0" shape="poly" alt=":Control Flow" id="areadiagram_map_vkANTgWGAqAkAygy_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="669.0, 2155.0, 669.0, 2169.0, 829.0, 2169.0, 829.0, 2155.0" coords2="669.0, 2155.0, 669.0, 2169.0, 829.0, 2169.0, 829.0, 2155.0" shape="poly" alt=":Control Flow" id="areadiagram_map_YfXNTgWGAqAkAyiA_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 2182.0, 912.0, 2248.0, 926.0, 2248.0, 926.0, 2182.0" coords2="912.0, 2182.0, 912.0, 2248.0, 926.0, 2248.0, 926.0, 2182.0" shape="poly" alt=":Control Flow" id="areadiagram_map_b7ctTgWGAqAkAyir_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 2182.0, 652.0, 2248.0, 666.0, 2248.0, 666.0, 2182.0" coords2="652.0, 2182.0, 652.0, 2248.0, 666.0, 2248.0, 666.0, 2182.0" shape="poly" alt=":Control Flow" id="areadiagram_map_VkDtTgWGAqAkAyjp_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="669.0, 2261.0, 669.0, 2275.0, 909.0, 2275.0, 909.0, 2261.0" coords2="669.0, 2261.0, 669.0, 2275.0, 909.0, 2275.0, 909.0, 2261.0" shape="poly" alt=":Control Flow" id="areadiagram_map_rdQdTgWGAqAkAykZ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 2288.0, 912.0, 2354.0, 926.0, 2354.0, 926.0, 2288.0" coords2="912.0, 2288.0, 912.0, 2354.0, 926.0, 2354.0, 926.0, 2288.0" shape="poly" alt=":Control Flow" id="areadiagram_map_SjXdTgWGAqAkAylX_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 2288.0, 652.0, 2354.0, 666.0, 2354.0, 666.0, 2288.0" coords2="652.0, 2288.0, 652.0, 2354.0, 666.0, 2354.0, 666.0, 2288.0" shape="poly" alt=":Control Flow" id="areadiagram_map_QZW9TgWGAqAkAymQ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 2394.0, 652.0, 2460.0, 666.0, 2460.0, 666.0, 2394.0" coords2="652.0, 2394.0, 652.0, 2460.0, 666.0, 2460.0, 666.0, 2394.0" shape="poly" alt=":Control Flow" id="areadiagram_map_Aw59TgWGAqAkAynA_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 2500.0, 652.0, 2515.0, 649.0, 2515.0, 649.0, 2529.0, 652.0, 2529.0, 652.0, 2532.0, 666.0, 2532.0, 666.0, 2529.0, 809.0, 2529.0, 809.0, 2629.0, 806.0, 2629.0, 806.0, 2643.0, 809.0, 2643.0, 809.0, 2646.0, 823.0, 2646.0, 823.0, 2643.0, 1619.0, 2643.0, 1619.0, 2629.0, 823.0, 2629.0, 823.0, 2529.0, 826.0, 2529.0, 826.0, 2515.0, 823.0, 2515.0, 823.0, 2512.0, 809.0, 2512.0, 809.0, 2515.0, 666.0, 2515.0, 666.0, 2500.0" coords2="652.0, 2500.0, 652.0, 2515.0, 649.0, 2515.0, 649.0, 2529.0, 652.0, 2529.0, 652.0, 2532.0, 666.0, 2532.0, 666.0, 2529.0, 809.0, 2529.0, 809.0, 2629.0, 806.0, 2629.0, 806.0, 2643.0, 809.0, 2643.0, 809.0, 2646.0, 823.0, 2646.0, 823.0, 2643.0, 1619.0, 2643.0, 1619.0, 2629.0, 823.0, 2629.0, 823.0, 2529.0, 826.0, 2529.0, 826.0, 2515.0, 823.0, 2515.0, 823.0, 2512.0, 809.0, 2512.0, 809.0, 2515.0, 666.0, 2515.0, 666.0, 2500.0" shape="poly" alt=":Control Flow" id="areadiagram_map_qzoDTgWGAqAkAynz_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="775.0, 2364.0, 775.0, 2367.0, 772.0, 2367.0, 772.0, 2381.0, 775.0, 2381.0, 775.0, 2473.0, 669.0, 2473.0, 669.0, 2487.0, 775.0, 2487.0, 775.0, 2490.0, 789.0, 2490.0, 789.0, 2487.0, 792.0, 2487.0, 792.0, 2473.0, 789.0, 2473.0, 789.0, 2381.0, 909.0, 2381.0, 909.0, 2367.0, 789.0, 2367.0, 789.0, 2364.0" coords2="775.0, 2364.0, 775.0, 2367.0, 772.0, 2367.0, 772.0, 2381.0, 775.0, 2381.0, 775.0, 2473.0, 669.0, 2473.0, 669.0, 2487.0, 775.0, 2487.0, 775.0, 2490.0, 789.0, 2490.0, 789.0, 2487.0, 792.0, 2487.0, 792.0, 2473.0, 789.0, 2473.0, 789.0, 2381.0, 909.0, 2381.0, 909.0, 2367.0, 789.0, 2367.0, 789.0, 2364.0" shape="poly" alt=":Control Flow" id="areadiagram_map_fSujTgWGAqAkAypJ_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 2394.0, 912.0, 2460.0, 926.0, 2460.0, 926.0, 2394.0" coords2="912.0, 2394.0, 912.0, 2460.0, 926.0, 2460.0, 926.0, 2394.0" shape="poly" alt=":Control Flow" id="areadiagram_map_7jTjTgWGAqAkAypl_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="912.0, 2500.0, 912.0, 2566.0, 926.0, 2566.0, 926.0, 2500.0" coords2="912.0, 2500.0, 912.0, 2566.0, 926.0, 2566.0, 926.0, 2500.0" shape="poly" alt=":Control Flow" id="areadiagram_map_5m5QzgWGAqAkAyqo_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="749.0, 2579.0, 749.0, 2593.0, 909.0, 2593.0, 909.0, 2579.0" coords2="749.0, 2579.0, 749.0, 2593.0, 909.0, 2593.0, 909.0, 2579.0" shape="poly" alt=":Control Flow" id="areadiagram_map__c9QzgWGAqAkAyrD_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1702.0, 2576.0, 1702.0, 2579.0, 929.0, 2579.0, 929.0, 2593.0, 1702.0, 2593.0, 1702.0, 2616.0, 1716.0, 2616.0, 1716.0, 2593.0, 1719.0, 2593.0, 1719.0, 2579.0, 1716.0, 2579.0, 1716.0, 2576.0" coords2="1702.0, 2576.0, 1702.0, 2579.0, 929.0, 2579.0, 929.0, 2593.0, 1702.0, 2593.0, 1702.0, 2616.0, 1716.0, 2616.0, 1716.0, 2593.0, 1719.0, 2593.0, 1719.0, 2579.0, 1716.0, 2579.0, 1716.0, 2576.0" shape="poly" alt=":Control Flow" id="areadiagram_map_GU3QzgWGAqAkAyr4_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 2606.0, 652.0, 2672.0, 666.0, 2672.0, 666.0, 2606.0" coords2="652.0, 2606.0, 652.0, 2672.0, 666.0, 2672.0, 666.0, 2606.0" shape="poly" alt=":Control Flow" id="areadiagram_map_Fw9IzgWGAqAkAytr_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="402.7143, 2555.0, 402.0, 2560.0, 569.0, 2592.632, 569.0, 2592.632, 569.0, 2578.2415, 569.0, 2578.2415, 450.05884, 2555.0" coords2="402.7143, 2555.0, 402.0, 2560.0, 569.0, 2592.632, 569.0, 2592.632, 569.0, 2578.2415, 569.0, 2578.2415, 450.05884, 2555.0" shape="poly" alt=":Anchor" id="areadiagram_map_AWMYzgWGAqAkAyvC_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="652.0, 1970.0, 652.0, 2036.0, 666.0, 2036.0, 666.0, 1970.0" coords2="652.0, 1970.0, 652.0, 2036.0, 666.0, 2036.0, 666.0, 1970.0" shape="poly" alt=":Control Flow" id="areadiagram_map_b0xezgWGAqAkAwky_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" coords="1078.0, 1940.0, 1078.0, 1943.0, 669.0, 1943.0, 669.0, 1957.0, 1078.0, 1957.0, 1078.0, 2579.0, 929.0, 2579.0, 929.0, 2593.0, 1078.0, 2593.0, 1078.0, 2596.0, 1092.0, 2596.0, 1092.0, 2593.0, 1095.0, 2593.0, 1095.0, 2579.0, 1092.0, 2579.0, 1092.0, 1957.0, 1095.0, 1957.0, 1095.0, 1943.0, 1092.0, 1943.0, 1092.0, 1940.0" coords2="1078.0, 1940.0, 1078.0, 1943.0, 669.0, 1943.0, 669.0, 1957.0, 1078.0, 1957.0, 1078.0, 2579.0, 929.0, 2579.0, 929.0, 2593.0, 1078.0, 2593.0, 1078.0, 2596.0, 1092.0, 2596.0, 1092.0, 2593.0, 1095.0, 2593.0, 1095.0, 2579.0, 1092.0, 2579.0, 1092.0, 1957.0, 1095.0, 1957.0, 1095.0, 1943.0, 1092.0, 1943.0, 1092.0, 1940.0" shape="poly" alt=":Control Flow" id="areadiagram_map_kjrezgWGAqAkAwlW_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si, conforme a las condiciones funcionales aplicables al 
+      restablecimiento realizado, corresponde informar al Usuario sobre el 
+      restablecimiento y las condiciones necesarias para recuperar 
+      posteriormente el acceso.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 1930, 669, 1970" coords2="649, 1930, 669, 1970" shape="rect" alt="¿Procede comunicación al Usuario?:Decision Node" id="areadiagram_map_KkUOzgWGAqAkAwjc_default" href="DecisionNode_KkUOzgWGAqAkAwjd.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      &amp;lt;font size=&amp;quot;10px&amp;quot; style=&amp;quot;font-size:10px;&amp;quot;&amp;gt;El Resultado de la 
+      comunicaci&amp;#243;n es independiente del Resultado del restablecimiento. Una 
+      comunicaci&amp;#243;n no realizada, pendiente, no confirmada o fallida no 
+      transforma un Restablecimiento realizado en Restablecimiento no 
+      realizado.&amp;lt;/font&amp;gt;
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="246, 2489, 578, 2555" coords2="246, 2489, 578, 2555" shape="rect" alt="El Resultado de la comunicación es independiente del Resultado del restablecimiento. Una comunicación no realizada, pendiente, no confirmada o fallida no transforma un Restablecimiento realizado en Restablecimiento no realizado.:Note" id="areadiagram_map_zptozgWGAqAkAyua_default" href="NOTE_zptozgWGAqAkAyub.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa la finalizaci&amp;#243;n de la actuaci&amp;#243;n cuando el estado efectivo de 
+      las credenciales ha sido determinado como Restablecimiento realizado, 
+      con independencia del Resultado particular alcanzado por la comunicaci&amp;#243;n 
+      posterior.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 2672, 669, 2692" coords2="649, 2672, 669, 2692" shape="rect" alt=":Activity Final Node" id="areadiagram_map_Eg5IzgWGAqAkAytP_default" href="ActivityFinalNode_kg5IzgWGAqAkAytQ.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Converge los recorridos alternativos correspondientes a los distintos 
+      Resultados funcionales posibles de la comunicaci&amp;#243;n sin alterar el 
+      Resultado previamente determinado del restablecimiento.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="909, 2566, 929, 2606" coords2="909, 2566, 929, 2606" shape="rect" alt=":Merge Node" id="areadiagram_map_F.qQzgWGAqAkAyqE_default" href="MergeNode_F_qQzgWGAqAkAyqF.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Conserva el Resultado funcional real de la comunicaci&amp;#243;n de forma 
+      diferenciada respecto del Resultado del restablecimiento, distinguiendo 
+      seg&amp;#250;n corresponda entre comunicaci&amp;#243;n realizada, no realizada, no 
+      completada, pendiente, no confirmada o no procedente conforme a las 
+      fuentes responsables.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="569, 2566, 749, 2606" coords2="569, 2566, 749, 2606" shape="rect" alt="Conservar Resultado de comunicación:Action" id="areadiagram_map_zQgQzgWGAqAkAyp4_default" href="ActivityAction_LQgQzgWGAqAkAyp5.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Converge los recorridos alternativos correspondientes a los distintos 
+      Resultados funcionales posibles de la comunicaci&amp;#243;n sin alterar el 
+      Resultado previamente determinado del restablecimiento.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="909, 2354, 929, 2394" coords2="909, 2354, 929, 2394" shape="rect" alt=":Merge Node" id="areadiagram_map_rc8jTgWGAqAkAyod_default" href="MergeNode_rc8jTgWGAqAkAyoe.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa la recepci&amp;#243;n por el Usuario de la informaci&amp;#243;n comunicada como 
+      consecuencia del restablecimiento administrativo realizado, incluyendo 
+      cuando corresponda el car&amp;#225;cter provisional de las credenciales y la 
+      necesidad de sustituirlas posteriormente.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="1619, 2616, 1799, 2656" coords2="1619, 2616, 1799, 2656" shape="rect" alt="Recibir información de restablecimiento:Action" id="areadiagram_map_OGH9TgWGAqAkAynb_default" href="ActivityAction_OGH9TgWGAqAkAync.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="649, 2460, 669, 2500" coords2="649, 2460, 669, 2500" shape="rect" alt="¿Comunicación completada?:Decision Node" id="areadiagram_map_BHR9TgWGAqAkAymj_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Realiza la comunicaci&amp;#243;n dirigida al Usuario mediante un mecanismo 
+      permitido y suficientemente seguro, proporcionando cuando corresponda la 
+      existencia del restablecimiento, las condiciones necesarias para 
+      recuperar el acceso, el car&amp;#225;cter provisional de las credenciales y la 
+      necesidad de sustituirlas posteriormente.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="586, 2354, 733, 2394" coords2="586, 2354, 733, 2394" shape="rect" alt="Comunicar restablecimiento:Action" id="areadiagram_map_DIC9TgWGAqAkAyl8_default" href="ActivityAction_DIC9TgWGAqAkAyl9.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Somete a tratamiento la situaci&amp;#243;n en la que, siendo necesaria la 
+      comunicaci&amp;#243;n al Usuario, no existe en ese momento un mecanismo permitido 
+      y suficientemente adecuado para proporcionar la informaci&amp;#243;n requerida 
+      sin exponer informaci&amp;#243;n sensible.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="831, 2460, 1008, 2500" coords2="831, 2460, 1008, 2500" shape="rect" alt="Tratar incidencia de comunicación:Action" id="areadiagram_map_3zGdTgWGAqAkAyk3_default" href="ActivityAction_3zGdTgWGAqAkAyk4.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Converge los recorridos en los que existe un mecanismo de comunicaci&amp;#243;n 
+      permitido y suficientemente adecuado, ya sea el inicialmente considerado 
+      o un mecanismo alternativo.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 2248, 669, 2288" coords2="649, 2248, 669, 2288" shape="rect" alt=":Merge Node" id="areadiagram_map_nXhtTgWGAqAkAyjN_default" href="MergeNode_nXhtTgWGAqAkAyjO.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si puede utilizarse un mecanismo alternativo permitido y 
+      suficientemente adecuado para realizar la comunicaci&amp;#243;n al Usuario.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="909, 2248, 929, 2288" coords2="909, 2248, 929, 2288" shape="rect" alt="¿Existe mecanismo alternativo permitido?:Decision Node" id="areadiagram_map_JKYtTgWGAqAkAyiW_default" href="DecisionNode_JKYtTgWGAqAkAyiX.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si existe otro mecanismo de comunicaci&amp;#243;n permitido y 
+      suficientemente adecuado cuando el mecanismo inicialmente considerado no 
+      permite comunicar de forma segura la informaci&amp;#243;n derivada del 
+      restablecimiento.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="829, 2142, 1009, 2182" coords2="829, 2142, 1009, 2182" shape="rect" alt="Determinar mecanismo alternativo permitido:Action" id="areadiagram_map_V0mNTgWGAqAkAyhs_default" href="ActivityAction_V0mNTgWGAqAkAyht.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si el mecanismo de comunicaci&amp;#243;n considerado resulta permitido 
+      y suficientemente adecuado para la informaci&amp;#243;n que debe comunicarse al 
+      Usuario.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 2142, 669, 2182" coords2="649, 2142, 669, 2182" shape="rect" alt="¿Mecanismo permitido y adecuado?:Decision Node" id="areadiagram_map_Xw31TgWGAqAkAygh_default" href="DecisionNode_Xw31TgWGAqAkAygi.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si existe un mecanismo de comunicaci&amp;#243;n permitido, 
+      suficientemente adecuado y seguro para proporcionar al Usuario la 
+      informaci&amp;#243;n necesaria derivada del restablecimiento administrativo.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="569, 2036, 749, 2076" coords2="569, 2036, 749, 2076" shape="rect" alt="Determinar mecanismo de comunicación permitido:Action" id="areadiagram_map_4AJ1TgWGAqAkAyfn_default" href="ActivityAction_4AJ1TgWGAqAkAyfo.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si corresponde informar al Usuario sobre el restablecimiento 
+      realizado y qu&amp;#233; condiciones funcionales y de seguridad deben cumplirse 
+      para comunicar la informaci&amp;#243;n necesaria sin exponer datos sensibles 
+      mediante un mecanismo inadecuado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="569, 1824, 749, 1864" coords2="569, 1824, 749, 1864" shape="rect" alt="Determinar condiciones de comunicación:Action" id="areadiagram_map_icRVTgWGAqAkAyeB_default" href="ActivityAction_icRVTgWGAqAkAyeC.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Conserva la trazabilidad funcional correspondiente a un restablecimiento 
+      cuyo estado efectivo ha podido determinarse como realizado, incluyendo 
+      la informaci&amp;#243;n necesaria sobre actor, Usuario afectado, actuaci&amp;#243;n, 
+      Resultado, momento, origen y causa o justificaci&amp;#243;n, sin conservar 
+      innecesariamente credenciales, secretos o informaci&amp;#243;n sensible 
+      reutilizable.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="569, 1718, 749, 1758" coords2="569, 1718, 749, 1758" shape="rect" alt="Conservar trazabilidad del restablecimiento realizado:Action" id="areadiagram_map_zmIVTgWGAqAkAydO_default" href="ActivityAction_zmIVTgWGAqAkAydP.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa la finalizaci&amp;#243;n del recorrido actual manteniendo un estado 
+      efectivo indeterminado que no puede reinterpretarse como 
+      Restablecimiento realizado ni como Restablecimiento no realizado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="909, 1728, 929, 1748" coords2="909, 1728, 929, 1748" shape="rect" alt=":Activity Final Node" id="areadiagram_map_MmypTgWGAqAkAyNm_default" href="ActivityFinalNode_MmypTgWGAqAkAyNn.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Mantiene el Resultado como indeterminado cuando todav&amp;#237;a no puede 
+      establecerse de forma fiable si el restablecimiento produjo una 
+      modificaci&amp;#243;n efectiva, sin convertirlo artificialmente en &amp;#233;xito o 
+      fracaso.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="834, 1612, 1004, 1652" coords2="834, 1612, 1004, 1652" shape="rect" alt="Conservar estado indeterminado:Action" id="areadiagram_map_DNYpTgWGAqAkAyNa_default" href="ActivityAction_DNYpTgWGAqAkAyNb.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Actualiza la trazabilidad cuando una actuaci&amp;#243;n inicialmente 
+      indeterminada puede determinarse posteriormente como restablecimiento no 
+      realizado, conservando la evoluci&amp;#243;n real del Resultado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="829, 1506, 1009, 1546" coords2="829, 1506, 1009, 1546" shape="rect" alt="Actualizar trazabilidad como restablecimiento no realizado:Action" id="areadiagram_map_SWqxTgWGAqAkAyLo_default" href="ActivityAction_SWqxTgWGAqAkAyLp.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Converge los recorridos en los que el estado efectivo del 
+      restablecimiento ha podido determinarse como realizado, ya sea 
+      inmediatamente despu&amp;#233;s del intento o tras resolver un estado 
+      inicialmente indeterminado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 1506, 669, 1546" coords2="649, 1506, 669, 1546" shape="rect" alt=":Merge Node" id="areadiagram_map_u8HhTgWGAqAkAyIt_default" href="MergeNode_u8HhTgWGAqAkAyIu.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Distingue el Resultado que puede determinarse posteriormente para una 
+      actuaci&amp;#243;n cuyo estado hab&amp;#237;a quedado inicialmente indeterminado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="909, 1400, 929, 1440" coords2="909, 1400, 929, 1440" shape="rect" alt="¿Estado posteriormente determinado?:Decision Node" id="areadiagram_map_TyihTgWGAqAkAyH9_default" href="DecisionNode_TyihTgWGAqAkAyH_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Intenta determinar posteriormente el estado efectivo de un 
+      restablecimiento que hab&amp;#237;a quedado inicialmente indeterminado, sin 
+      repetir autom&amp;#225;ticamente la modificaci&amp;#243;n de credenciales.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="829, 1294, 1009, 1334" coords2="829, 1294, 1009, 1334" shape="rect" alt="Intentar resolver estado indeterminado:Action" id="areadiagram_map_2h0BTgWGAqAkAyG4_default" href="ActivityAction_2h0BTgWGAqAkAyG5.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Mientras exista posibilidad de que el intento previo haya modificado 
+      efectivamente las credenciales, el restablecimiento no deber&amp;#225; repetirse 
+      autom&amp;#225;ticamente.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="755, 921, 1084, 976" coords2="755, 921, 1084, 976" shape="rect" alt="Mientras exista posibilidad de que el intento previo haya modificado efectivamente las credenciales, el restablecimiento no deberá repetirse automáticamente.:Note" id="areadiagram_map_WC..TgWGAqAkAyFt_default" href="NOTE_WC__TgWGAqAkAyFu.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Somete a tratamiento la incidencia derivada de no poder determinar el 
+      estado efectivo del restablecimiento, manteniendo el Resultado 
+      inicialmente indeterminado y evitando declarar artificialmente &amp;#233;xito o 
+      fracaso.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="829, 1188, 1009, 1228" coords2="829, 1188, 1009, 1228" shape="rect" alt="Tratar incidencia de estado indeterminado:Action" id="areadiagram_map_jiU.TgWGAqAkAyFF_default" href="ActivityAction_jiU_TgWGAqAkAyFG.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Conserva la trazabilidad disponible cuando, despu&amp;#233;s del intento de 
+      restablecimiento, no puede determinarse de forma fiable si las 
+      credenciales fueron efectivamente modificadas.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="829, 1082, 1009, 1122" coords2="829, 1082, 1009, 1122" shape="rect" alt="Conservar trazabilidad del estado indeterminado:Action" id="areadiagram_map_TRbeTgWGAqAkAyEt_default" href="ActivityAction_TRbeTgWGAqAkAyEu.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Reconoce funcionalmente como provisionales las credenciales o evidencias 
+      de autenticaci&amp;#243;n efectivamente establecidas mediante el restablecimiento 
+      administrativo, manteniendo la obligaci&amp;#243;n de que posteriormente sean 
+      sustituidas por el propio Usuario.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="579, 1612, 740, 1652" coords2="579, 1612, 740, 1652" shape="rect" alt="Establecer carácter provisional:Action" id="areadiagram_map_eTvuTgWGAqAkAyDH_default" href="ActivityAction_eTvuTgWGAqAkAyDI.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Conserva la trazabilidad correspondiente a un intento de 
+      restablecimiento cuyo estado efectivo ha podido determinarse de forma 
+      fiable como no realizado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="405, 1400, 585, 1440" coords2="405, 1400, 585, 1440" shape="rect" alt="Conservar trazabilidad del restablecimiento no realizado:Action" id="areadiagram_map_v0CuTgWGAqAkAyBM_default" href="ActivityAction_v0CuTgWGAqAkAyBN.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Converge los recorridos cuyo estado efectivo puede determinarse como 
+      Restablecimiento no realizado, conservando previamente la trazabilidad 
+      espec&amp;#237;fica correspondiente a cada recorrido.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="374, 1506, 394, 1546" coords2="374, 1506, 394, 1546" shape="rect" alt=":Merge Node" id="areadiagram_map_KPfOTgWGAqAkAyAI_default" href="MergeNode_KPfOTgWGAqAkAyAJ.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Distingue si el intento de restablecimiento ha producido efectivamente 
+      una modificaci&amp;#243;n, no la ha producido o no permite todav&amp;#237;a determinar de 
+      forma fiable su estado real.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 1400, 669, 1440" coords2="649, 1400, 669, 1440" shape="rect" alt="¿Estado efectivo del restablecimiento?:Decision Node" id="areadiagram_map_ntm2TgWGAqAkAx99_default" href="DecisionNode_ntm2TgWGAqAkAx9_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina, con la fiabilidad funcional disponible, si el intento de 
+      restablecimiento produjo efectivamente una modificaci&amp;#243;n de las 
+      credenciales, no la produjo o no permite todav&amp;#237;a determinar su estado 
+      real.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="588, 1294, 730, 1334" coords2="588, 1294, 730, 1334" shape="rect" alt="Determinar estado efectivo:Action" id="areadiagram_map_zBg2TgWGAqAkAx9G_default" href="ActivityAction_zBg2TgWGAqAkAx9H.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Realiza el intento funcional de establecer, sustituir o habilitar las 
+      credenciales o evidencias de autenticaci&amp;#243;n que correspondan para el 
+      Usuario afectado, sin requerir conocer ni revelar la credencial anterior.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="596, 1188, 723, 1228" coords2="596, 1188, 723, 1228" shape="rect" alt="Aplicar restablecimiento:Action" id="areadiagram_map_ajBWTgWGAqAkAx8I_default" href="ActivityAction_ajBWTgWGAqAkAx8J.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa la finalizaci&amp;#243;n de la actuaci&amp;#243;n cuando puede determinarse que 
+      el restablecimiento administrativo no ha producido una modificaci&amp;#243;n 
+      efectiva de las credenciales del Usuario.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="374, 1622, 394, 1642" coords2="374, 1622, 394, 1642" shape="rect" alt=":Activity Final Node" id="areadiagram_map_OhyWTgWGAqAkAx7N_default" href="ActivityFinalNode_OhyWTgWGAqAkAx7O.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si las condiciones funcionales y de seguridad aplicables 
+      permiten continuar hacia el intento de restablecimiento.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 1082, 669, 1122" coords2="649, 1082, 669, 1122" shape="rect" alt="¿Condiciones permiten restablecimiento?:Decision Node" id="areadiagram_map_J4.6TgWGAqAkAx3L_default" href="DecisionNode_J4_6TgWGAqAkAx3M.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si se cumplen las condiciones funcionales y de seguridad 
+      aplicables que permiten realizar el restablecimiento administrativo 
+      solicitado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="569, 976, 749, 1016" coords2="569, 976, 749, 1016" shape="rect" alt="Determinar condiciones del restablecimiento:Action" id="areadiagram_map_r286TgWGAqAkAx2W_default" href="ActivityAction_b286TgWGAqAkAx2X.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si existe una causa funcional suficiente que justifique 
+      continuar con el restablecimiento administrativo de las credenciales del 
+      Usuario afectado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 870, 669, 910" coords2="649, 870, 669, 910" shape="rect" alt="¿Causa funcional suficiente?:Decision Node" id="areadiagram_map_9nlaTgWGAqAkAx0q_default" href="DecisionNode_9nlaTgWGAqAkAx0r.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si existe una causa funcional suficiente que justifique el 
+      restablecimiento administrativo de las credenciales del Usuario afectado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="847, 764, 992, 804" coords2="847, 764, 992, 804" shape="rect" alt="Comprobar causa funcional:Action" id="areadiagram_map_Tj3qTgWGAqAkAxy__default" href="ActivityAction_Tj3qTgWGAqAkAxzA.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Conserva la trazabilidad funcional disponible de una actuaci&amp;#243;n que 
+      finaliza antes de producirse un restablecimiento efectivo, incluyendo 
+      cuando corresponda el motivo por el que no pudo continuarse.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="294, 1294, 474, 1334" coords2="294, 1294, 474, 1334" shape="rect" alt="Conservar trazabilidad de finalización sin restablecimiento:Action" id="areadiagram_map__v9qTgWGAqAkAxy2_default" href="ActivityAction_Af9qTgWGAqAkAxy3.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Conserva y somete a tratamiento la incidencia producida cuando no puede 
+      determinarse de forma fiable la autorizaci&amp;#243;n efectiva necesaria, 
+      impidiendo continuar hacia cualquier posible modificaci&amp;#243;n de 
+      credenciales.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="575, 764, 744, 804" coords2="575, 764, 744, 804" shape="rect" alt="Tratar incidencia de autorización:Action" id="areadiagram_map_f9nKTgWGAqAkAxxM_default" href="ActivityAction_f9nKTgWGAqAkAxxN.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si el Administrador del Sistema dispone de autorizaci&amp;#243;n 
+      efectiva suficiente para realizar el restablecimiento administrativo 
+      solicitado, diferenciando la autorizaci&amp;#243;n insuficiente de las 
+      situaciones en las que no puede determinarse de forma fiable.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 658, 669, 698" coords2="649, 658, 669, 698" shape="rect" alt="¿Autorización efectiva?:Decision Node" id="areadiagram_map_eeHyTgWGAqAkAxvL_default" href="DecisionNode_eeHyTgWGAqAkAxvM.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si el Administrador del Sistema dispone de autorizaci&amp;#243;n 
+      efectiva suficiente para realizar el restablecimiento administrativo 
+      concreto solicitado, sin asumir que la mera existencia del contexto 
+      administrativo implique autorizaci&amp;#243;n para cualquier actuaci&amp;#243;n.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="575, 552, 744, 592" coords2="575, 552, 744, 592" shape="rect" alt="Comprobar autorización efectiva:Action" id="areadiagram_map_k2wyTgWGAqAkAxt1_default" href="ActivityAction_k2wyTgWGAqAkAxt2.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si el actor solicitante act&amp;#250;a bajo el contexto de 
+      Administrador del Sistema exigido para continuar con el restablecimiento 
+      administrativo.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 446, 669, 486" coords2="649, 446, 669, 486" shape="rect" alt="¿Actúa como Administrador del Sistema?:Decision Node" id="areadiagram_map_BLQSTgWGAqAkAxmw_default" href="DecisionNode_BLQSTgWGAqAkAxmx.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Converge los recorridos mutuamente excluyentes que finalizan antes de 
+      cualquier posible modificaci&amp;#243;n de credenciales y cuyo Resultado 
+      funcional es Restablecimiento no realizado.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="374, 1188, 394, 1228" coords2="374, 1188, 394, 1228" shape="rect" alt=":Merge Node" id="areadiagram_map_jYBiTgWGAqAkAxli_default" href="MergeNode_jYBiTgWGAqAkAxlj.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si el actor que solicita el restablecimiento act&amp;#250;a bajo el 
+      contexto funcional de Administrador del Sistema requerido para iniciar 
+      esta actuaci&amp;#243;n administrativa sobre las credenciales de otro Usuario.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="569, 340, 749, 380" coords2="569, 340, 749, 380" shape="rect" alt="Comprobar contexto administrativo:Action" id="areadiagram_map_SvlCTgWGAqAkAxj._default" href="ActivityAction_SvlCTgWGAqAkAxj_.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina si la identidad de acceso del Usuario afectado ha podido 
+      establecerse de forma inequ&amp;#237;voca antes de continuar con cualquier 
+      actuaci&amp;#243;n sobre sus credenciales.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="649, 234, 669, 274" coords2="649, 234, 669, 274" shape="rect" alt="¿Usuario identificado inequívocamente?:Decision Node" id="areadiagram_map_.fDsTgWGAqAkAxiY_default" href="DecisionNode_BfDsTgWGAqAkAxiZ.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Determina inequ&amp;#237;vocamente la identidad de acceso del Usuario cuyas 
+      credenciales o evidencias de autenticaci&amp;#243;n son objeto de la solicitud de 
+      restablecimiento administrativo.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="587, 128, 731, 168" coords2="587, 128, 731, 168" shape="rect" alt="Identificar Usuario afectado:Action" id="areadiagram_map_csu_jgWGAqAkAxhZ_default" href="ActivityAction_csu_jgWGAqAkAxha.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa la actuaci&amp;#243;n mediante la que el Administrador del Sistema 
+      inicia el procedimiento destinado a restablecer las credenciales o 
+      evidencias de autenticaci&amp;#243;n de otro Usuario por una causa funcional que 
+      deber&amp;#225; resultar suficientemente justificada.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="30, 128, 210, 168" coords2="30, 128, 210, 168" shape="rect" alt="Solicitar restablecimiento administrativo:Action" id="areadiagram_map_BkvrjgWGAqAkAxfZ_default" href="ActivityAction_BkvrjgWGAqAkAxfa.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="100, 53, 140, 73" coords2="100, 53, 140, 73" shape="rect" alt=":Initial Node" id="areadiagram_map_djrrjgWGAqAkAxfE_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa la participaci&amp;#243;n externa del Usuario cuyas credenciales 
+      resultan afectadas cuando interviene como destinatario de la 
+      comunicaci&amp;#243;n derivada del restablecimiento administrativo.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="1593, 4, 1826, 19" coords2="1593, 4, 1826, 19" shape="rect" alt="Usuario:Activity Partition" id="areadiagram_map_U78rjgWGAqAkAxes_default" href="ActivityPartition_U78rjgWGAqAkAxet.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa las responsabilidades funcionales internas necesarias para 
+      identificar al Usuario afectado, comprobar el contexto administrativo, 
+      determinar la autorizaci&amp;#243;n efectiva y la causa funcional, comprobar las 
+      condiciones aplicables, realizar el intento de restablecimiento, 
+      determinar su estado efectivo, tratar situaciones inicialmente 
+      indeterminadas, conservar trazabilidad, gestionar incidencias y 
+      coordinar la comunicaci&amp;#243;n derivada.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="236, 4, 1593, 19" coords2="236, 4, 1593, 19" shape="rect" alt="Sistema:Activity Partition" id="areadiagram_map_AhVjjgWGAqAkAwtQ_default" href="ActivityPartition_AhVjjgWGAqAkAwtR.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" docContent="&amp;lt;head&amp;gt;
+    
+  &amp;lt;/head&amp;gt;
+  &amp;lt;body style=&amp;quot;color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;&amp;quot;&amp;gt;
+    &amp;lt;p style=&amp;quot;margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;&amp;quot;&amp;gt;
+      Representa las actuaciones realizadas por el Administrador del Sistema 
+      como actor principal que inicia el restablecimiento administrativo de 
+      las credenciales o evidencias de autenticaci&amp;#243;n de otro Usuario.
+    &amp;lt;/p&amp;gt;
+  &amp;lt;/body&amp;gt;" coords="4, 4, 236, 19" coords2="4, 4, 236, 19" shape="rect" alt="Administrador del Sistema:Activity Partition" id="areadiagram_map_s.VjjgWGAqAkAwtK_default" href="ActivityPartition_c_VjjgWGAqAkAwtL.html" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon(),showTooltip(this)" onmousedown="clearSpotLight();" onmouseout="hideTooltip()"/>
+<area imageId="diagram" coords="4, 4, 1826, 2868" coords2="4, 4, 1826, 2868" shape="rect" alt="Swimlane4:Swimlane" id="areadiagram_map_.uVjjgWGAqAkAwtE_default" onmouseover="hideReferenceIcon(),hideSubdiagramIcon(),hideTransitorIcon()" onmousedown="clearSpotLight();"/>
+</map>
+				</td>
+			</tr>
+		</table>
+		<p>
+		</p>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_KkUOzgWGAqAkAwjc_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_zptozgWGAqAkAyua_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Eg5IzgWGAqAkAytP_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_F.qQzgWGAqAkAyqE_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_zQgQzgWGAqAkAyp4_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_rc8jTgWGAqAkAyod_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_OGH9TgWGAqAkAynb_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_DIC9TgWGAqAkAyl8_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_3zGdTgWGAqAkAyk3_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_nXhtTgWGAqAkAyjN_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_JKYtTgWGAqAkAyiW_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_V0mNTgWGAqAkAyhs_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Xw31TgWGAqAkAygh_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_4AJ1TgWGAqAkAyfn_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_icRVTgWGAqAkAyeB_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_zmIVTgWGAqAkAydO_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_MmypTgWGAqAkAyNm_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_DNYpTgWGAqAkAyNa_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_SWqxTgWGAqAkAyLo_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_u8HhTgWGAqAkAyIt_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_TyihTgWGAqAkAyH9_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_2h0BTgWGAqAkAyG4_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_WC..TgWGAqAkAyFt_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_jiU.TgWGAqAkAyFF_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_TRbeTgWGAqAkAyEt_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_eTvuTgWGAqAkAyDH_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_v0CuTgWGAqAkAyBM_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_KPfOTgWGAqAkAyAI_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_ntm2TgWGAqAkAx99_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_zBg2TgWGAqAkAx9G_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_ajBWTgWGAqAkAx8I_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_OhyWTgWGAqAkAx7N_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_J4.6TgWGAqAkAx3L_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_r286TgWGAqAkAx2W_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_9nlaTgWGAqAkAx0q_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_Tj3qTgWGAqAkAxy__default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map__v9qTgWGAqAkAxy2_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_f9nKTgWGAqAkAxxM_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_eeHyTgWGAqAkAxvL_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_k2wyTgWGAqAkAxt1_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_BLQSTgWGAqAkAxmw_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_jYBiTgWGAqAkAxli_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_SvlCTgWGAqAkAxj._default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_.fDsTgWGAqAkAxiY_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_csu_jgWGAqAkAxhZ_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_BkvrjgWGAqAkAxfZ_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_U78rjgWGAqAkAxes_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_AhVjjgWGAqAkAwtQ_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<div style="position:absolute; z-index:3; visibility:hidden; " id="areadiagram_map_s.VjjgWGAqAkAwtK_default_documentation_indicator">
+		<table border="0" cellpadding="3" cellspacing="0" style="font-size:1;">
+			<tr>
+				<td>
+					<img src="../images/icons/Documentation.png" style="border:none" />				</td>
+			</tr>
+		</table>
+	</div>
+	<p>
+		<table border="0" cellpadding="0" width="100%" cellspacing="0">
+			<tr>
+				<td>
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa funcionalmente el restablecimiento administrativo de las 
+      credenciales o evidencias de autenticaci&#243;n de otro Usuario por un 
+      Administrador del Sistema, incluyendo identificaci&#243;n del Usuario 
+      afectado, comprobaci&#243;n del contexto administrativo y de la autorizaci&#243;n 
+      efectiva, causa funcional, aplicaci&#243;n del restablecimiento, 
+      determinaci&#243;n del estado efectivo, tratamiento del estado inicialmente 
+      indeterminado, credenciales provisionales, trazabilidad, incidencias y 
+      comunicaci&#243;n posterior al Usuario.
+    </p>
+  </body></span>				</td>
+			</tr>
+		</table>
+	</p>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="Category">
+				Model Elements			</td>
+		</tr>
+		<tr>
+			<td style="height: 5px">
+			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td colSpan="4" class="TableHeaderLine">
+			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine1">
+			</td>
+		</tr>
+		<tr class="TableHeader">
+			<td class="TableCellSpaceHolder10Px">
+			</td>
+			<td width="30%">
+<span class="TableHeaderText">Nombre</span>			</td>
+			<td class="TableCellSpaceHolder20Px">
+			</td>
+			<td>
+<span class="TableHeaderText">Descripción</span>			</td>
+		</tr>
+		<tr>
+			<td colSpan="4" class="TableHeaderLine2">
+			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_KkUOzgWGAqAkAwjd.html" class="ItemLink">¿Procede comunicación al Usuario? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si, conforme a las condiciones funcionales aplicables al 
+      restablecimiento realizado, corresponde informar al Usuario sobre el 
+      restablecimiento y las condiciones necesarias para recuperar 
+      posteriormente el acceso.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Note.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Note.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="NOTE_zptozgWGAqAkAyub.html" class="ItemLink">N/A : Nota</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      <font size="10px" style="font-size:10px;">El Resultado de la 
+      comunicaci&#243;n es independiente del Resultado del restablecimiento. Una 
+      comunicaci&#243;n no realizada, pendiente, no confirmada o fallida no 
+      transforma un Restablecimiento realizado en Restablecimiento no 
+      realizado.</font>
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityFinial.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityFinial.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityFinalNode_kg5IzgWGAqAkAytQ.html" class="ItemLink">N/A : Activity Final Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa la finalizaci&#243;n de la actuaci&#243;n cuando el estado efectivo de 
+      las credenciales ha sido determinado como Restablecimiento realizado, 
+      con independencia del Resultado particular alcanzado por la comunicaci&#243;n 
+      posterior.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_F_qQzgWGAqAkAyqF.html" class="ItemLink">N/A : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Converge los recorridos alternativos correspondientes a los distintos 
+      Resultados funcionales posibles de la comunicaci&#243;n sin alterar el 
+      Resultado previamente determinado del restablecimiento.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_LQgQzgWGAqAkAyp5.html" class="ItemLink">Conservar Resultado de comunicación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Conserva el Resultado funcional real de la comunicaci&#243;n de forma 
+      diferenciada respecto del Resultado del restablecimiento, distinguiendo 
+      seg&#250;n corresponda entre comunicaci&#243;n realizada, no realizada, no 
+      completada, pendiente, no confirmada o no procedente conforme a las 
+      fuentes responsables.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_rc8jTgWGAqAkAyoe.html" class="ItemLink">N/A : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Converge los recorridos alternativos correspondientes a los distintos 
+      Resultados funcionales posibles de la comunicaci&#243;n sin alterar el 
+      Resultado previamente determinado del restablecimiento.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_OGH9TgWGAqAkAync.html" class="ItemLink">Recibir información de restablecimiento : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa la recepci&#243;n por el Usuario de la informaci&#243;n comunicada como 
+      consecuencia del restablecimiento administrativo realizado, incluyendo 
+      cuando corresponda el car&#225;cter provisional de las credenciales y la 
+      necesidad de sustituirlas posteriormente.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_hHR9TgWGAqAkAymk.html" class="ItemLink">¿Comunicación completada? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_DIC9TgWGAqAkAyl9.html" class="ItemLink">Comunicar restablecimiento : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Realiza la comunicaci&#243;n dirigida al Usuario mediante un mecanismo 
+      permitido y suficientemente seguro, proporcionando cuando corresponda la 
+      existencia del restablecimiento, las condiciones necesarias para 
+      recuperar el acceso, el car&#225;cter provisional de las credenciales y la 
+      necesidad de sustituirlas posteriormente.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_3zGdTgWGAqAkAyk4.html" class="ItemLink">Tratar incidencia de comunicación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Somete a tratamiento la situaci&#243;n en la que, siendo necesaria la 
+      comunicaci&#243;n al Usuario, no existe en ese momento un mecanismo permitido 
+      y suficientemente adecuado para proporcionar la informaci&#243;n requerida 
+      sin exponer informaci&#243;n sensible.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_nXhtTgWGAqAkAyjO.html" class="ItemLink">N/A : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Converge los recorridos en los que existe un mecanismo de comunicaci&#243;n 
+      permitido y suficientemente adecuado, ya sea el inicialmente considerado 
+      o un mecanismo alternativo.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_JKYtTgWGAqAkAyiX.html" class="ItemLink">¿Existe mecanismo alternativo permitido? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si puede utilizarse un mecanismo alternativo permitido y 
+      suficientemente adecuado para realizar la comunicaci&#243;n al Usuario.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_V0mNTgWGAqAkAyht.html" class="ItemLink">Determinar mecanismo alternativo permitido : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si existe otro mecanismo de comunicaci&#243;n permitido y 
+      suficientemente adecuado cuando el mecanismo inicialmente considerado no 
+      permite comunicar de forma segura la informaci&#243;n derivada del 
+      restablecimiento.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_Xw31TgWGAqAkAygi.html" class="ItemLink">¿Mecanismo permitido y adecuado? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si el mecanismo de comunicaci&#243;n considerado resulta permitido 
+      y suficientemente adecuado para la informaci&#243;n que debe comunicarse al 
+      Usuario.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_4AJ1TgWGAqAkAyfo.html" class="ItemLink">Determinar mecanismo de comunicación permitido : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si existe un mecanismo de comunicaci&#243;n permitido, 
+      suficientemente adecuado y seguro para proporcionar al Usuario la 
+      informaci&#243;n necesaria derivada del restablecimiento administrativo.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_icRVTgWGAqAkAyeC.html" class="ItemLink">Determinar condiciones de comunicación : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si corresponde informar al Usuario sobre el restablecimiento 
+      realizado y qu&#233; condiciones funcionales y de seguridad deben cumplirse 
+      para comunicar la informaci&#243;n necesaria sin exponer datos sensibles 
+      mediante un mecanismo inadecuado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_zmIVTgWGAqAkAydP.html" class="ItemLink">Conservar trazabilidad del restablecimiento realizado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Conserva la trazabilidad funcional correspondiente a un restablecimiento 
+      cuyo estado efectivo ha podido determinarse como realizado, incluyendo 
+      la informaci&#243;n necesaria sobre actor, Usuario afectado, actuaci&#243;n, 
+      Resultado, momento, origen y causa o justificaci&#243;n, sin conservar 
+      innecesariamente credenciales, secretos o informaci&#243;n sensible 
+      reutilizable.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityFinial.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityFinial.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityFinalNode_MmypTgWGAqAkAyNn.html" class="ItemLink">N/A : Activity Final Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa la finalizaci&#243;n del recorrido actual manteniendo un estado 
+      efectivo indeterminado que no puede reinterpretarse como 
+      Restablecimiento realizado ni como Restablecimiento no realizado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_DNYpTgWGAqAkAyNb.html" class="ItemLink">Conservar estado indeterminado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Mantiene el Resultado como indeterminado cuando todav&#237;a no puede 
+      establecerse de forma fiable si el restablecimiento produjo una 
+      modificaci&#243;n efectiva, sin convertirlo artificialmente en &#233;xito o 
+      fracaso.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_SWqxTgWGAqAkAyLp.html" class="ItemLink">Actualizar trazabilidad como restablecimiento no realizado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Actualiza la trazabilidad cuando una actuaci&#243;n inicialmente 
+      indeterminada puede determinarse posteriormente como restablecimiento no 
+      realizado, conservando la evoluci&#243;n real del Resultado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_u8HhTgWGAqAkAyIu.html" class="ItemLink">N/A : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Converge los recorridos en los que el estado efectivo del 
+      restablecimiento ha podido determinarse como realizado, ya sea 
+      inmediatamente despu&#233;s del intento o tras resolver un estado 
+      inicialmente indeterminado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_TyihTgWGAqAkAyH_.html" class="ItemLink">¿Estado posteriormente determinado? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Distingue el Resultado que puede determinarse posteriormente para una 
+      actuaci&#243;n cuyo estado hab&#237;a quedado inicialmente indeterminado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_2h0BTgWGAqAkAyG5.html" class="ItemLink">Intentar resolver estado indeterminado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Intenta determinar posteriormente el estado efectivo de un 
+      restablecimiento que hab&#237;a quedado inicialmente indeterminado, sin 
+      repetir autom&#225;ticamente la modificaci&#243;n de credenciales.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Note.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Note.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="NOTE_WC__TgWGAqAkAyFu.html" class="ItemLink">N/A : Nota</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Mientras exista posibilidad de que el intento previo haya modificado 
+      efectivamente las credenciales, el restablecimiento no deber&#225; repetirse 
+      autom&#225;ticamente.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_jiU_TgWGAqAkAyFG.html" class="ItemLink">Tratar incidencia de estado indeterminado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Somete a tratamiento la incidencia derivada de no poder determinar el 
+      estado efectivo del restablecimiento, manteniendo el Resultado 
+      inicialmente indeterminado y evitando declarar artificialmente &#233;xito o 
+      fracaso.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_TRbeTgWGAqAkAyEu.html" class="ItemLink">Conservar trazabilidad del estado indeterminado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Conserva la trazabilidad disponible cuando, despu&#233;s del intento de 
+      restablecimiento, no puede determinarse de forma fiable si las 
+      credenciales fueron efectivamente modificadas.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_eTvuTgWGAqAkAyDI.html" class="ItemLink">Establecer carácter provisional : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Reconoce funcionalmente como provisionales las credenciales o evidencias 
+      de autenticaci&#243;n efectivamente establecidas mediante el restablecimiento 
+      administrativo, manteniendo la obligaci&#243;n de que posteriormente sean 
+      sustituidas por el propio Usuario.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_v0CuTgWGAqAkAyBN.html" class="ItemLink">Conservar trazabilidad del restablecimiento no realizado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Conserva la trazabilidad correspondiente a un intento de 
+      restablecimiento cuyo estado efectivo ha podido determinarse de forma 
+      fiable como no realizado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_KPfOTgWGAqAkAyAJ.html" class="ItemLink">N/A : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Converge los recorridos cuyo estado efectivo puede determinarse como 
+      Restablecimiento no realizado, conservando previamente la trazabilidad 
+      espec&#237;fica correspondiente a cada recorrido.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_ntm2TgWGAqAkAx9_.html" class="ItemLink">¿Estado efectivo del restablecimiento? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Distingue si el intento de restablecimiento ha producido efectivamente 
+      una modificaci&#243;n, no la ha producido o no permite todav&#237;a determinar de 
+      forma fiable su estado real.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_zBg2TgWGAqAkAx9H.html" class="ItemLink">Determinar estado efectivo : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina, con la fiabilidad funcional disponible, si el intento de 
+      restablecimiento produjo efectivamente una modificaci&#243;n de las 
+      credenciales, no la produjo o no permite todav&#237;a determinar su estado 
+      real.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_ajBWTgWGAqAkAx8J.html" class="ItemLink">Aplicar restablecimiento : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Realiza el intento funcional de establecer, sustituir o habilitar las 
+      credenciales o evidencias de autenticaci&#243;n que correspondan para el 
+      Usuario afectado, sin requerir conocer ni revelar la credencial anterior.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityFinial.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityFinial.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityFinalNode_OhyWTgWGAqAkAx7O.html" class="ItemLink">N/A : Activity Final Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa la finalizaci&#243;n de la actuaci&#243;n cuando puede determinarse que 
+      el restablecimiento administrativo no ha producido una modificaci&#243;n 
+      efectiva de las credenciales del Usuario.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_J4_6TgWGAqAkAx3M.html" class="ItemLink">¿Condiciones permiten restablecimiento? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si las condiciones funcionales y de seguridad aplicables 
+      permiten continuar hacia el intento de restablecimiento.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_b286TgWGAqAkAx2X.html" class="ItemLink">Determinar condiciones del restablecimiento : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si se cumplen las condiciones funcionales y de seguridad 
+      aplicables que permiten realizar el restablecimiento administrativo 
+      solicitado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_9nlaTgWGAqAkAx0r.html" class="ItemLink">¿Causa funcional suficiente? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si existe una causa funcional suficiente que justifique 
+      continuar con el restablecimiento administrativo de las credenciales del 
+      Usuario afectado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_Tj3qTgWGAqAkAxzA.html" class="ItemLink">Comprobar causa funcional : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si existe una causa funcional suficiente que justifique el 
+      restablecimiento administrativo de las credenciales del Usuario afectado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_Af9qTgWGAqAkAxy3.html" class="ItemLink">Conservar trazabilidad de finalización sin restablecimiento : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Conserva la trazabilidad funcional disponible de una actuaci&#243;n que 
+      finaliza antes de producirse un restablecimiento efectivo, incluyendo 
+      cuando corresponda el motivo por el que no pudo continuarse.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_f9nKTgWGAqAkAxxN.html" class="ItemLink">Tratar incidencia de autorización : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Conserva y somete a tratamiento la incidencia producida cuando no puede 
+      determinarse de forma fiable la autorizaci&#243;n efectiva necesaria, 
+      impidiendo continuar hacia cualquier posible modificaci&#243;n de 
+      credenciales.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_eeHyTgWGAqAkAxvM.html" class="ItemLink">¿Autorización efectiva? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si el Administrador del Sistema dispone de autorizaci&#243;n 
+      efectiva suficiente para realizar el restablecimiento administrativo 
+      solicitado, diferenciando la autorizaci&#243;n insuficiente de las 
+      situaciones en las que no puede determinarse de forma fiable.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_k2wyTgWGAqAkAxt2.html" class="ItemLink">Comprobar autorización efectiva : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si el Administrador del Sistema dispone de autorizaci&#243;n 
+      efectiva suficiente para realizar el restablecimiento administrativo 
+      concreto solicitado, sin asumir que la mera existencia del contexto 
+      administrativo implique autorizaci&#243;n para cualquier actuaci&#243;n.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_BLQSTgWGAqAkAxmx.html" class="ItemLink">¿Actúa como Administrador del Sistema? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si el actor solicitante act&#250;a bajo el contexto de 
+      Administrador del Sistema exigido para continuar con el restablecimiento 
+      administrativo.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/MergeNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/MergeNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="MergeNode_jYBiTgWGAqAkAxlj.html" class="ItemLink">N/A : Merge Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Converge los recorridos mutuamente excluyentes que finalizan antes de 
+      cualquier posible modificaci&#243;n de credenciales y cuyo Resultado 
+      funcional es Restablecimiento no realizado.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_SvlCTgWGAqAkAxj_.html" class="ItemLink">Comprobar contexto administrativo : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si el actor que solicita el restablecimiento act&#250;a bajo el 
+      contexto funcional de Administrador del Sistema requerido para iniciar 
+      esta actuaci&#243;n administrativa sobre las credenciales de otro Usuario.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/DecisionNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/DecisionNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="DecisionNode_BfDsTgWGAqAkAxiZ.html" class="ItemLink">¿Usuario identificado inequívocamente? : Decision Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina si la identidad de acceso del Usuario afectado ha podido 
+      establecerse de forma inequ&#237;voca antes de continuar con cualquier 
+      actuaci&#243;n sobre sus credenciales.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_csu_jgWGAqAkAxha.html" class="ItemLink">Identificar Usuario afectado : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Determina inequ&#237;vocamente la identidad de acceso del Usuario cuyas 
+      credenciales o evidencias de autenticaci&#243;n son objeto de la solicitud de 
+      restablecimiento administrativo.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/Action.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/Action.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityAction_BkvrjgWGAqAkAxfa.html" class="ItemLink">Solicitar restablecimiento administrativo : Action</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa la actuaci&#243;n mediante la que el Administrador del Sistema 
+      inicia el procedimiento destinado a restablecer las credenciales o 
+      evidencias de autenticaci&#243;n de otro Usuario por una causa funcional que 
+      deber&#225; resultar suficientemente justificada.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/InitialNode.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/InitialNode.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="InitialNode_djrrjgWGAqAkAxfF.html" class="ItemLink">N/A : Initial Node</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityPartition.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityPartition.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityPartition_U78rjgWGAqAkAxet.html" class="ItemLink">Usuario : Activity Partition</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa la participaci&#243;n externa del Usuario cuyas credenciales 
+      resultan afectadas cuando interviene como destinatario de la 
+      comunicaci&#243;n derivada del restablecimiento administrativo.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityPartition.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityPartition.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityPartition_AhVjjgWGAqAkAwtR.html" class="ItemLink">Sistema : Activity Partition</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa las responsabilidades funcionales internas necesarias para 
+      identificar al Usuario afectado, comprobar el contexto administrativo, 
+      determinar la autorizaci&#243;n efectiva y la causa funcional, comprobar las 
+      condiciones aplicables, realizar el intento de restablecimiento, 
+      determinar su estado efectivo, tratar situaciones inicialmente 
+      indeterminadas, conservar trazabilidad, gestionar incidencias y 
+      coordinar la comunicaci&#243;n derivada.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow1">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityPartition.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityPartition.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivityPartition_c_VjjgWGAqAkAwtL.html" class="ItemLink">Administrador del Sistema : Activity Partition</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"><head>
+    
+  </head>
+  <body style="color:#000000;font-weight:normal;margin-left:0;margin-right:0;font-size:12px;font-family:Dialog;">
+    <p style="margin-top:0pt;margin-left:0pt;margin-right:0pt;margin-bottom:.0001pt;">
+      Representa las actuaciones realizadas por el Administrador del Sistema 
+      como actor principal que inicia el restablecimiento administrativo de 
+      las credenciales o evidencias de autenticaci&#243;n de otro Usuario.
+    </p>
+  </body></span>			</td>
+		</tr>
+		<tr class="TableRow2">
+			<td>
+			</td>
+			<td>
+				<span class="TableContent">
+					<div style="float: left; width: 18px !important;height: 18px !important;background-image:url(../images/icons/ActivityVerticalSwimlane.png) !important; background-image:url(''); filter:progid:DXImageTransform.Microsoft.AlphaImageLoader(src='../images/icons/ActivityVerticalSwimlane.png'); background-repeat: no-repeat;">
+					</div>
+					&nbsp; <a href="ActivitySwimlane2_BuVjjgWGAqAkAwtF.html" class="ItemLink">Swimlane4 : Swimlane</a>				</span>
+			</td>
+			<td>
+			</td>
+			<td style="padding: 5px 0">
+<span class="TableContent Documentation"></span>			</td>
+		</tr>
+	</table>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="TableCellSpaceHolder1PxTall">
+			</td>
+		</tr>
+		<tr>
+			<td class="TableFooter">
+			</td>
+		</tr>
+	</table>
+	<div style="height: 20px">
+	</div>
+	<table border="0" cellpadding="0" width="100%" cellspacing="0">
+		<tr>
+			<td class="FooterLine">
+			</td>
+		</tr>
+	</table>
+	<div class="HeaderText">
+		fav	</div>
+</body>
+</html>

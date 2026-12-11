@@ -1,0 +1,15 @@
+.menu-principal {position:relative;align-items:stretch;z-index:5}
+.menu-principal summary {padding:.7rem;color:white;cursor:pointer}
+.menu-principal details {position:relative}
+.menu-principal summary:focus-visible {outline:3px solid #edb264;outline-offset:-3px}
+.menu-principal .submenu {position:absolute;top:100%;left:0;min-width:15rem;max-width:95vw;
+background:white;border:1px solid #98abae;box-shadow:0 .4rem 1rem #123f4825}
+.menu-principal .submenu a,.menu-principal .submenu summary {display:block;color:#153641;padding:.55rem .85rem;text-decoration:none}
+.menu-principal .submenu summary::after {content:' ▾'}
+.menu-principal .submenu a:hover,.menu-principal .submenu summary:hover {background:#e5f4f0}
+.menu-principal .submenu .submenu {position:static;min-width:auto;border:0;box-shadow:none;padding-left:.8rem}
+@media(max-width:720px) {
+ .menu-principal {padding-inline:.5rem}
+ .menu-principal details[open] {flex-basis:100%}
+ .menu-principal .submenu {position:static;max-width:100%;box-shadow:none}
+}

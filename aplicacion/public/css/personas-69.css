@@ -1,0 +1,12 @@
+a[href],button:enabled,summary,select:enabled,input:is([type=button],[type=submit],[type=checkbox],[type=radio]):enabled,[role=button]:not([aria-disabled=true]),tr[data-ficha]{cursor:pointer}
+button:disabled,select:disabled,[aria-disabled=true]{cursor:not-allowed}
+.directorio69{overflow:auto;max-height:31rem;margin-block:1rem}
+.directorio69 table,.medios69 table{width:100%;border-collapse:collapse}
+.directorio69 :is(th,td),.medios69 :is(th,td){padding:.55rem .65rem;text-align:left;border-bottom:1px solid currentColor}
+.directorio69 th{position:sticky;top:0;background:Canvas;color:CanvasText}
+.directorio69 tr:focus-within,.directorio69 tr.seleccionada{outline:2px solid currentColor;outline-offset:-2px}
+.persona69{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.persona69>.ancho{grid-column:1/-1}
+.persona69 :is(input:not([type=checkbox]),textarea,select){max-width:100%;box-sizing:border-box}
+.medios69{overflow:auto;max-height:13rem}
+@media(max-width:720px){.persona69{grid-template-columns:minmax(0,1fr)}}

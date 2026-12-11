@@ -1,0 +1,18 @@
+.entrada66{display:grid;grid-template-columns:minmax(0,1.55fr) minmax(17rem,1fr);gap:1.2rem;align-items:stretch}
+.imagen66{position:relative;min-height:23rem;overflow:hidden;border-radius:.75rem;isolation:isolate;color:white;background:#143a4c}
+.imagen66 img{position:absolute;width:100%;height:100%;object-fit:cover;z-index:-2}
+.imagen66::before{content:'';position:absolute;inset:0;background:linear-gradient(0deg,#071d2de8,transparent 95%);z-index:-1}
+.imagen66>div{position:absolute;bottom:0;padding:clamp(1.2rem,4vw,3rem)}
+.imagen66 h1{font-size:clamp(1.7rem,3.8vw,3.5rem);max-width:23ch;color:inherit}
+.entrada66>.tarjeta{margin:0;align-content:center}.acceso66 button{margin-top:.75rem}
+.estado66{border-top:1px solid var(--borde);padding-top:1rem;margin-top:1.4rem}
+.ayuda66 summary,.estado66 summary{cursor:pointer}.ayuda66{margin-bottom:1rem}
+.fotos66{display:grid;grid-template-columns:1fr 1fr;gap:1.2rem;margin-top:1.2rem}.fotos66 img{width:100%;height:clamp(6rem,14vw,10rem);object-fit:cover;border-radius:.6rem}
+@media(max-width:700px){.entrada66{grid-template-columns:1fr}.imagen66{min-height:14rem}.fotos66{gap:.65rem}}
+
+.escritorio66>div,.escritorio66>aside{min-width:0}.atajos66 p{border-bottom:1px solid var(--borde);padding:.55rem 0;margin:0}.atajos66 p a{display:block}.escritorio66 .tarjeta h2{margin-top:0}
+@media(min-width:850px){.escritorio66>aside{position:sticky;top:1rem}}
+
+.titulos66{padding:0;list-style:none;margin:.75rem 0 0}.titulos66 li{font-size:.92rem;line-height:1.55}.portada66>div{position:relative;padding-top:5rem}.portada66{display:flex;align-items:end}.portada66::before{background:linear-gradient(0deg,#071d2dfc 15%,#082231b8 72%,#08223133)}.portada66 img{inset:0}.portada66 h1{font-size:clamp(1.7rem,3.3vw,3rem)}
+
+.entrada66 [hidden]{display:none!important}

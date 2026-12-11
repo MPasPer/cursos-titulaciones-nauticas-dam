@@ -1,0 +1,113 @@
+{
+  "type": "object",
+  "properties": {
+    "version": {
+      "type": "integer",
+      "enum": [
+        1
+      ]
+    },
+    "evidencias": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "oneOf": [
+          {
+            "type": "object",
+            "properties": {
+              "origen": {
+                "enum": [
+                  "interno"
+                ]
+              },
+              "naturaleza": {
+                "type": "string",
+                "enum": [
+                  "alumno_acta_practica",
+                  "alumno_examen_general",
+                  "alumno_examen_modulo",
+                  "alumno_examen_materia",
+                  "cumplimiento_requisito",
+                  "documento",
+                  "acreditacion"
+                ]
+              },
+              "identificador": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "[^ \\t\\r\\n]"
+              },
+              "referencia_contexto": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "[^ \\t\\r\\n]"
+              }
+            },
+            "required": [
+              "origen",
+              "naturaleza",
+              "identificador",
+              "referencia_contexto"
+            ],
+            "additionalProperties": false
+          },
+          {
+            "type": "object",
+            "properties": {
+              "origen": {
+                "enum": [
+                  "externo"
+                ]
+              },
+              "naturaleza": {
+                "type": "string",
+                "enum": [
+                  "titulacion_previa",
+                  "realizacion_formativa_externa",
+                  "evidencia_academica_externa"
+                ]
+              },
+              "identificacion": {
+                "type": "object",
+                "properties": {
+                  "fuente": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "[^ \\t\\r\\n]"
+                  },
+                  "referencia": {
+                    "type": "string",
+                    "minLength": 1,
+                    "pattern": "[^ \\t\\r\\n]"
+                  }
+                },
+                "required": [
+                  "fuente",
+                  "referencia"
+                ],
+                "additionalProperties": false
+              },
+              "referencia_contexto": {
+                "type": "string",
+                "minLength": 1,
+                "pattern": "[^ \\t\\r\\n]"
+              }
+            },
+            "required": [
+              "origen",
+              "naturaleza",
+              "identificacion",
+              "referencia_contexto"
+            ],
+            "additionalProperties": false
+          }
+        ]
+      }
+    }
+  },
+  "required": [
+    "version",
+    "evidencias"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,1598 @@
+﻿tabla,definicion_sql
+acreditaciones,PRIMARY KEY (`id`)
+acreditaciones,KEY `idx_acreditaciones_resultado_acreditacion_id` (`resultado_acreditacion_id`)
+acreditaciones,CONSTRAINT `fk_acreditaciones_resultado_acreditacion` FOREIGN KEY (`resultado_acreditacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+acreditaciones,"CONSTRAINT `chk_acreditaciones_activo` CHECK ((`activo` in (0,1)))"
+acreditaciones,CONSTRAINT `chk_acreditaciones_contexto_comprobacion` CHECK ((char_length(trim(`contexto_comprobacion`)) > 0))
+acreditaciones,CONSTRAINT `chk_acreditaciones_criterio_comprobacion` CHECK ((char_length(trim(`criterio_comprobacion`)) > 0))
+acreditaciones,CONSTRAINT `chk_acreditaciones_fundamento_resultado` CHECK ((char_length(trim(`fundamento_resultado`)) > 0))
+acreditaciones,CONSTRAINT `chk_acreditaciones_objeto_comprobacion` CHECK ((char_length(trim(`objeto_comprobacion`)) > 0))
+acreditaciones,CONSTRAINT `chk_acreditaciones_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+acreditaciones,CONSTRAINT `chk_acreditaciones_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+acreditaciones_evidencias,PRIMARY KEY (`id`)
+acreditaciones_evidencias,KEY `idx_acreditaciones_evidencias_acreditacion_id` (`acreditacion_id`)
+acreditaciones_evidencias,KEY `idx_acreditaciones_evidencias_funcion_evidencia_id` (`funcion_evidencia_id`)
+acreditaciones_evidencias,CONSTRAINT `fk_acreditaciones_evidencias_acreditacion` FOREIGN KEY (`acreditacion_id`) REFERENCES `acreditaciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+acreditaciones_evidencias,CONSTRAINT `fk_acreditaciones_evidencias_funcion_evidencia` FOREIGN KEY (`funcion_evidencia_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+acreditaciones_evidencias,"CONSTRAINT `chk_acreditaciones_evidencias_activo` CHECK ((`activo` in (0,1)))"
+acreditaciones_evidencias,CONSTRAINT `chk_acreditaciones_evidencias_contenido_utilizado` CHECK ((char_length(trim(`contenido_utilizado`)) > 0))
+acreditaciones_evidencias,CONSTRAINT `chk_acreditaciones_evidencias_contexto_utilizacion` CHECK ((char_length(trim(`contexto_utilizacion`)) > 0))
+acreditaciones_evidencias,CONSTRAINT `chk_acreditaciones_evidencias_fundamento_utilizacion` CHECK ((char_length(trim(`fundamento_utilizacion`)) > 0))
+acreditaciones_evidencias,CONSTRAINT `chk_acreditaciones_evidencias_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+acreditaciones_evidencias,CONSTRAINT `chk_acreditaciones_evidencias_referencia_evidencia` CHECK ((char_length(trim(`referencia_evidencia`)) > 0))
+actas,PRIMARY KEY (`id`)
+actas,"UNIQUE KEY `uk_actas_referencia` (`empresa_id`,`ejercicio_referencia`,`referencia`)"
+actas,KEY `idx_actas_titulo_id` (`titulo_id`)
+actas,KEY `idx_actas_estado_acta_id` (`estado_acta_id`)
+actas,KEY `idx_actas_convocatoria_prevista_id` (`convocatoria_prevista_id`)
+actas,KEY `idx_actas_lugar_examen_previsto_id` (`lugar_examen_previsto_id`)
+actas,KEY `idx_actas_plantilla_origen_id` (`plantilla_origen_id`)
+actas,CONSTRAINT `fk_actas_convocatoria_prevista` FOREIGN KEY (`convocatoria_prevista_id`) REFERENCES `titulos_convocatorias_examen` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas,CONSTRAINT `fk_actas_empresa` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas,CONSTRAINT `fk_actas_estado_acta` FOREIGN KEY (`estado_acta_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas,CONSTRAINT `fk_actas_lugar_examen_previsto` FOREIGN KEY (`lugar_examen_previsto_id`) REFERENCES `lugares_examen` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas,CONSTRAINT `fk_actas_plantilla_origen` FOREIGN KEY (`plantilla_origen_id`) REFERENCES `plantillas_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas,CONSTRAINT `fk_actas_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas,"CONSTRAINT `chk_actas_activo` CHECK ((`activo` in (0,1)))"
+actas,"CONSTRAINT `chk_actas_decision_realizacion` CHECK ((`decision_realizacion` in (0,1)))"
+actas,CONSTRAINT `chk_actas_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+actas,"CONSTRAINT `chk_actas_preparacion_consolidada` CHECK ((`preparacion_consolidada` in (0,1)))"
+actas,CONSTRAINT `chk_actas_referencia` CHECK ((char_length(trim(`referencia`)) > 0))
+actas_buques,PRIMARY KEY (`id`)
+actas_buques,KEY `idx_abq_acta_id` (`acta_id`)
+actas_buques,KEY `idx_abq_buque_id` (`buque_id`)
+actas_buques,KEY `idx_abq_uso_previsto_id` (`uso_previsto_id`)
+actas_buques,KEY `idx_abq_estado_asignacion_id` (`estado_asignacion_id`)
+actas_buques,CONSTRAINT `fk_abq_acta` FOREIGN KEY (`acta_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_buques,CONSTRAINT `fk_abq_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_buques,CONSTRAINT `fk_abq_estado_asignacion` FOREIGN KEY (`estado_asignacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_buques,CONSTRAINT `fk_abq_uso_previsto` FOREIGN KEY (`uso_previsto_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_buques,"CONSTRAINT `chk_abq_activo` CHECK ((`activo` in (0,1)))"
+actas_buques,CONSTRAINT `chk_abq_contexto_asignacion` CHECK ((char_length(trim(`contexto_asignacion`)) > 0))
+actas_buques,CONSTRAINT `chk_abq_contexto_compromiso` CHECK ((char_length(trim(`contexto_compromiso`)) > 0))
+actas_buques,CONSTRAINT `chk_abq_fundamento_asignacion` CHECK ((char_length(trim(`fundamento_asignacion`)) > 0))
+actas_buques,CONSTRAINT `chk_abq_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+actas_buques,CONSTRAINT `chk_abq_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+actas_instructores,PRIMARY KEY (`id`)
+actas_instructores,KEY `idx_ai_acta_id` (`acta_id`)
+actas_instructores,KEY `idx_ai_instructor_id` (`instructor_id`)
+actas_instructores,KEY `idx_ai_funcion_id` (`funcion_id`)
+actas_instructores,CONSTRAINT `fk_ai_acta` FOREIGN KEY (`acta_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_instructores,CONSTRAINT `fk_ai_funcion` FOREIGN KEY (`funcion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_instructores,CONSTRAINT `fk_ai_instructor` FOREIGN KEY (`instructor_id`) REFERENCES `instructores` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_instructores,"CONSTRAINT `chk_ai_activo` CHECK ((`activo` in (0,1)))"
+actas_instructores,CONSTRAINT `chk_ai_contexto_horas` CHECK ((((`horas_previstas` is null) and (`horas_realizadas` is null)) or ((`contexto_horas` is not null) and (char_length(trim(`contexto_horas`)) > 0))))
+actas_instructores,CONSTRAINT `chk_ai_contexto_participacion` CHECK ((char_length(trim(`contexto_participacion`)) > 0))
+actas_instructores,"CONSTRAINT `chk_ai_es_responsable` CHECK ((`es_responsable` in (0,1)))"
+actas_instructores,CONSTRAINT `chk_ai_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+actas_instructores,CONSTRAINT `chk_ai_horas_previstas` CHECK ((`horas_previstas` >= 0))
+actas_instructores,CONSTRAINT `chk_ai_horas_realizadas` CHECK ((`horas_realizadas` >= 0))
+actas_instructores,CONSTRAINT `chk_ai_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+actas_instructores,CONSTRAINT `chk_ai_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+actas_normativas,"PRIMARY KEY (`acta_id`,`normativa_id`)"
+actas_normativas,KEY `idx_actas_normativas_normativa_id` (`normativa_id`)
+actas_normativas,CONSTRAINT `fk_actas_normativas_acta` FOREIGN KEY (`acta_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_normativas,CONSTRAINT `fk_actas_normativas_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,PRIMARY KEY (`id`)
+actas_practicas,"UNIQUE KEY `uk_ap_acta_codigo` (`acta_id`,`codigo`)"
+actas_practicas,KEY `idx_ap_acta_id` (`acta_id`)
+actas_practicas,KEY `idx_ap_practica_id` (`practica_id`)
+actas_practicas,KEY `idx_ap_lugar_practica_id` (`lugar_practica_id`)
+actas_practicas,KEY `idx_ap_modalidad_prevista_id` (`modalidad_prevista_id`)
+actas_practicas,KEY `idx_ap_modalidad_efectiva_id` (`modalidad_efectiva_id`)
+actas_practicas,KEY `idx_ap_estado_realizacion_id` (`estado_realizacion_id`)
+actas_practicas,KEY `idx_ap_realizacion_combinada_id` (`realizacion_combinada_id`)
+actas_practicas,CONSTRAINT `fk_ap_acta` FOREIGN KEY (`acta_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,CONSTRAINT `fk_ap_estado_realizacion` FOREIGN KEY (`estado_realizacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,CONSTRAINT `fk_ap_lugar_practica` FOREIGN KEY (`lugar_practica_id`) REFERENCES `lugares_practica` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,CONSTRAINT `fk_ap_modalidad_efectiva` FOREIGN KEY (`modalidad_efectiva_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,CONSTRAINT `fk_ap_modalidad_prevista` FOREIGN KEY (`modalidad_prevista_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,CONSTRAINT `fk_ap_practica` FOREIGN KEY (`practica_id`) REFERENCES `practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,CONSTRAINT `fk_ap_realizacion_combinada` FOREIGN KEY (`realizacion_combinada_id`) REFERENCES `realizaciones_practicas_combinadas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas,"CONSTRAINT `chk_ap_activo` CHECK ((`activo` in (0,1)))"
+actas_practicas,CONSTRAINT `chk_ap_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+actas_practicas,CONSTRAINT `chk_ap_codigo_normalizado` CHECK (((`codigo` is null) or (length(`codigo`) = length(trim(`codigo`)))))
+actas_practicas,CONSTRAINT `chk_ap_contexto_condiciones` CHECK ((char_length(trim(`contexto_condiciones`)) > 0))
+actas_practicas,CONSTRAINT `chk_ap_duracion_prevista_horas` CHECK ((`duracion_prevista_horas` >= 0))
+actas_practicas,CONSTRAINT `chk_ap_duracion_realizada_horas` CHECK ((`duracion_realizada_horas` >= 0))
+actas_practicas,CONSTRAINT `chk_ap_hecho_fundamentado` CHECK ((((`duracion_realizada_horas` is null) and (`realizacion_completa` is null)) or ((`fundamento_registro` is not null) and (char_length(trim(`fundamento_registro`)) > 0) and (`contexto_realizacion` is not null) and (char_length(trim(`contexto_realizacion`)) > 0))))
+actas_practicas,CONSTRAINT `chk_ap_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+actas_practicas,"CONSTRAINT `chk_ap_realizacion_completa` CHECK ((`realizacion_completa` in (0,1)))"
+actas_practicas,CONSTRAINT `chk_ap_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+actas_practicas_contenidos,"PRIMARY KEY (`acta_practica_id`,`contenido_practica_id`)"
+actas_practicas_contenidos,KEY `idx_apc_acta_practica_id` (`acta_practica_id`)
+actas_practicas_contenidos,KEY `idx_apc_contenido_practica_id` (`contenido_practica_id`)
+actas_practicas_contenidos,CONSTRAINT `fk_apc_acta_practica` FOREIGN KEY (`acta_practica_id`) REFERENCES `actas_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas_contenidos,CONSTRAINT `fk_apc_contenido_practica` FOREIGN KEY (`contenido_practica_id`) REFERENCES `contenidos_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas_instructores,PRIMARY KEY (`id`)
+actas_practicas_instructores,KEY `idx_api_acta_practica_id` (`acta_practica_id`)
+actas_practicas_instructores,KEY `idx_api_instructor_id` (`instructor_id`)
+actas_practicas_instructores,KEY `idx_api_funcion_docente_id` (`funcion_docente_id`)
+actas_practicas_instructores,CONSTRAINT `fk_api_acta_practica` FOREIGN KEY (`acta_practica_id`) REFERENCES `actas_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas_instructores,CONSTRAINT `fk_api_funcion_docente` FOREIGN KEY (`funcion_docente_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas_instructores,CONSTRAINT `fk_api_instructor` FOREIGN KEY (`instructor_id`) REFERENCES `instructores` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actas_practicas_instructores,"CONSTRAINT `chk_api_activo` CHECK ((`activo` in (0,1)))"
+actas_practicas_instructores,CONSTRAINT `chk_api_contexto_intervencion` CHECK ((char_length(trim(`contexto_intervencion`)) > 0))
+actas_practicas_instructores,CONSTRAINT `chk_api_duracion_intervencion_horas` CHECK ((`duracion_intervencion_horas` >= 0))
+actas_practicas_instructores,CONSTRAINT `chk_api_fundamento` CHECK ((((`intervencion_efectiva` is null) and (`duracion_intervencion_horas` is null)) or ((`fundamento_registro` is not null) and (char_length(trim(`fundamento_registro`)) > 0))))
+actas_practicas_instructores,"CONSTRAINT `chk_api_intervencion_efectiva` CHECK ((`intervencion_efectiva` in (0,1)))"
+actas_practicas_instructores,CONSTRAINT `chk_api_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+actividades_teoricas,PRIMARY KEY (`id`)
+actividades_teoricas,"UNIQUE KEY `uk_act_teo_acta_codigo` (`acta_id`,`codigo`)"
+actividades_teoricas,KEY `idx_act_teo_acta_id` (`acta_id`)
+actividades_teoricas,KEY `idx_act_teo_estado_actividad_id` (`estado_actividad_id`)
+actividades_teoricas,KEY `idx_act_teo_modalidad_prevista_id` (`modalidad_prevista_id`)
+actividades_teoricas,KEY `idx_act_teo_modalidad_efectiva_id` (`modalidad_efectiva_id`)
+actividades_teoricas,CONSTRAINT `fk_act_teo_acta` FOREIGN KEY (`acta_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas,CONSTRAINT `fk_act_teo_estado_actividad` FOREIGN KEY (`estado_actividad_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas,CONSTRAINT `fk_act_teo_modalidad_efectiva` FOREIGN KEY (`modalidad_efectiva_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas,CONSTRAINT `fk_act_teo_modalidad_prevista` FOREIGN KEY (`modalidad_prevista_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas,"CONSTRAINT `chk_act_teo_activo` CHECK ((`activo` in (0,1)))"
+actividades_teoricas,CONSTRAINT `chk_act_teo_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+actividades_teoricas,CONSTRAINT `chk_act_teo_codigo_normalizado` CHECK (((`codigo` is null) or (length(`codigo`) = length(trim(`codigo`)))))
+actividades_teoricas,CONSTRAINT `chk_act_teo_contexto_condiciones` CHECK ((char_length(trim(`contexto_condiciones`)) > 0))
+actividades_teoricas,CONSTRAINT `chk_act_teo_contexto_efectivo` CHECK ((((`duracion_efectiva_horas` is null) and (`imparticion_completa` is null)) or ((`contexto_efectivo` is not null) and (char_length(trim(`contexto_efectivo`)) > 0))))
+actividades_teoricas,CONSTRAINT `chk_act_teo_duracion_efectiva_horas` CHECK ((`duracion_efectiva_horas` >= 0))
+actividades_teoricas,CONSTRAINT `chk_act_teo_duracion_prevista_horas` CHECK ((`duracion_prevista_horas` >= 0))
+actividades_teoricas,CONSTRAINT `chk_act_teo_fundamento_hecho` CHECK ((((`duracion_efectiva_horas` is null) and (`imparticion_completa` is null)) or ((`fundamento_registro` is not null) and (char_length(trim(`fundamento_registro`)) > 0))))
+actividades_teoricas,"CONSTRAINT `chk_act_teo_imparticion_completa` CHECK ((`imparticion_completa` in (0,1)))"
+actividades_teoricas,CONSTRAINT `chk_act_teo_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+actividades_teoricas,CONSTRAINT `chk_act_teo_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+actividades_teoricas_contenidos,"PRIMARY KEY (`actividad_teorica_id`,`contenido_teorico_id`)"
+actividades_teoricas_contenidos,KEY `idx_atc_actividad_teorica_id` (`actividad_teorica_id`)
+actividades_teoricas_contenidos,KEY `idx_atc_contenido_teorico_id` (`contenido_teorico_id`)
+actividades_teoricas_contenidos,CONSTRAINT `fk_atc_actividad_teorica` FOREIGN KEY (`actividad_teorica_id`) REFERENCES `actividades_teoricas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas_contenidos,CONSTRAINT `fk_atc_contenido_teorico` FOREIGN KEY (`contenido_teorico_id`) REFERENCES `contenidos_teoricos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas_instructores,PRIMARY KEY (`id`)
+actividades_teoricas_instructores,KEY `idx_ati_actividad_teorica_id` (`actividad_teorica_id`)
+actividades_teoricas_instructores,KEY `idx_ati_instructor_id` (`instructor_id`)
+actividades_teoricas_instructores,KEY `idx_ati_funcion_docente_id` (`funcion_docente_id`)
+actividades_teoricas_instructores,CONSTRAINT `fk_ati_actividad_teorica` FOREIGN KEY (`actividad_teorica_id`) REFERENCES `actividades_teoricas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas_instructores,CONSTRAINT `fk_ati_funcion_docente` FOREIGN KEY (`funcion_docente_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas_instructores,CONSTRAINT `fk_ati_instructor` FOREIGN KEY (`instructor_id`) REFERENCES `instructores` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+actividades_teoricas_instructores,"CONSTRAINT `chk_ati_activo` CHECK ((`activo` in (0,1)))"
+actividades_teoricas_instructores,CONSTRAINT `chk_ati_contexto_intervencion` CHECK ((char_length(trim(`contexto_intervencion`)) > 0))
+actividades_teoricas_instructores,CONSTRAINT `chk_ati_duracion_intervencion_horas` CHECK ((`duracion_intervencion_horas` >= 0))
+actividades_teoricas_instructores,CONSTRAINT `chk_ati_fundamento_hecho` CHECK ((((`intervencion_efectiva` is null) and (`duracion_intervencion_horas` is null)) or ((`fundamento_registro` is not null) and (char_length(trim(`fundamento_registro`)) > 0))))
+actividades_teoricas_instructores,"CONSTRAINT `chk_ati_intervencion_efectiva` CHECK ((`intervencion_efectiva` in (0,1)))"
+actividades_teoricas_instructores,CONSTRAINT `chk_ati_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos,PRIMARY KEY (`id`)
+alumnos,UNIQUE KEY `uk_alumnos_codigo` (`codigo_alumno`)
+alumnos,CONSTRAINT `fk_alumnos_persona` FOREIGN KEY (`id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos,"CONSTRAINT `chk_alumnos_activo` CHECK ((`activo` in (0,1)))"
+alumnos,CONSTRAINT `chk_alumnos_codigo_alumno` CHECK ((char_length(trim(`codigo_alumno`)) > 0))
+alumnos_acta,PRIMARY KEY (`id`)
+alumnos_acta,"UNIQUE KEY `uk_alumnos_acta_expediente` (`acta_id`,`codigo_expediente`)"
+alumnos_acta,KEY `idx_alumnos_acta_alumno_id` (`alumno_id`)
+alumnos_acta,KEY `idx_alumnos_acta_estado_participacion_id` (`estado_participacion_id`)
+alumnos_acta,CONSTRAINT `fk_alumnos_acta_acta` FOREIGN KEY (`acta_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta,CONSTRAINT `fk_alumnos_acta_alumno` FOREIGN KEY (`alumno_id`) REFERENCES `alumnos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta,CONSTRAINT `fk_alumnos_acta_estado_participacion` FOREIGN KEY (`estado_participacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta,"CONSTRAINT `chk_alumnos_acta_activo` CHECK ((`activo` in (0,1)))"
+alumnos_acta,CONSTRAINT `chk_alumnos_acta_codigo_expediente` CHECK ((char_length(trim(`codigo_expediente`)) > 0))
+alumnos_acta,CONSTRAINT `chk_alumnos_acta_contexto_incorporacion` CHECK ((char_length(trim(`contexto_incorporacion`)) > 0))
+alumnos_acta,CONSTRAINT `chk_alumnos_acta_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_acta_actividades_teoricas,PRIMARY KEY (`id`)
+alumnos_acta_actividades_teoricas,KEY `idx_aat_alumno_acta_id` (`alumno_acta_id`)
+alumnos_acta_actividades_teoricas,KEY `idx_aat_actividad_teorica_id` (`actividad_teorica_id`)
+alumnos_acta_actividades_teoricas,CONSTRAINT `fk_aat_actividad_teorica` FOREIGN KEY (`actividad_teorica_id`) REFERENCES `actividades_teoricas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_actividades_teoricas,CONSTRAINT `fk_aat_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_actividades_teoricas,"CONSTRAINT `chk_aat_activo` CHECK ((`activo` in (0,1)))"
+alumnos_acta_actividades_teoricas,"CONSTRAINT `chk_aat_asistencia` CHECK ((`asistencia` in (0,1)))"
+alumnos_acta_actividades_teoricas,CONSTRAINT `chk_aat_base_proporcion` CHECK (((`proporcion_participacion` is null) or ((`base_proporcion` is not null) and (char_length(trim(`base_proporcion`)) > 0))))
+alumnos_acta_actividades_teoricas,CONSTRAINT `chk_aat_contexto_participacion` CHECK ((char_length(trim(`contexto_participacion`)) > 0))
+alumnos_acta_actividades_teoricas,CONSTRAINT `chk_aat_duracion_individual_horas` CHECK ((`duracion_individual_horas` >= 0))
+alumnos_acta_actividades_teoricas,"CONSTRAINT `chk_aat_finalizada` CHECK ((`finalizada` in (0,1)))"
+alumnos_acta_actividades_teoricas,CONSTRAINT `chk_aat_fundamento_hecho` CHECK ((((`asistencia` is null) and (`participacion_efectiva` is null) and (`duracion_individual_horas` is null) and (`proporcion_participacion` is null) and (`finalizada` is null)) or ((`fundamento_registro` is not null) and (char_length(trim(`fundamento_registro`)) > 0))))
+alumnos_acta_actividades_teoricas,"CONSTRAINT `chk_aat_participacion_efectiva` CHECK ((`participacion_efectiva` in (0,1)))"
+alumnos_acta_actividades_teoricas,CONSTRAINT `chk_aat_proporcion_participacion` CHECK ((`proporcion_participacion` between 0 and 1))
+alumnos_acta_actividades_teoricas,CONSTRAINT `chk_aat_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_acta_convocatorias,PRIMARY KEY (`id`)
+alumnos_acta_convocatorias,KEY `idx_alumnos_acta_convocatorias_alumno_acta_id` (`alumno_acta_id`)
+alumnos_acta_convocatorias,KEY `idx_alumnos_acta_convocatorias_convocatoria_id` (`convocatoria_id`)
+alumnos_acta_convocatorias,KEY `idx_alumnos_acta_convocatorias_estado_participacion_id` (`estado_participacion_id`)
+alumnos_acta_convocatorias,KEY `idx_alumnos_acta_convocatorias_situacion_admision_id` (`situacion_admision_id`)
+alumnos_acta_convocatorias,KEY `idx_alumnos_acta_convocatorias_lugar_examen_id` (`lugar_examen_id`)
+alumnos_acta_convocatorias,CONSTRAINT `fk_alumnos_acta_convocatorias_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_convocatorias,CONSTRAINT `fk_alumnos_acta_convocatorias_convocatoria` FOREIGN KEY (`convocatoria_id`) REFERENCES `titulos_convocatorias_examen` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_convocatorias,CONSTRAINT `fk_alumnos_acta_convocatorias_estado_participacion` FOREIGN KEY (`estado_participacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_convocatorias,CONSTRAINT `fk_alumnos_acta_convocatorias_lugar_examen` FOREIGN KEY (`lugar_examen_id`) REFERENCES `lugares_examen` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_convocatorias,CONSTRAINT `fk_alumnos_acta_convocatorias_situacion_admision` FOREIGN KEY (`situacion_admision_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_convocatorias,"CONSTRAINT `chk_alumnos_acta_convocatorias_activo` CHECK ((`activo` in (0,1)))"
+alumnos_acta_convocatorias,CONSTRAINT `chk_alumnos_acta_convocatorias_contexto_participacion` CHECK ((char_length(trim(`contexto_participacion`)) > 0))
+alumnos_acta_convocatorias,CONSTRAINT `chk_alumnos_acta_convocatorias_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+alumnos_acta_convocatorias,"CONSTRAINT `chk_alumnos_acta_convocatorias_inscrita` CHECK ((`inscrita` in (0,1)))"
+alumnos_acta_convocatorias,CONSTRAINT `chk_alumnos_acta_convocatorias_inscrita_contexto` CHECK (((`inscrita` is null) or ((`contexto_inscripcion` is not null) and (char_length(trim(`contexto_inscripcion`)) > 0))))
+alumnos_acta_convocatorias,"CONSTRAINT `chk_alumnos_acta_convocatorias_intencion_presentacion` CHECK ((`intencion_presentacion` in (0,1)))"
+alumnos_acta_convocatorias,"CONSTRAINT `chk_alumnos_acta_convocatorias_presentada` CHECK ((`presentada` in (0,1)))"
+alumnos_acta_convocatorias,CONSTRAINT `chk_alumnos_acta_convocatorias_presentada_contexto` CHECK (((`presentada` is null) or ((`contexto_presentacion` is not null) and (char_length(trim(`contexto_presentacion`)) > 0))))
+alumnos_acta_convocatorias,CONSTRAINT `chk_alumnos_acta_convocatorias_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_acta_instructores,PRIMARY KEY (`id`)
+alumnos_acta_instructores,KEY `idx_aai_alumno_acta_id` (`alumno_acta_id`)
+alumnos_acta_instructores,KEY `idx_aai_instructor_id` (`instructor_id`)
+alumnos_acta_instructores,KEY `idx_aai_funcion_individual_id` (`funcion_individual_id`)
+alumnos_acta_instructores,CONSTRAINT `fk_aai_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_instructores,CONSTRAINT `fk_aai_funcion_individual` FOREIGN KEY (`funcion_individual_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_instructores,CONSTRAINT `fk_aai_instructor` FOREIGN KEY (`instructor_id`) REFERENCES `instructores` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_instructores,"CONSTRAINT `chk_aai_activo` CHECK ((`activo` in (0,1)))"
+alumnos_acta_instructores,CONSTRAINT `chk_aai_contexto_atencion` CHECK ((char_length(trim(`contexto_atencion`)) > 0))
+alumnos_acta_instructores,"CONSTRAINT `chk_aai_es_principal` CHECK ((`es_principal` in (0,1)))"
+alumnos_acta_instructores,CONSTRAINT `chk_aai_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+alumnos_acta_instructores,CONSTRAINT `chk_aai_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_acta_instructores,CONSTRAINT `chk_aai_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+alumnos_acta_practicas,PRIMARY KEY (`id`)
+alumnos_acta_practicas,KEY `idx_aap_alumno_acta_id` (`alumno_acta_id`)
+alumnos_acta_practicas,KEY `idx_aap_acta_practica_id` (`acta_practica_id`)
+alumnos_acta_practicas,KEY `idx_aap_estado_participacion_id` (`estado_participacion_id`)
+alumnos_acta_practicas,KEY `idx_aap_resultado_id` (`resultado_id`)
+alumnos_acta_practicas,CONSTRAINT `fk_aap_acta_practica` FOREIGN KEY (`acta_practica_id`) REFERENCES `actas_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_practicas,CONSTRAINT `fk_aap_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_practicas,CONSTRAINT `fk_aap_estado_participacion` FOREIGN KEY (`estado_participacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_practicas,CONSTRAINT `fk_aap_resultado` FOREIGN KEY (`resultado_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_practicas,"CONSTRAINT `chk_aap_activo` CHECK ((`activo` in (0,1)))"
+alumnos_acta_practicas,CONSTRAINT `chk_aap_contexto_participacion` CHECK ((char_length(trim(`contexto_participacion`)) > 0))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_duracion_prevista_individual_horas` CHECK ((`duracion_prevista_individual_horas` >= 0))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_duracion_realizada_horas` CHECK ((`duracion_realizada_horas` >= 0))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_duracion_reconocida_horas` CHECK ((`duracion_reconocida_horas` >= 0))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_horas_reconocidas` CHECK (((`duracion_reconocida_horas` is null) or ((`fundamento_duracion_reconocida` is not null) and (char_length(trim(`fundamento_duracion_reconocida`)) > 0))))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_puntuacion` CHECK (((`puntuacion` is null) or ((`escala_puntuacion` is not null) and (char_length(trim(`escala_puntuacion`)) > 0) and (`criterio_evaluacion` is not null) and (char_length(trim(`criterio_evaluacion`)) > 0))))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_acta_practicas,CONSTRAINT `chk_aap_validacion` CHECK (((`validada` is null) or ((`fundamento_validacion` is not null) and (char_length(trim(`fundamento_validacion`)) > 0))))
+alumnos_acta_practicas,"CONSTRAINT `chk_aap_validada` CHECK ((`validada` in (0,1)))"
+alumnos_acta_traslados,PRIMARY KEY (`id`)
+alumnos_acta_traslados,KEY `idx_aatr_origen_id` (`origen_id`)
+alumnos_acta_traslados,KEY `idx_aatr_destino_id` (`destino_id`)
+alumnos_acta_traslados,CONSTRAINT `fk_aatr_destino` FOREIGN KEY (`destino_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_traslados,CONSTRAINT `fk_aatr_origen` FOREIGN KEY (`origen_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_acta_traslados,"CONSTRAINT `chk_aatr_activo` CHECK ((`activo` in (0,1)))"
+alumnos_acta_traslados,CONSTRAINT `chk_aatr_contexto_destino` CHECK ((char_length(trim(`contexto_destino`)) > 0))
+alumnos_acta_traslados,CONSTRAINT `chk_aatr_contexto_origen` CHECK ((char_length(trim(`contexto_origen`)) > 0))
+alumnos_acta_traslados,CONSTRAINT `chk_aatr_contexto_traslado` CHECK ((char_length(trim(`contexto_traslado`)) > 0))
+alumnos_acta_traslados,CONSTRAINT `chk_aatr_fundamento_traslado` CHECK ((char_length(trim(`fundamento_traslado`)) > 0))
+alumnos_acta_traslados,CONSTRAINT `chk_aatr_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_acta_traslados,CONSTRAINT `chk_aatr_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+alumnos_examen_general,PRIMARY KEY (`id`)
+alumnos_examen_general,UNIQUE KEY `uk_alumnos_examen_general_participacion` (`participacion_id`)
+alumnos_examen_general,KEY `idx_alumnos_examen_general_participacion_id` (`participacion_id`)
+alumnos_examen_general,KEY `idx_alumnos_examen_general_resultado_id` (`resultado_id`)
+alumnos_examen_general,CONSTRAINT `fk_alumnos_examen_general_participacion` FOREIGN KEY (`participacion_id`) REFERENCES `alumnos_acta_convocatorias` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_general,CONSTRAINT `fk_alumnos_examen_general_resultado` FOREIGN KEY (`resultado_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_general,"CONSTRAINT `chk_alumnos_examen_general_activo` CHECK ((`activo` in (0,1)))"
+alumnos_examen_general,CONSTRAINT `chk_alumnos_examen_general_contexto_evaluacion` CHECK ((char_length(trim(`contexto_evaluacion`)) > 0))
+alumnos_examen_general,CONSTRAINT `chk_alumnos_examen_general_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+alumnos_examen_general,CONSTRAINT `chk_alumnos_examen_general_puntuacion` CHECK (((`puntuacion` is null) or ((`escala_puntuacion` is not null) and (char_length(trim(`escala_puntuacion`)) > 0) and (`fundamento_resultado` is not null) and (char_length(trim(`fundamento_resultado`)) > 0))))
+alumnos_examen_general,CONSTRAINT `chk_alumnos_examen_general_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_examen_general,CONSTRAINT `chk_alumnos_examen_general_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+alumnos_examen_materia,PRIMARY KEY (`id`)
+alumnos_examen_materia,"UNIQUE KEY `uq_aex_materia_participacion_unidad` (`participacion_origen_id`,`materia_id`)"
+alumnos_examen_materia,KEY `idx_aex_mat_alumno_acta` (`alumno_acta_id`)
+alumnos_examen_materia,KEY `idx_aex_mat_participacion_origen` (`participacion_origen_id`)
+alumnos_examen_materia,KEY `idx_aex_mat_materia` (`materia_id`)
+alumnos_examen_materia,KEY `idx_aex_mat_resultado` (`resultado_id`)
+alumnos_examen_materia,CONSTRAINT `fk_aex_mat_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_materia,CONSTRAINT `fk_aex_mat_materia` FOREIGN KEY (`materia_id`) REFERENCES `titulos_examen_materias` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_materia,CONSTRAINT `fk_aex_mat_participacion_origen` FOREIGN KEY (`participacion_origen_id`) REFERENCES `alumnos_acta_convocatorias` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_materia,CONSTRAINT `fk_aex_mat_resultado` FOREIGN KEY (`resultado_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_materia,"CONSTRAINT `chk_aex_mat_activo` CHECK ((`activo` in (0,1)))"
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_contexto_evaluacion` CHECK ((char_length(trim(`contexto_evaluacion`)) > 0))
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_numero_aciertos` CHECK ((`numero_aciertos` >= 0))
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_numero_blancos` CHECK ((`numero_blancos` >= 0))
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_numero_fallos` CHECK ((`numero_fallos` >= 0))
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_puntuacion_contexto` CHECK (((`puntuacion` is null) or ((`escala_puntuacion` is not null) and (char_length(trim(`escala_puntuacion`)) > 0) and (`criterio_evaluacion` is not null) and (char_length(trim(`criterio_evaluacion`)) > 0))))
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_examen_materia,CONSTRAINT `chk_aex_mat_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+alumnos_examen_modulo,PRIMARY KEY (`id`)
+alumnos_examen_modulo,"UNIQUE KEY `uq_aex_modulo_participacion_unidad` (`participacion_origen_id`,`modulo_id`)"
+alumnos_examen_modulo,KEY `idx_aex_mod_alumno_acta` (`alumno_acta_id`)
+alumnos_examen_modulo,KEY `idx_aex_mod_participacion_origen` (`participacion_origen_id`)
+alumnos_examen_modulo,KEY `idx_aex_mod_modulo` (`modulo_id`)
+alumnos_examen_modulo,KEY `idx_aex_mod_resultado` (`resultado_id`)
+alumnos_examen_modulo,CONSTRAINT `fk_aex_mod_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_modulo,CONSTRAINT `fk_aex_mod_modulo` FOREIGN KEY (`modulo_id`) REFERENCES `titulos_examen_modulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_modulo,CONSTRAINT `fk_aex_mod_participacion_origen` FOREIGN KEY (`participacion_origen_id`) REFERENCES `alumnos_acta_convocatorias` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_modulo,CONSTRAINT `fk_aex_mod_resultado` FOREIGN KEY (`resultado_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+alumnos_examen_modulo,"CONSTRAINT `chk_aex_mod_activo` CHECK ((`activo` in (0,1)))"
+alumnos_examen_modulo,CONSTRAINT `chk_aex_mod_contexto_evaluacion` CHECK ((char_length(trim(`contexto_evaluacion`)) > 0))
+alumnos_examen_modulo,CONSTRAINT `chk_aex_mod_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+alumnos_examen_modulo,CONSTRAINT `chk_aex_mod_puntuacion_contexto` CHECK (((`puntuacion` is null) or ((`escala_puntuacion` is not null) and (char_length(trim(`escala_puntuacion`)) > 0) and (`criterio_evaluacion` is not null) and (char_length(trim(`criterio_evaluacion`)) > 0))))
+alumnos_examen_modulo,CONSTRAINT `chk_aex_mod_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+alumnos_examen_modulo,CONSTRAINT `chk_aex_mod_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+aplicaciones_configuracion,PRIMARY KEY (`id`)
+aplicaciones_configuracion,"UNIQUE KEY `uk_cfg6_0` (`empresa_id`,`referencia_actuacion`,`uso_configuracion`,`entidad_type`,`entidad_id`)"
+aplicaciones_configuracion,"KEY `idxp_cfg6_entidad` (`entidad_type`,`entidad_id`)"
+aplicaciones_configuracion,KEY `idx_cfg6_revision_asignada_id` (`revision_asignada_id`)
+aplicaciones_configuracion,KEY `idx_cfg6_revision_general_id` (`revision_general_id`)
+aplicaciones_configuracion,CONSTRAINT `fk_aplic_config_empresa` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+aplicaciones_configuracion,CONSTRAINT `fk_aplic_config_revision_asignada` FOREIGN KEY (`revision_asignada_id`) REFERENCES `revisiones_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+aplicaciones_configuracion,CONSTRAINT `fk_aplic_config_revision_general` FOREIGN KEY (`revision_general_id`) REFERENCES `revisiones_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+aplicaciones_configuracion,CONSTRAINT `chk_cfg6_0` CHECK ((char_length(trim(`entidad_type`)) > 0))
+aplicaciones_configuracion,CONSTRAINT `chk_cfg6_1` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+aplicaciones_configuracion,CONSTRAINT `chk_cfg6_2` CHECK ((char_length(trim(`uso_configuracion`)) > 0))
+aplicaciones_configuracion,CONSTRAINT `chk_cfg6_3` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+aplicaciones_configuracion,CONSTRAINT `chk_cfg6_4` CHECK ((char_length(trim(`referencia_regla_resolucion`)) > 0))
+aplicaciones_configuracion,CONSTRAINT `chk_cfg6_5` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+aplicaciones_configuracion,CONSTRAINT `chk_cfg6_6` CHECK ((char_length(trim(`fundamento_aplicacion`)) > 0))
+aplicaciones_configuracion,"CONSTRAINT `chk_cfg6_7` CHECK ((`entidad_type` in (_utf8mb4'acta',_utf8mb4'alumno_acta')))"
+apuntes_causantes,PRIMARY KEY (`id`)
+apuntes_causantes,KEY `idx_ca_apunte_contable_id` (`apunte_contable_id`)
+apuntes_causantes,KEY `idx_ca_funcion_causante_id` (`funcion_causante_id`)
+apuntes_causantes,KEY `idx_ca_motivo_id` (`motivo_id`)
+apuntes_causantes,CONSTRAINT `fk_ca_apunte_contable` FOREIGN KEY (`apunte_contable_id`) REFERENCES `apuntes_contables` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+apuntes_causantes,CONSTRAINT `fk_ca_funcion_causante` FOREIGN KEY (`funcion_causante_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+apuntes_causantes,CONSTRAINT `fk_ca_motivo` FOREIGN KEY (`motivo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+apuntes_causantes,"CONSTRAINT `chk_ca_activo` CHECK ((`activo` in (0,1)))"
+apuntes_causantes,CONSTRAINT `chk_ca_alcance_imputacion` CHECK ((char_length(trim(`alcance_imputacion`)) > 0))
+apuntes_causantes,CONSTRAINT `chk_ca_contexto_relacion` CHECK ((char_length(trim(`contexto_relacion`)) > 0))
+apuntes_causantes,CONSTRAINT `chk_ca_fundamento_relacion` CHECK ((char_length(trim(`fundamento_relacion`)) > 0))
+apuntes_causantes,CONSTRAINT `chk_ca_importe_asociado` CHECK ((`importe_asociado` >= 0))
+apuntes_causantes,CONSTRAINT `chk_ca_porcentaje_distribucion` CHECK ((`porcentaje_distribucion` between 0 and 100))
+apuntes_causantes,CONSTRAINT `chk_ca_referencia_causante` CHECK ((char_length(trim(`referencia_causante`)) > 0))
+apuntes_causantes,CONSTRAINT `chk_ca_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+apuntes_causantes,CONSTRAINT `chk_ca_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+apuntes_causantes,CONSTRAINT `chk_ca_reparto` CHECK ((((`porcentaje_distribucion` is null) and (`importe_asociado` is null)) or ((`base_reparto` is not null) and (char_length(trim(`base_reparto`)) > 0) and (`contexto_reparto` is not null) and (char_length(trim(`contexto_reparto`)) > 0) and (`fundamento_reparto` is not null) and (char_length(trim(`fundamento_reparto`)) > 0))))
+apuntes_contables,PRIMARY KEY (`id`)
+apuntes_contables,UNIQUE KEY `uk_ac_rectificacion` (`rectificacion_id`)
+apuntes_contables,KEY `idx_ac_naturaleza_apunte_id` (`naturaleza_apunte_id`)
+apuntes_contables,KEY `idx_ac_concepto_economico_id` (`concepto_economico_id`)
+apuntes_contables,KEY `idx_ac_estado_apunte_id` (`estado_apunte_id`)
+apuntes_contables,KEY `idx_ac_rectificacion_id` (`rectificacion_id`)
+apuntes_contables,CONSTRAINT `fk_ac_concepto_economico` FOREIGN KEY (`concepto_economico_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+apuntes_contables,CONSTRAINT `fk_ac_estado_apunte` FOREIGN KEY (`estado_apunte_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+apuntes_contables,CONSTRAINT `fk_ac_naturaleza_apunte` FOREIGN KEY (`naturaleza_apunte_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+apuntes_contables,CONSTRAINT `fk_ac_rectificacion` FOREIGN KEY (`rectificacion_id`) REFERENCES `rectificaciones_economicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+apuntes_contables,"CONSTRAINT `chk_ac_activo` CHECK ((`activo` in (0,1)))"
+apuntes_contables,CONSTRAINT `chk_ac_contexto_importes` CHECK ((char_length(trim(`contexto_importes`)) > 0))
+apuntes_contables,CONSTRAINT `chk_ac_contexto_movimiento` CHECK ((char_length(trim(`contexto_movimiento`)) > 0))
+apuntes_contables,CONSTRAINT `chk_ac_finalidad` CHECK ((char_length(trim(`finalidad`)) > 0))
+apuntes_contables,CONSTRAINT `chk_ac_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+apuntes_contables,CONSTRAINT `chk_ac_importe` CHECK ((`importe` >= 0))
+apuntes_contables,CONSTRAINT `chk_ac_importe_impuestos` CHECK ((`importe_impuestos` >= 0))
+apuntes_contables,CONSTRAINT `chk_ac_importe_total` CHECK ((`importe_total` >= 0))
+apuntes_contables,"CONSTRAINT `chk_ac_moneda` CHECK (((`moneda` is null) or ((char_length(`moneda`) = 3) and (ascii(substr(`moneda`,1,1)) between 65 and 90) and (ascii(substr(`moneda`,2,1)) between 65 and 90) and (ascii(substr(`moneda`,3,1)) between 65 and 90))))"
+apuntes_contables,CONSTRAINT `chk_ac_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+apuntes_contables,CONSTRAINT `chk_ac_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+auditorias,PRIMARY KEY (`id`)
+auditorias,KEY `idx_aud_created_at` (`created_at`)
+auditorias,KEY `idx_aud_actor_id` (`actor_id`)
+auditorias,KEY `idx_aud_accion_auditoria_id` (`accion_auditoria_id`)
+auditorias,KEY `idx_aud_origen_auditoria_id` (`origen_auditoria_id`)
+auditorias,KEY `idx_aud_resultado_auditoria_id` (`resultado_auditoria_id`)
+auditorias,CONSTRAINT `fk_aud_accion_auditoria` FOREIGN KEY (`accion_auditoria_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+auditorias,CONSTRAINT `fk_aud_actor` FOREIGN KEY (`actor_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+auditorias,CONSTRAINT `fk_aud_origen_auditoria` FOREIGN KEY (`origen_auditoria_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+auditorias,CONSTRAINT `fk_aud_resultado_auditoria` FOREIGN KEY (`resultado_auditoria_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE RESTRICT
+auditorias,"CONSTRAINT `chk_aud_cambios_json` CHECK (((case when (`cambios` is null) then true when (json_valid(`cambios`) = 0) then false else coalesce(((json_type(`cambios`) = _utf8mb4'OBJECT') and (json_type(json_extract(`cambios`,_utf8mb4'$.version')) = _utf8mb4'INTEGER') and (json_unquote(json_extract(`cambios`,_utf8mb4'$.version')) = _utf8mb4'1') and (json_type(json_extract(`cambios`,_utf8mb4'$.elementos')) = _utf8mb4'ARRAY')),false) end) = 1))"
+auditorias,CONSTRAINT `chk_aud_contexto_actuacion` CHECK ((char_length(trim(`contexto_actuacion`)) > 0))
+auditorias,CONSTRAINT `chk_aud_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+auditorias,CONSTRAINT `chk_aud_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+auditorias,CONSTRAINT `chk_aud_referencia_elemento` CHECK ((char_length(trim(`referencia_elemento`)) > 0))
+auditorias,CONSTRAINT `chk_aud_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+auditorias,CONSTRAINT `chk_aud_referencia_origen` CHECK ((char_length(trim(`referencia_origen`)) > 0))
+buques,PRIMARY KEY (`id`)
+buques,KEY `idx_bq_tipo_buque_id` (`tipo_buque_id`)
+buques,KEY `idx_bq_uso_descriptivo_id` (`uso_descriptivo_id`)
+buques,KEY `idx_bq_propulsion_id` (`propulsion_id`)
+buques,KEY `idx_bq_estado_operativo_id` (`estado_operativo_id`)
+buques,KEY `idx_bq_centro_referencia_id` (`centro_referencia_id`)
+buques,CONSTRAINT `fk_bq_centro_referencia` FOREIGN KEY (`centro_referencia_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques,CONSTRAINT `fk_bq_estado_operativo` FOREIGN KEY (`estado_operativo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques,CONSTRAINT `fk_bq_propulsion` FOREIGN KEY (`propulsion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques,CONSTRAINT `fk_bq_tipo_buque` FOREIGN KEY (`tipo_buque_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques,CONSTRAINT `fk_bq_uso_descriptivo` FOREIGN KEY (`uso_descriptivo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques,"CONSTRAINT `chk_bq_activo` CHECK ((`activo` in (0,1)))"
+buques,CONSTRAINT `chk_bq_capacidad_personas` CHECK ((`capacidad_personas` >= 0))
+buques,CONSTRAINT `chk_bq_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+buques,CONSTRAINT `chk_bq_contexto_recurso` CHECK ((char_length(trim(`contexto_recurso`)) > 0))
+buques,CONSTRAINT `chk_bq_eslora_metros` CHECK ((`eslora_metros` >= 0))
+buques,CONSTRAINT `chk_bq_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+buques,CONSTRAINT `chk_bq_manga_metros` CHECK ((`manga_metros` >= 0))
+buques,CONSTRAINT `chk_bq_matricula` CHECK (((`matricula` is null) or (char_length(trim(`matricula`)) > 0)))
+buques,CONSTRAINT `chk_bq_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+buques,CONSTRAINT `chk_bq_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+buques,CONSTRAINT `chk_bq_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+buques,CONSTRAINT `chk_bq_referencia_identidad` CHECK ((char_length(trim(`referencia_identidad`)) > 0))
+buques_areas_tecnicas,"PRIMARY KEY (`buque_id`,`tipo_id`)"
+buques_areas_tecnicas,KEY `idx_bqj5_buque_id` (`buque_id`)
+buques_areas_tecnicas,KEY `idx_bqj5_tipo_id` (`tipo_id`)
+buques_areas_tecnicas,CONSTRAINT `fk_bqj5_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_areas_tecnicas,CONSTRAINT `fk_bqj5_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_bases,PRIMARY KEY (`id`)
+buques_bases,KEY `idx_bb_buque_id` (`buque_id`)
+buques_bases,KEY `idx_bb_clase_base_id` (`clase_base_id`)
+buques_bases,CONSTRAINT `fk_bb_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_bases,CONSTRAINT `fk_bb_clase_base` FOREIGN KEY (`clase_base_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_bases,"CONSTRAINT `chk_bb_activo` CHECK ((`activo` in (0,1)))"
+buques_bases,CONSTRAINT `chk_bb_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+buques_bases,CONSTRAINT `chk_bb_contexto_base` CHECK ((char_length(trim(`contexto_base`)) > 0))
+buques_bases,CONSTRAINT `chk_bb_contexto_temporal` CHECK ((char_length(trim(`contexto_temporal`)) > 0))
+buques_bases,"CONSTRAINT `chk_bb_fin_abierto` CHECK ((`fin_abierto` in (0,1)))"
+buques_bases,CONSTRAINT `chk_bb_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+buques_bases,CONSTRAINT `chk_bb_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+buques_bases,CONSTRAINT `chk_bb_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+buques_bases,CONSTRAINT `chk_bb_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+buques_equipamiento_adicional,"PRIMARY KEY (`buque_id`,`tipo_id`)"
+buques_equipamiento_adicional,KEY `idx_bqj4_buque_id` (`buque_id`)
+buques_equipamiento_adicional,KEY `idx_bqj4_tipo_id` (`tipo_id`)
+buques_equipamiento_adicional,CONSTRAINT `fk_bqj4_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_equipamiento_adicional,CONSTRAINT `fk_bqj4_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_equipamiento_fondeo,"PRIMARY KEY (`buque_id`,`tipo_id`)"
+buques_equipamiento_fondeo,KEY `idx_bqj3_buque_id` (`buque_id`)
+buques_equipamiento_fondeo,KEY `idx_bqj3_tipo_id` (`tipo_id`)
+buques_equipamiento_fondeo,CONSTRAINT `fk_bqj3_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_equipamiento_fondeo,CONSTRAINT `fk_bqj3_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_equipamiento_navegacion,"PRIMARY KEY (`buque_id`,`tipo_id`)"
+buques_equipamiento_navegacion,KEY `idx_bqj2_buque_id` (`buque_id`)
+buques_equipamiento_navegacion,KEY `idx_bqj2_tipo_id` (`tipo_id`)
+buques_equipamiento_navegacion,CONSTRAINT `fk_bqj2_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_equipamiento_navegacion,CONSTRAINT `fk_bqj2_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_equipamiento_seguridad,"PRIMARY KEY (`buque_id`,`tipo_id`)"
+buques_equipamiento_seguridad,KEY `idx_bqj1_buque_id` (`buque_id`)
+buques_equipamiento_seguridad,KEY `idx_bqj1_tipo_id` (`tipo_id`)
+buques_equipamiento_seguridad,CONSTRAINT `fk_bqj1_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_equipamiento_seguridad,CONSTRAINT `fk_bqj1_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_remolques_compatibles,"PRIMARY KEY (`buque_id`,`remolque_id`)"
+buques_remolques_compatibles,KEY `idx_brc_remolque_id` (`remolque_id`)
+buques_remolques_compatibles,CONSTRAINT `fk_brc_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+buques_remolques_compatibles,CONSTRAINT `fk_brc_remolque` FOREIGN KEY (`remolque_id`) REFERENCES `remolques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+centros,PRIMARY KEY (`id`)
+centros,UNIQUE KEY `uk_centros_codigo` (`codigo`)
+centros,KEY `idx_centros_empresa_id` (`empresa_id`)
+centros,KEY `idx_centros_responsable_id` (`responsable_id`)
+centros,KEY `idx_centros_tipo_centro_id` (`tipo_centro_id`)
+centros,CONSTRAINT `fk_centros_empresa` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+centros,CONSTRAINT `fk_centros_responsable` FOREIGN KEY (`responsable_id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+centros,CONSTRAINT `fk_centros_tipo_centro` FOREIGN KEY (`tipo_centro_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+centros,"CONSTRAINT `chk_centros_activo` CHECK ((`activo` in (0,1)))"
+centros,CONSTRAINT `chk_centros_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+centros,CONSTRAINT `chk_centros_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+centros_acta,PRIMARY KEY (`id`)
+centros_acta,KEY `idx_centros_acta_acta_id` (`acta_id`)
+centros_acta,KEY `idx_centros_acta_centro_id` (`centro_id`)
+centros_acta,KEY `idx_centros_acta_funcion_id` (`funcion_id`)
+centros_acta,CONSTRAINT `fk_centros_acta_acta` FOREIGN KEY (`acta_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+centros_acta,CONSTRAINT `fk_centros_acta_centro` FOREIGN KEY (`centro_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+centros_acta,CONSTRAINT `fk_centros_acta_funcion` FOREIGN KEY (`funcion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+centros_acta,"CONSTRAINT `chk_centros_acta_activo` CHECK ((`activo` in (0,1)))"
+centros_acta,CONSTRAINT `chk_centros_acta_contexto_participacion` CHECK ((char_length(trim(`contexto_participacion`)) > 0))
+centros_acta,CONSTRAINT `chk_centros_acta_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+centros_acta,CONSTRAINT `chk_centros_acta_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+centros_acta,CONSTRAINT `chk_centros_acta_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+componentes_condiciones,PRIMARY KEY (`id`)
+componentes_condiciones,"UNIQUE KEY `uk_cfg10_0` (`conjunto_id`,`clave_componente`)"
+componentes_condiciones,KEY `idx_cfg10_contenido_id` (`contenido_id`)
+componentes_condiciones,KEY `idx_cfg10_aplicacion_configuracion_id` (`aplicacion_configuracion_id`)
+componentes_condiciones,KEY `idx_cfg10_normativa_id` (`normativa_id`)
+componentes_condiciones,CONSTRAINT `fk_comp_condiciones_aplicacion` FOREIGN KEY (`aplicacion_configuracion_id`) REFERENCES `aplicaciones_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+componentes_condiciones,CONSTRAINT `fk_comp_condiciones_conjunto` FOREIGN KEY (`conjunto_id`) REFERENCES `conjuntos_condiciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+componentes_condiciones,CONSTRAINT `fk_comp_condiciones_contenido` FOREIGN KEY (`contenido_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+componentes_condiciones,CONSTRAINT `fk_comp_condiciones_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+componentes_condiciones,CONSTRAINT `chk_cfg10_0` CHECK ((char_length(trim(`clave_componente`)) > 0))
+componentes_condiciones,CONSTRAINT `chk_cfg10_1` CHECK ((char_length(trim(`uso_componente`)) > 0))
+componentes_condiciones,CONSTRAINT `chk_cfg10_2` CHECK ((char_length(trim(`fundamento_inclusion`)) > 0))
+configuraciones,PRIMARY KEY (`id`)
+configuraciones,UNIQUE KEY `uk_configuraciones_codigo` (`codigo`)
+configuraciones,"CONSTRAINT `chk_configuraciones_activo` CHECK ((`activo` in (0,1)))"
+configuraciones,CONSTRAINT `chk_configuraciones_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+configuraciones,CONSTRAINT `chk_configuraciones_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+conjuntos_condiciones,PRIMARY KEY (`id`)
+conjuntos_condiciones,UNIQUE KEY `uk_cfg9_0` (`referencia`)
+conjuntos_condiciones,"UNIQUE KEY `uk_cfg9_1` (`empresa_id`,`referencia_actuacion`,`uso_conjunto`,`entidad_type`,`entidad_id`)"
+conjuntos_condiciones,"KEY `idxp_cfg9_entidad` (`entidad_type`,`entidad_id`)"
+conjuntos_condiciones,KEY `idx_cfg9_contenido_regla_id` (`contenido_regla_id`)
+conjuntos_condiciones,CONSTRAINT `fk_conj_condiciones_empresa` FOREIGN KEY (`empresa_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+conjuntos_condiciones,CONSTRAINT `fk_conj_condiciones_regla` FOREIGN KEY (`contenido_regla_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+conjuntos_condiciones,CONSTRAINT `chk_cfg9_0` CHECK ((char_length(trim(`referencia`)) > 0))
+conjuntos_condiciones,CONSTRAINT `chk_cfg9_1` CHECK ((char_length(trim(`entidad_type`)) > 0))
+conjuntos_condiciones,CONSTRAINT `chk_cfg9_2` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+conjuntos_condiciones,CONSTRAINT `chk_cfg9_3` CHECK ((char_length(trim(`uso_conjunto`)) > 0))
+conjuntos_condiciones,CONSTRAINT `chk_cfg9_4` CHECK ((char_length(trim(`fundamento_conservacion`)) > 0))
+conjuntos_condiciones,"CONSTRAINT `chk_cfg9_5` CHECK ((`entidad_type` in (_utf8mb4'acta',_utf8mb4'alumno_acta')))"
+contenidos_conservados,PRIMARY KEY (`id`)
+contenidos_conservados,UNIQUE KEY `uk_cfg8_0` (`referencia`)
+contenidos_conservados,CONSTRAINT `chk_cfg8_0` CHECK ((char_length(trim(`referencia`)) > 0))
+contenidos_conservados,CONSTRAINT `chk_cfg8_1` CHECK ((char_length(trim(`tipo_medio`)) > 0))
+contenidos_conservados,CONSTRAINT `chk_cfg8_2` CHECK ((char_length(trim(`algoritmo_huella`)) > 0))
+contenidos_conservados,CONSTRAINT `chk_cfg8_3` CHECK ((char_length(trim(`huella`)) > 0))
+contenidos_conservados,CONSTRAINT `chk_cfg8_4` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+contenidos_conservados,CONSTRAINT `chk_cfg8_5` CHECK ((char_length(trim(`fundamento_conservacion`)) > 0))
+contenidos_conservados,CONSTRAINT `chk_cfg8_6` CHECK (((`longitud_bytes` > 0) and (`longitud_bytes` = length(`contenido`))))
+contenidos_conservados,CONSTRAINT `chk_cfg8_7` CHECK (((`algoritmo_huella` = _utf8mb4'sha256') and (char_length(`huella`) = 64)))
+contenidos_practicas,PRIMARY KEY (`id`)
+contenidos_practicas,"UNIQUE KEY `uk_contenidos_practicas_codigo` (`programa_id`,`codigo`)"
+contenidos_practicas,KEY `idx_contenidos_practicas_padre_id` (`padre_id`)
+contenidos_practicas,KEY `idx_contenidos_practicas_funcion_nodo_id` (`funcion_nodo_id`)
+contenidos_practicas,KEY `idx_contenidos_practicas_naturaleza_contenido_id` (`naturaleza_contenido_id`)
+contenidos_practicas,CONSTRAINT `fk_contenidos_practicas_funcion_nodo` FOREIGN KEY (`funcion_nodo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_practicas,CONSTRAINT `fk_contenidos_practicas_naturaleza_contenido` FOREIGN KEY (`naturaleza_contenido_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_practicas,CONSTRAINT `fk_contenidos_practicas_padre` FOREIGN KEY (`padre_id`) REFERENCES `contenidos_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_practicas,CONSTRAINT `fk_contenidos_practicas_programa` FOREIGN KEY (`programa_id`) REFERENCES `programas_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_practicas,"CONSTRAINT `chk_contenidos_practicas_activo` CHECK ((`activo` in (0,1)))"
+contenidos_practicas,CONSTRAINT `chk_contenidos_practicas_codigo` CHECK (((char_length(`codigo`) > 0) and (length(`codigo`) = length(trim(`codigo`)))))
+contenidos_practicas,CONSTRAINT `chk_contenidos_practicas_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+contenidos_teoricos,PRIMARY KEY (`id`)
+contenidos_teoricos,"UNIQUE KEY `uk_contenidos_teoricos_codigo` (`programa_id`,`codigo`)"
+contenidos_teoricos,KEY `idx_contenidos_teoricos_padre_id` (`padre_id`)
+contenidos_teoricos,KEY `idx_contenidos_teoricos_funcion_nodo_id` (`funcion_nodo_id`)
+contenidos_teoricos,KEY `idx_contenidos_teoricos_naturaleza_contenido_id` (`naturaleza_contenido_id`)
+contenidos_teoricos,CONSTRAINT `fk_contenidos_teoricos_funcion_nodo` FOREIGN KEY (`funcion_nodo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_teoricos,CONSTRAINT `fk_contenidos_teoricos_naturaleza_contenido` FOREIGN KEY (`naturaleza_contenido_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_teoricos,CONSTRAINT `fk_contenidos_teoricos_padre` FOREIGN KEY (`padre_id`) REFERENCES `contenidos_teoricos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_teoricos,CONSTRAINT `fk_contenidos_teoricos_programa` FOREIGN KEY (`programa_id`) REFERENCES `programas_teoricos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+contenidos_teoricos,"CONSTRAINT `chk_contenidos_teoricos_activo` CHECK ((`activo` in (0,1)))"
+contenidos_teoricos,CONSTRAINT `chk_contenidos_teoricos_codigo` CHECK (((char_length(`codigo`) > 0) and (length(`codigo`) = length(trim(`codigo`)))))
+contenidos_teoricos,CONSTRAINT `chk_contenidos_teoricos_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+cumplimientos_requisitos,PRIMARY KEY (`id`)
+cumplimientos_requisitos,UNIQUE KEY `uk_cumplimientos_reconocimiento` (`reconocimiento_fundamento_id`)
+cumplimientos_requisitos,KEY `idx_cumplimientos_requisitos_requisito_id` (`requisito_id`)
+cumplimientos_requisitos,KEY `idx_cumplimientos_requisitos_alumno_acta_id` (`alumno_acta_id`)
+cumplimientos_requisitos,CONSTRAINT `fk_cumplimientos_requisitos_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+cumplimientos_requisitos,CONSTRAINT `fk_cumplimientos_requisitos_reconocimiento_fundamento` FOREIGN KEY (`reconocimiento_fundamento_id`) REFERENCES `reconocimientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+cumplimientos_requisitos,CONSTRAINT `fk_cumplimientos_requisitos_requisito` FOREIGN KEY (`requisito_id`) REFERENCES `requisitos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+cumplimientos_requisitos,"CONSTRAINT `chk_cumplimientos_requisitos_activo` CHECK ((`activo` in (0,1)))"
+cumplimientos_requisitos,CONSTRAINT `chk_cumplimientos_requisitos_alcance_cumplimiento` CHECK ((char_length(trim(`alcance_cumplimiento`)) > 0))
+cumplimientos_requisitos,CONSTRAINT `chk_cumplimientos_requisitos_contexto_cumplimiento` CHECK ((char_length(trim(`contexto_cumplimiento`)) > 0))
+cumplimientos_requisitos,CONSTRAINT `chk_cumplimientos_requisitos_contexto_exigibilidad` CHECK ((char_length(trim(`contexto_exigibilidad`)) > 0))
+cumplimientos_requisitos,"CONSTRAINT `chk_cumplimientos_requisitos_evidencia_json` CHECK (((case when json_valid(`referencia_evidencia`) then ((json_schema_valid(convert(0x7b2274797065223a226f626a656374222c2270726f70657274696573223a7b2276657273696f6e223a7b2274797065223a22696e7465676572222c22656e756d223a5b315d7d2c2265766964656e63696173223a7b2274797065223a226172726179222c226d696e4974656d73223a312c226974656d73223a7b226f6e654f66223a5b7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226f726967656e223a7b22656e756d223a5b22696e7465726e6f225d7d2c226e61747572616c657a61223a7b2274797065223a22737472696e67222c22656e756d223a5b22616c756d6e6f5f616374615f7072616374696361222c22616c756d6e6f5f6578616d656e5f67656e6572616c222c22616c756d6e6f5f6578616d656e5f6d6f64756c6f222c22616c756d6e6f5f6578616d656e5f6d617465726961222c2263756d706c696d69656e746f5f72657175697369746f222c22646f63756d656e746f222c22616372656469746163696f6e225d7d2c226964656e746966696361646f72223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d2c227265666572656e6369615f636f6e746578746f223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226f726967656e222c226e61747572616c657a61222c226964656e746966696361646f72222c227265666572656e6369615f636f6e746578746f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d2c7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226f726967656e223a7b22656e756d223a5b2265787465726e6f225d7d2c226e61747572616c657a61223a7b2274797065223a22737472696e67222c22656e756d223a5b22746974756c6163696f6e5f707265766961222c227265616c697a6163696f6e5f666f726d61746976615f65787465726e61222c2265766964656e6369615f61636164656d6963615f65787465726e61225d7d2c226964656e74696669636163696f6e223a7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226675656e7465223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d2c227265666572656e636961223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226675656e7465222c227265666572656e636961225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d2c227265666572656e6369615f636f6e746578746f223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226f726967656e222c226e61747572616c657a61222c226964656e74696669636163696f6e222c227265666572656e6369615f636f6e746578746f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d5d7d7d7d2c227265717569726564223a5b2276657273696f6e222c2265766964656e63696173225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d using utf8mb4),`referencia_evidencia`) = 1) and (json_type(json_extract(`referencia_evidencia`,_utf8mb4'$.version')) = _utf8mb4'INTEGER')) else false end) = 1))"
+cumplimientos_requisitos,CONSTRAINT `chk_cumplimientos_requisitos_fundamento_cumplimiento` CHECK ((char_length(trim(`fundamento_cumplimiento`)) > 0))
+cumplimientos_requisitos,CONSTRAINT `chk_cumplimientos_requisitos_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+cumplimientos_requisitos,CONSTRAINT `chk_cumplimientos_requisitos_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+desplazamientos,PRIMARY KEY (`id`)
+desplazamientos,KEY `idx_dz_estado_id` (`estado_id`)
+desplazamientos,CONSTRAINT `fk_dz_estado` FOREIGN KEY (`estado_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos,"CONSTRAINT `chk_dz_activo` CHECK ((`activo` in (0,1)))"
+desplazamientos,CONSTRAINT `chk_dz_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+desplazamientos,CONSTRAINT `chk_dz_contexto_traslado` CHECK ((char_length(trim(`contexto_traslado`)) > 0))
+desplazamientos,CONSTRAINT `chk_dz_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+desplazamientos,CONSTRAINT `chk_dz_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+desplazamientos,"CONSTRAINT `chk_dz_realizacion_completa` CHECK ((`realizacion_completa` in (0,1)))"
+desplazamientos,CONSTRAINT `chk_dz_realizacion_fundamento` CHECK (((`realizacion_completa` is null) or (`realizacion_completa` = 0) or ((`fundamento_realizacion` is not null) and (char_length(trim(`fundamento_realizacion`)) > 0))))
+desplazamientos,CONSTRAINT `chk_dz_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+desplazamientos,CONSTRAINT `chk_dz_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+desplazamientos_buques_previstos,"PRIMARY KEY (`desplazamiento_id`,`buque_id`)"
+desplazamientos_buques_previstos,KEY `idx_dbp_buque_id` (`buque_id`)
+desplazamientos_buques_previstos,CONSTRAINT `fk_dbp_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_buques_previstos,CONSTRAINT `fk_dbp_desplazamiento` FOREIGN KEY (`desplazamiento_id`) REFERENCES `desplazamientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_buques_transportados,"PRIMARY KEY (`desplazamiento_id`,`buque_id`)"
+desplazamientos_buques_transportados,KEY `idx_dbt_buque_id` (`buque_id`)
+desplazamientos_buques_transportados,CONSTRAINT `fk_dbt_buque` FOREIGN KEY (`buque_id`) REFERENCES `buques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_buques_transportados,CONSTRAINT `fk_dbt_desplazamiento` FOREIGN KEY (`desplazamiento_id`) REFERENCES `desplazamientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_personas,PRIMARY KEY (`id`)
+desplazamientos_personas,KEY `idx_dp_desplazamiento_id` (`desplazamiento_id`)
+desplazamientos_personas,KEY `idx_dp_persona_id` (`persona_id`)
+desplazamientos_personas,KEY `idx_dp_estado_participacion_id` (`estado_participacion_id`)
+desplazamientos_personas,KEY `idx_dp_funcion_prevista_id` (`funcion_prevista_id`)
+desplazamientos_personas,KEY `idx_dp_funcion_efectiva_id` (`funcion_efectiva_id`)
+desplazamientos_personas,CONSTRAINT `fk_dp_desplazamiento` FOREIGN KEY (`desplazamiento_id`) REFERENCES `desplazamientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_personas,CONSTRAINT `fk_dp_estado_participacion` FOREIGN KEY (`estado_participacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_personas,CONSTRAINT `fk_dp_funcion_efectiva` FOREIGN KEY (`funcion_efectiva_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_personas,CONSTRAINT `fk_dp_funcion_prevista` FOREIGN KEY (`funcion_prevista_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_personas,CONSTRAINT `fk_dp_persona` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_personas,"CONSTRAINT `chk_dp_activo` CHECK ((`activo` in (0,1)))"
+desplazamientos_personas,CONSTRAINT `chk_dp_contexto_participacion` CHECK ((char_length(trim(`contexto_participacion`)) > 0))
+desplazamientos_personas,"CONSTRAINT `chk_dp_efectiva` CHECK ((`efectiva` in (0,1)))"
+desplazamientos_personas,CONSTRAINT `chk_dp_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+desplazamientos_personas,"CONSTRAINT `chk_dp_prevista` CHECK ((`prevista` in (0,1)))"
+desplazamientos_personas,CONSTRAINT `chk_dp_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+desplazamientos_personas,CONSTRAINT `chk_dp_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+desplazamientos_remolques_previstos,"PRIMARY KEY (`desplazamiento_id`,`remolque_id`)"
+desplazamientos_remolques_previstos,KEY `idx_drp_remolque_id` (`remolque_id`)
+desplazamientos_remolques_previstos,CONSTRAINT `fk_drp_desplazamiento` FOREIGN KEY (`desplazamiento_id`) REFERENCES `desplazamientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_remolques_previstos,CONSTRAINT `fk_drp_remolque` FOREIGN KEY (`remolque_id`) REFERENCES `remolques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_remolques_utilizados,"PRIMARY KEY (`desplazamiento_id`,`remolque_id`)"
+desplazamientos_remolques_utilizados,KEY `idx_dru_remolque_id` (`remolque_id`)
+desplazamientos_remolques_utilizados,CONSTRAINT `fk_dru_desplazamiento` FOREIGN KEY (`desplazamiento_id`) REFERENCES `desplazamientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_remolques_utilizados,CONSTRAINT `fk_dru_remolque` FOREIGN KEY (`remolque_id`) REFERENCES `remolques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_vehiculos_previstos,"PRIMARY KEY (`desplazamiento_id`,`vehiculo_id`)"
+desplazamientos_vehiculos_previstos,KEY `idx_dvp_vehiculo_id` (`vehiculo_id`)
+desplazamientos_vehiculos_previstos,CONSTRAINT `fk_dvp_desplazamiento` FOREIGN KEY (`desplazamiento_id`) REFERENCES `desplazamientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_vehiculos_previstos,CONSTRAINT `fk_dvp_vehiculo` FOREIGN KEY (`vehiculo_id`) REFERENCES `vehiculos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_vehiculos_utilizados,"PRIMARY KEY (`desplazamiento_id`,`vehiculo_id`)"
+desplazamientos_vehiculos_utilizados,KEY `idx_dvu_vehiculo_id` (`vehiculo_id`)
+desplazamientos_vehiculos_utilizados,CONSTRAINT `fk_dvu_desplazamiento` FOREIGN KEY (`desplazamiento_id`) REFERENCES `desplazamientos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+desplazamientos_vehiculos_utilizados,CONSTRAINT `fk_dvu_vehiculo` FOREIGN KEY (`vehiculo_id`) REFERENCES `vehiculos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+direcciones,PRIMARY KEY (`id`)
+direcciones,"KEY `idxp_direcciones_entidad` (`entidad_type`,`entidad_id`)"
+direcciones,KEY `idx_direcciones_tipo_direccion_id` (`tipo_direccion_id`)
+direcciones,KEY `idx_direcciones_tipo_via_id` (`tipo_via_id`)
+direcciones,CONSTRAINT `fk_direcciones_tipo_direccion` FOREIGN KEY (`tipo_direccion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+direcciones,CONSTRAINT `fk_direcciones_tipo_via` FOREIGN KEY (`tipo_via_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+direcciones,"CONSTRAINT `chk_direcciones_activo` CHECK ((`activo` in (0,1)))"
+direcciones,CONSTRAINT `chk_direcciones_entidad_type` CHECK ((char_length(trim(`entidad_type`)) > 0))
+direcciones,"CONSTRAINT `chk_direcciones_localizacion` CHECK (((coalesce(char_length(trim(`via`)),0) > 0) or (coalesce(char_length(trim(`referencia_localizacion`)),0) > 0)))"
+direcciones,"CONSTRAINT `chk_direcciones_propietario` CHECK ((`entidad_type` in (_utf8mb4'persona',_utf8mb4'empresa',_utf8mb4'centro',_utf8mb4'lugar_examen',_utf8mb4'lugar_practica',_utf8mb4'buque_base',_utf8mb4'vehiculo',_utf8mb4'remolque',_utf8mb4'desplazamiento',_utf8mb4'evento_calendario')))"
+documentos,PRIMARY KEY (`id`)
+documentos,KEY `idx_documentos_tipo_documento_id` (`tipo_documento_id`)
+documentos,CONSTRAINT `fk_documentos_tipo_documento` FOREIGN KEY (`tipo_documento_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+documentos,"CONSTRAINT `chk_documentos_activo` CHECK ((`activo` in (0,1)))"
+documentos,CONSTRAINT `chk_documentos_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+documentos,CONSTRAINT `chk_documentos_contexto_documental` CHECK ((char_length(trim(`contexto_documental`)) > 0))
+documentos,CONSTRAINT `chk_documentos_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+emails,PRIMARY KEY (`id`)
+emails,"KEY `idxp_emails_entidad` (`entidad_type`,`entidad_id`)"
+emails,KEY `idx_emails_tipo_email_id` (`tipo_email_id`)
+emails,CONSTRAINT `fk_emails_tipo_email` FOREIGN KEY (`tipo_email_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+emails,"CONSTRAINT `chk_emails_activo` CHECK ((`activo` in (0,1)))"
+emails,CONSTRAINT `chk_emails_email` CHECK ((char_length(trim(`email`)) > 0))
+emails,CONSTRAINT `chk_emails_entidad_type` CHECK ((char_length(trim(`entidad_type`)) > 0))
+emails,"CONSTRAINT `chk_emails_propietario` CHECK ((`entidad_type` in (_utf8mb4'persona',_utf8mb4'empresa',_utf8mb4'centro',_utf8mb4'lugar_examen',_utf8mb4'lugar_practica')))"
+empresas,PRIMARY KEY (`id`)
+empresas,UNIQUE KEY `uk_empresas_codigo` (`codigo`)
+empresas,KEY `idx_empresas_responsable_id` (`responsable_id`)
+empresas,KEY `idx_empresas_configuracion_id` (`configuracion_id`)
+empresas,CONSTRAINT `fk_empresas_configuracion` FOREIGN KEY (`configuracion_id`) REFERENCES `configuraciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+empresas,CONSTRAINT `fk_empresas_responsable` FOREIGN KEY (`responsable_id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+empresas,"CONSTRAINT `chk_empresas_activo` CHECK ((`activo` in (0,1)))"
+empresas,CONSTRAINT `chk_empresas_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+empresas,CONSTRAINT `chk_empresas_razon_social` CHECK ((char_length(trim(`razon_social`)) > 0))
+enlaces,PRIMARY KEY (`id`)
+enlaces,"KEY `idxp_enlaces_entidad` (`entidad_type`,`entidad_id`)"
+enlaces,KEY `idx_enlaces_tipo_enlace_id` (`tipo_enlace_id`)
+enlaces,CONSTRAINT `fk_enlaces_tipo_enlace` FOREIGN KEY (`tipo_enlace_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+enlaces,"CONSTRAINT `chk_enlaces_activo` CHECK ((`activo` in (0,1)))"
+enlaces,CONSTRAINT `chk_enlaces_contexto_localizacion` CHECK ((char_length(trim(`contexto_localizacion`)) > 0))
+enlaces,CONSTRAINT `chk_enlaces_entidad_type` CHECK ((char_length(trim(`entidad_type`)) > 0))
+enlaces,CONSTRAINT `chk_enlaces_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+enlaces,CONSTRAINT `chk_enlaces_localizacion` CHECK ((char_length(trim(`localizacion`)) > 0))
+enlaces,"CONSTRAINT `chk_enlaces_propietario` CHECK ((`entidad_type` in (_utf8mb4'empresa',_utf8mb4'acta',_utf8mb4'alumno_acta',_utf8mb4'acta_centro',_utf8mb4'normativa',_utf8mb4'requisito',_utf8mb4'cumplimiento_requisito',_utf8mb4'reconocimiento',_utf8mb4'documento',_utf8mb4'acreditacion',_utf8mb4'acreditacion_evidencia',_utf8mb4'titulo_convocatoria_examen',_utf8mb4'alumno_acta_convocatoria',_utf8mb4'alumno_examen_general',_utf8mb4'lugar_examen',_utf8mb4'alumno_examen_modulo',_utf8mb4'alumno_examen_materia',_utf8mb4'revision_resultado_examen',_utf8mb4'actividad_teorica',_utf8mb4'alumno_acta_actividad_teorica',_utf8mb4'actividad_teorica_instructor',_utf8mb4'acta_instructor',_utf8mb4'alumno_acta_instructor',_utf8mb4'alumno_acta_traslado',_utf8mb4'lugar_practica',_utf8mb4'acta_practica',_utf8mb4'realizacion_practica_combinada',_utf8mb4'alumno_acta_practica',_utf8mb4'acta_practica_instructor',_utf8mb4'tramo_acta_practica',_utf8mb4'buque',_utf8mb4'acta_buque',_utf8mb4'buque_base',_utf8mb4'vehiculo',_utf8mb4'remolque',_utf8mb4'desplazamiento',_utf8mb4'desplazamiento_persona',_utf8mb4'evento_calendario',_utf8mb4'plantilla_notificacion',_utf8mb4'recordatorio',_utf8mb4'notificacion',_utf8mb4'notificacion_destinatario',_utf8mb4'preferencia_comunicacion',_utf8mb4'plantilla_acta',_utf8mb4'plantilla_practica',_utf8mb4'plantilla_recurso',_utf8mb4'obligacion_economica',_utf8mb4'pago',_utf8mb4'pago_obligacion',_utf8mb4'rectificacion_economica',_utf8mb4'apunte_contable',_utf8mb4'apunte_causante',_utf8mb4'rectificacion_economica_efecto')))"
+enlaces,CONSTRAINT `chk_enlaces_referencia_recurso` CHECK ((char_length(trim(`referencia_recurso`)) > 0))
+eventos_calendario,PRIMARY KEY (`id`)
+eventos_calendario,KEY `idx_ec_tipo_evento_id` (`tipo_evento_id`)
+eventos_calendario,KEY `idx_ec_recurrencia_id` (`recurrencia_id`)
+eventos_calendario,KEY `idx_ec_estado_id` (`estado_id`)
+eventos_calendario,CONSTRAINT `fk_ec_estado` FOREIGN KEY (`estado_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+eventos_calendario,CONSTRAINT `fk_ec_recurrencia` FOREIGN KEY (`recurrencia_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+eventos_calendario,CONSTRAINT `fk_ec_tipo_evento` FOREIGN KEY (`tipo_evento_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+eventos_calendario,"CONSTRAINT `chk_ec_activo` CHECK ((`activo` in (0,1)))"
+eventos_calendario,CONSTRAINT `chk_ec_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+eventos_calendario,CONSTRAINT `chk_ec_contexto_planificacion` CHECK ((char_length(trim(`contexto_planificacion`)) > 0))
+eventos_calendario,CONSTRAINT `chk_ec_duracion_confirmada_minutos` CHECK ((`duracion_confirmada_minutos` >= 0))
+eventos_calendario,CONSTRAINT `chk_ec_duracion_prevista_minutos` CHECK ((`duracion_prevista_minutos` >= 0))
+eventos_calendario,CONSTRAINT `chk_ec_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+eventos_calendario,CONSTRAINT `chk_ec_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+eventos_calendario,CONSTRAINT `chk_ec_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+eventos_calendario,CONSTRAINT `chk_ec_titulo` CHECK ((char_length(trim(`titulo`)) > 0))
+eventos_calendario,"CONSTRAINT `chk_ec_todo_el_dia` CHECK ((`todo_el_dia` in (0,1)))"
+fechas,PRIMARY KEY (`id`)
+fechas,"KEY `idxp_fechas_entidad` (`entidad_type`,`entidad_id`)"
+fechas,KEY `idx_fechas_tipo_fecha_id` (`tipo_fecha_id`)
+fechas,KEY `idx_fechas_rectificada_id` (`rectificada_id`)
+fechas,CONSTRAINT `fk_fechas_rectificada` FOREIGN KEY (`rectificada_id`) REFERENCES `fechas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+fechas,CONSTRAINT `fk_fechas_tipo_fecha` FOREIGN KEY (`tipo_fecha_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+fechas,"CONSTRAINT `chk_fechas_activo` CHECK ((`activo` in (0,1)))"
+fechas,CONSTRAINT `chk_fechas_anio` CHECK ((`anio` between 1 and 9999))
+fechas,CONSTRAINT `chk_fechas_desfase` CHECK (((`desfase_utc_minutos` is null) or ((`hora` is not null) and (`desfase_utc_minutos` between -(840) and 840))))
+fechas,"CONSTRAINT `chk_fechas_dia` CHECK (((`dia` is null) or ((`mes` is not null) and (`dia` between 1 and (case when (`mes` in (1,3,5,7,8,10,12)) then 31 when (`mes` in (4,6,9,11)) then 30 when (`mes` = 2) then (28 + (case when (((`anio` % 400) = 0) or (((`anio` % 4) = 0) and ((`anio` % 100) <> 0))) then 1 else 0 end)) else 0 end)))))"
+fechas,CONSTRAINT `chk_fechas_entidad_type` CHECK ((char_length(trim(`entidad_type`)) > 0))
+fechas,CONSTRAINT `chk_fechas_hora` CHECK (((`hora` is null) or ((`dia` is not null) and (`hora` between 0 and 23))))
+fechas,CONSTRAINT `chk_fechas_mes` CHECK (((`mes` is null) or (`mes` between 1 and 12)))
+fechas,CONSTRAINT `chk_fechas_minuto` CHECK (((`minuto` is null) or ((`hora` is not null) and (`minuto` between 0 and 59))))
+fechas,CONSTRAINT `chk_fechas_origen` CHECK (((`origen_oficial` is null) or (`origen_oficial` = 0) or ((`referencia_origen` is not null) and (char_length(trim(`referencia_origen`)) > 0))))
+fechas,"CONSTRAINT `chk_fechas_origen_oficial` CHECK ((`origen_oficial` in (0,1)))"
+fechas,"CONSTRAINT `chk_fechas_propietario` CHECK ((`entidad_type` in (_utf8mb4'persona',_utf8mb4'alumno',_utf8mb4'instructor',_utf8mb4'acta',_utf8mb4'alumno_acta',_utf8mb4'acta_centro',_utf8mb4'titulo',_utf8mb4'normativa',_utf8mb4'usuario',_utf8mb4'usuario_rol',_utf8mb4'permiso_rol',_utf8mb4'programa_teorico',_utf8mb4'titulo_practica',_utf8mb4'programa_practica',_utf8mb4'requisito',_utf8mb4'cumplimiento_requisito',_utf8mb4'reconocimiento',_utf8mb4'documento',_utf8mb4'acreditacion',_utf8mb4'titulo_examen_modulo',_utf8mb4'titulo_examen_materia',_utf8mb4'titulo_convocatoria_examen',_utf8mb4'alumno_acta_convocatoria',_utf8mb4'alumno_examen_general',_utf8mb4'lugar_examen',_utf8mb4'alumno_examen_modulo',_utf8mb4'alumno_examen_materia',_utf8mb4'revision_resultado_examen',_utf8mb4'actividad_teorica',_utf8mb4'alumno_acta_actividad_teorica',_utf8mb4'actividad_teorica_instructor',_utf8mb4'acta_instructor',_utf8mb4'alumno_acta_instructor',_utf8mb4'alumno_acta_traslado',_utf8mb4'lugar_practica',_utf8mb4'acta_practica',_utf8mb4'realizacion_practica_combinada',_utf8mb4'alumno_acta_practica',_utf8mb4'acta_practica_instructor',_utf8mb4'tramo_acta_practica',_utf8mb4'buque',_utf8mb4'acta_buque',_utf8mb4'buque_base',_utf8mb4'vehiculo',_utf8mb4'remolque',_utf8mb4'desplazamiento',_utf8mb4'desplazamiento_persona',_utf8mb4'evento_calendario',_utf8mb4'recordatorio',_utf8mb4'notificacion',_utf8mb4'notificacion_destinatario',_utf8mb4'obligacion_economica',_utf8mb4'pago',_utf8mb4'pago_obligacion',_utf8mb4'apunte_contable',_utf8mb4'rectificacion_economica')))"
+fechas,CONSTRAINT `chk_fechas_segundo` CHECK (((`segundo` is null) or ((`minuto` is not null) and (`segundo` between 0 and 59))))
+fechas,CONSTRAINT `chk_fechas_zona` CHECK (((`zona_horaria` is null) or ((`hora` is not null) and (char_length(trim(`zona_horaria`)) > 0))))
+funciones_version_persona_contacto,"PRIMARY KEY (`version_persona_contacto_id`,`tipo_id`)"
+funciones_version_persona_contacto,KEY `idx_sh10_tipo_id` (`tipo_id`)
+funciones_version_persona_contacto,CONSTRAINT `fk_funciones_version_contacto_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+funciones_version_persona_contacto,CONSTRAINT `fk_funciones_version_contacto_version` FOREIGN KEY (`version_persona_contacto_id`) REFERENCES `versiones_personas_contacto` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+instructores,PRIMARY KEY (`id`)
+instructores,UNIQUE KEY `uk_instructores_codigo` (`codigo_instructor`)
+instructores,CONSTRAINT `fk_instructores_persona` FOREIGN KEY (`id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+instructores,"CONSTRAINT `chk_instructores_activo` CHECK ((`activo` in (0,1)))"
+instructores,CONSTRAINT `chk_instructores_codigo_instructor` CHECK ((char_length(trim(`codigo_instructor`)) > 0))
+lugares_examen,PRIMARY KEY (`id`)
+lugares_examen,KEY `idx_lugares_examen_tipo_lugar_id` (`tipo_lugar_id`)
+lugares_examen,CONSTRAINT `fk_lugares_examen_tipo_lugar` FOREIGN KEY (`tipo_lugar_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+lugares_examen,"CONSTRAINT `chk_lugares_examen_activo` CHECK ((`activo` in (0,1)))"
+lugares_examen,CONSTRAINT `chk_lugares_examen_aforo_referencia` CHECK ((`aforo_referencia` >= 0))
+lugares_examen,CONSTRAINT `chk_lugares_examen_capacidad_referencia` CHECK ((`capacidad_referencia` >= 0))
+lugares_examen,CONSTRAINT `chk_lugares_examen_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+lugares_examen,CONSTRAINT `chk_lugares_examen_contexto_capacidad` CHECK ((((`capacidad_referencia` is null) and (`aforo_referencia` is null)) or ((`contexto_capacidad` is not null) and (char_length(trim(`contexto_capacidad`)) > 0))))
+lugares_examen,CONSTRAINT `chk_lugares_examen_contexto_localizacion` CHECK ((char_length(trim(`contexto_localizacion`)) > 0))
+lugares_examen,CONSTRAINT `chk_lugares_examen_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+lugares_examen,CONSTRAINT `chk_lugares_examen_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+lugares_examen,CONSTRAINT `chk_lugares_examen_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+lugares_examen,CONSTRAINT `chk_lugares_examen_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+lugares_examen_equipamientos,"PRIMARY KEY (`lugar_examen_id`,`tipo_id`)"
+lugares_examen_equipamientos,KEY `idx_lugares_examen_equipamientos_lugar_examen_id` (`lugar_examen_id`)
+lugares_examen_equipamientos,KEY `idx_lugares_examen_equipamientos_tipo_id` (`tipo_id`)
+lugares_examen_equipamientos,CONSTRAINT `fk_lugares_examen_equipamientos_lugar_examen` FOREIGN KEY (`lugar_examen_id`) REFERENCES `lugares_examen` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+lugares_examen_equipamientos,CONSTRAINT `fk_lugares_examen_equipamientos_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+lugares_practica,PRIMARY KEY (`id`)
+lugares_practica,KEY `idx_lp_tipo_ubicacion_id` (`tipo_ubicacion_id`)
+lugares_practica,KEY `idx_lp_infraestructura_id` (`infraestructura_id`)
+lugares_practica,CONSTRAINT `fk_lp_infraestructura` FOREIGN KEY (`infraestructura_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+lugares_practica,CONSTRAINT `fk_lp_tipo_ubicacion` FOREIGN KEY (`tipo_ubicacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+lugares_practica,"CONSTRAINT `chk_lp_activo` CHECK ((`activo` in (0,1)))"
+lugares_practica,CONSTRAINT `chk_lp_capacidad` CHECK ((`capacidad_referencia` >= 0))
+lugares_practica,CONSTRAINT `chk_lp_contexto_capacidad` CHECK (((`capacidad_referencia` is null) or ((`unidad_capacidad` is not null) and (char_length(trim(`unidad_capacidad`)) > 0) and (`contexto_capacidad` is not null) and (char_length(trim(`contexto_capacidad`)) > 0))))
+lugares_practica,CONSTRAINT `chk_lp_contexto_localizacion` CHECK ((char_length(trim(`contexto_localizacion`)) > 0))
+lugares_practica,CONSTRAINT `chk_lp_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+lugares_practica,CONSTRAINT `chk_lp_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+lugares_practica,CONSTRAINT `chk_lp_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+lugares_practica,CONSTRAINT `chk_lp_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+lugares_practica_servicios,"PRIMARY KEY (`lugar_practica_id`,`tipo_id`)"
+lugares_practica_servicios,KEY `idx_lps_lugar_practica_id` (`lugar_practica_id`)
+lugares_practica_servicios,KEY `idx_lps_tipo_id` (`tipo_id`)
+lugares_practica_servicios,CONSTRAINT `fk_lps_lugar_practica` FOREIGN KEY (`lugar_practica_id`) REFERENCES `lugares_practica` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+lugares_practica_servicios,CONSTRAINT `fk_lps_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+normativas,PRIMARY KEY (`id`)
+normativas,UNIQUE KEY `uk_normativas_codigo` (`codigo`)
+normativas,"CONSTRAINT `chk_normativas_activo` CHECK ((`activo` in (0,1)))"
+normativas,CONSTRAINT `chk_normativas_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+normativas,CONSTRAINT `chk_normativas_denominacion` CHECK ((char_length(trim(`denominacion`)) > 0))
+normativas,CONSTRAINT `chk_normativas_referencia_oficial` CHECK ((char_length(trim(`referencia_oficial`)) > 0))
+notificaciones,PRIMARY KEY (`id`)
+notificaciones,KEY `idx_nt_plantilla_id` (`plantilla_id`)
+notificaciones,KEY `idx_nt_recordatorio_origen_id` (`recordatorio_origen_id`)
+notificaciones,KEY `idx_nt_tipo_comunicacion_id` (`tipo_comunicacion_id`)
+notificaciones,KEY `idx_nt_estado_notificacion_id` (`estado_notificacion_id`)
+notificaciones,KEY `idx_nt_prioridad_id` (`prioridad_id`)
+notificaciones,CONSTRAINT `fk_nt_estado_notificacion` FOREIGN KEY (`estado_notificacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones,CONSTRAINT `fk_nt_plantilla` FOREIGN KEY (`plantilla_id`) REFERENCES `plantillas_notificacion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones,CONSTRAINT `fk_nt_prioridad` FOREIGN KEY (`prioridad_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones,CONSTRAINT `fk_nt_recordatorio_origen` FOREIGN KEY (`recordatorio_origen_id`) REFERENCES `recordatorios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones,CONSTRAINT `fk_nt_tipo_comunicacion` FOREIGN KEY (`tipo_comunicacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones,"CONSTRAINT `chk_nt_activo` CHECK ((`activo` in (0,1)))"
+notificaciones,CONSTRAINT `chk_nt_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+notificaciones,CONSTRAINT `chk_nt_contexto_comunicacion` CHECK ((char_length(trim(`contexto_comunicacion`)) > 0))
+notificaciones,CONSTRAINT `chk_nt_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+notificaciones,CONSTRAINT `chk_nt_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+notificaciones,CONSTRAINT `chk_nt_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+notificaciones,CONSTRAINT `chk_nt_variables_utilizadas_json` CHECK (((case when (`variables_utilizadas` is null) then 1 when (json_valid(`variables_utilizadas`) = 1) then (case when (json_type(`variables_utilizadas`) = _utf8mb4'OBJECT') then 1 else 0 end) else 0 end) = 1))
+notificaciones_destinatarios,PRIMARY KEY (`id`)
+notificaciones_destinatarios,KEY `idx_nd_notificacion_id` (`notificacion_id`)
+notificaciones_destinatarios,KEY `idx_nd_canal_previsto_id` (`canal_previsto_id`)
+notificaciones_destinatarios,KEY `idx_nd_canal_efectivo_id` (`canal_efectivo_id`)
+notificaciones_destinatarios,KEY `idx_nd_estado_comunicacion_id` (`estado_comunicacion_id`)
+notificaciones_destinatarios,KEY `idx_nd_resultado_comunicacion_id` (`resultado_comunicacion_id`)
+notificaciones_destinatarios,CONSTRAINT `fk_nd_canal_efectivo` FOREIGN KEY (`canal_efectivo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones_destinatarios,CONSTRAINT `fk_nd_canal_previsto` FOREIGN KEY (`canal_previsto_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones_destinatarios,CONSTRAINT `fk_nd_estado_comunicacion` FOREIGN KEY (`estado_comunicacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones_destinatarios,CONSTRAINT `fk_nd_notificacion` FOREIGN KEY (`notificacion_id`) REFERENCES `notificaciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones_destinatarios,CONSTRAINT `fk_nd_resultado_comunicacion` FOREIGN KEY (`resultado_comunicacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+notificaciones_destinatarios,"CONSTRAINT `chk_nd_activo` CHECK ((`activo` in (0,1)))"
+notificaciones_destinatarios,"CONSTRAINT `chk_nd_confirmacion_recibida` CHECK ((`confirmacion_recibida` in (0,1)))"
+notificaciones_destinatarios,CONSTRAINT `chk_nd_contexto_destinatario` CHECK ((char_length(trim(`contexto_destinatario`)) > 0))
+notificaciones_destinatarios,CONSTRAINT `chk_nd_fundamento_materializacion` CHECK ((char_length(trim(`fundamento_materializacion`)) > 0))
+notificaciones_destinatarios,"CONSTRAINT `chk_nd_lectura_confirmada` CHECK ((`lectura_confirmada` in (0,1)))"
+notificaciones_destinatarios,CONSTRAINT `chk_nd_numero_intentos` CHECK ((`numero_intentos` >= 0))
+notificaciones_destinatarios,CONSTRAINT `chk_nd_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+notificaciones_destinatarios,CONSTRAINT `chk_nd_referencia_destinatario` CHECK ((char_length(trim(`referencia_destinatario`)) > 0))
+notificaciones_destinatarios,CONSTRAINT `chk_nd_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+obligaciones_economicas,PRIMARY KEY (`id`)
+obligaciones_economicas,KEY `idx_oe_alumno_acta_id` (`alumno_acta_id`)
+obligaciones_economicas,KEY `idx_oe_concepto_obligacion_id` (`concepto_obligacion_id`)
+obligaciones_economicas,KEY `idx_oe_estado_obligacion_id` (`estado_obligacion_id`)
+obligaciones_economicas,CONSTRAINT `fk_oe_alumno_acta` FOREIGN KEY (`alumno_acta_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+obligaciones_economicas,CONSTRAINT `fk_oe_concepto_obligacion` FOREIGN KEY (`concepto_obligacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+obligaciones_economicas,CONSTRAINT `fk_oe_estado_obligacion` FOREIGN KEY (`estado_obligacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+obligaciones_economicas,"CONSTRAINT `chk_oe_activo` CHECK ((`activo` in (0,1)))"
+obligaciones_economicas,CONSTRAINT `chk_oe_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+obligaciones_economicas,CONSTRAINT `chk_oe_condicion_importe` CHECK ((char_length(trim(`condicion_importe`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_contexto_exigibilidad` CHECK ((char_length(trim(`contexto_exigibilidad`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_contexto_obligacion` CHECK ((char_length(trim(`contexto_obligacion`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_fundamento_obligacion` CHECK ((char_length(trim(`fundamento_obligacion`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_importe` CHECK ((`importe` >= 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_importe_moneda` CHECK (((`importe` is null) or (`moneda` is not null)))
+obligaciones_economicas,"CONSTRAINT `chk_oe_moneda` CHECK (((`moneda` is null) or ((char_length(`moneda`) = 3) and (ascii(substr(`moneda`,1,1)) between 65 and 90) and (ascii(substr(`moneda`,2,1)) between 65 and 90) and (ascii(substr(`moneda`,3,1)) between 65 and 90))))"
+obligaciones_economicas,CONSTRAINT `chk_oe_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_referencia_beneficiario` CHECK ((char_length(trim(`referencia_beneficiario`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+obligaciones_economicas,CONSTRAINT `chk_oe_referencia_obligado` CHECK ((char_length(trim(`referencia_obligado`)) > 0))
+pagos,PRIMARY KEY (`id`)
+pagos,KEY `idx_pg_forma_pago_id` (`forma_pago_id`)
+pagos,KEY `idx_pg_estado_validacion_id` (`estado_validacion_id`)
+pagos,CONSTRAINT `fk_pg_estado_validacion` FOREIGN KEY (`estado_validacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+pagos,CONSTRAINT `fk_pg_forma_pago` FOREIGN KEY (`forma_pago_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+pagos,"CONSTRAINT `chk_pg_activo` CHECK ((`activo` in (0,1)))"
+pagos,CONSTRAINT `chk_pg_contexto_circuito` CHECK ((char_length(trim(`contexto_circuito`)) > 0))
+pagos,CONSTRAINT `chk_pg_contexto_pago` CHECK ((char_length(trim(`contexto_pago`)) > 0))
+pagos,CONSTRAINT `chk_pg_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+pagos,CONSTRAINT `chk_pg_importe` CHECK ((`importe` > 0))
+pagos,CONSTRAINT `chk_pg_importe_moneda` CHECK (((`importe` is null) or (`moneda` is not null)))
+pagos,"CONSTRAINT `chk_pg_moneda` CHECK (((`moneda` is null) or ((char_length(`moneda`) = 3) and (ascii(substr(`moneda`,1,1)) between 65 and 90) and (ascii(substr(`moneda`,2,1)) between 65 and 90) and (ascii(substr(`moneda`,3,1)) between 65 and 90))))"
+pagos,CONSTRAINT `chk_pg_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+pagos,CONSTRAINT `chk_pg_referencia_destinatario` CHECK ((char_length(trim(`referencia_destinatario`)) > 0))
+pagos,CONSTRAINT `chk_pg_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+pagos_obligaciones,PRIMARY KEY (`id`)
+pagos_obligaciones,KEY `idx_po_pago_id` (`pago_id`)
+pagos_obligaciones,KEY `idx_po_obligacion_id` (`obligacion_id`)
+pagos_obligaciones,KEY `idx_po_estado_aplicacion_id` (`estado_aplicacion_id`)
+pagos_obligaciones,CONSTRAINT `fk_po_estado_aplicacion` FOREIGN KEY (`estado_aplicacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+pagos_obligaciones,CONSTRAINT `fk_po_obligacion` FOREIGN KEY (`obligacion_id`) REFERENCES `obligaciones_economicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+pagos_obligaciones,CONSTRAINT `fk_po_pago` FOREIGN KEY (`pago_id`) REFERENCES `pagos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+pagos_obligaciones,"CONSTRAINT `chk_po_activo` CHECK ((`activo` in (0,1)))"
+pagos_obligaciones,CONSTRAINT `chk_po_contexto_aplicacion` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+pagos_obligaciones,CONSTRAINT `chk_po_fundamento_aplicacion` CHECK ((char_length(trim(`fundamento_aplicacion`)) > 0))
+pagos_obligaciones,CONSTRAINT `chk_po_importe_aplicado` CHECK ((`importe_aplicado` > 0))
+pagos_obligaciones,"CONSTRAINT `chk_po_moneda` CHECK (((`moneda` is null) or ((char_length(`moneda`) = 3) and (ascii(substr(`moneda`,1,1)) between 65 and 90) and (ascii(substr(`moneda`,2,1)) between 65 and 90) and (ascii(substr(`moneda`,3,1)) between 65 and 90))))"
+pagos_obligaciones,CONSTRAINT `chk_po_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+pagos_obligaciones,CONSTRAINT `chk_po_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+parametros_configuracion,PRIMARY KEY (`id`)
+parametros_configuracion,UNIQUE KEY `uk_cfg1_0` (`clave`)
+parametros_configuracion,KEY `idx_cfg1_tipo_valor_id` (`tipo_valor_id`)
+parametros_configuracion,KEY `idx_cfg1_grupo_valores_tipo_id` (`grupo_valores_tipo_id`)
+parametros_configuracion,KEY `idx_parametros_configuracion_uso_valores_tipo_id` (`uso_valores_tipo_id`)
+parametros_configuracion,CONSTRAINT `fk_parametros_configuracion_grupo_valores_tipo` FOREIGN KEY (`grupo_valores_tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+parametros_configuracion,CONSTRAINT `fk_parametros_configuracion_tipo_valor` FOREIGN KEY (`tipo_valor_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+parametros_configuracion,CONSTRAINT `fk_parametros_configuracion_uso_valores_tipo` FOREIGN KEY (`uso_valores_tipo_id`) REFERENCES `usos_tipo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+parametros_configuracion,CONSTRAINT `chk_cfg1_0` CHECK ((char_length(trim(`clave`)) > 0))
+parametros_configuracion,CONSTRAINT `chk_cfg1_1` CHECK ((char_length(trim(`nombre`)) > 0))
+parametros_configuracion,"CONSTRAINT `chk_cfg1_2` CHECK ((`editable` in (0,1)))"
+parametros_configuracion,"CONSTRAINT `chk_cfg1_3` CHECK ((`admite_especifica` in (0,1)))"
+parametros_configuracion,"CONSTRAINT `chk_cfg1_4` CHECK ((`obligatorio_en_general` in (0,1)))"
+parametros_configuracion,"CONSTRAINT `chk_cfg1_5` CHECK ((`activo` in (0,1)))"
+permisos,PRIMARY KEY (`id`)
+permisos,UNIQUE KEY `uk_sh1_0` (`codigo`)
+permisos,CONSTRAINT `chk_sh1_0` CHECK ((char_length(trim(`codigo`)) > 0))
+permisos,CONSTRAINT `chk_sh1_1` CHECK ((cast(`codigo` as char charset binary) = cast(trim(`codigo`) as char charset binary)))
+permisos,CONSTRAINT `chk_sh1_2` CHECK ((char_length(trim(`nombre`)) > 0))
+permisos,"CONSTRAINT `chk_sh1_3` CHECK ((`es_sistema` in (0,1)))"
+permisos,"CONSTRAINT `chk_sh1_4` CHECK ((`activo` in (0,1)))"
+permisos_rol,PRIMARY KEY (`id`)
+permisos_rol,KEY `idx_sh3_rol_id` (`rol_id`)
+permisos_rol,KEY `idx_sh3_permiso_id` (`permiso_id`)
+permisos_rol,KEY `idx_sh3_asignado_por_usuario_id` (`asignado_por_usuario_id`)
+permisos_rol,KEY `idx_sh3_origen_id` (`origen_id`)
+permisos_rol,KEY `idx_sh3_tipo_ambito_id` (`tipo_ambito_id`)
+permisos_rol,KEY `idx_sh3_empresa_ambito_id` (`empresa_ambito_id`)
+permisos_rol,KEY `idx_sh3_centro_ambito_id` (`centro_ambito_id`)
+permisos_rol,KEY `idx_sh3_acta_ambito_id` (`acta_ambito_id`)
+permisos_rol,CONSTRAINT `fk_permisos_rol_acta_ambito` FOREIGN KEY (`acta_ambito_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,CONSTRAINT `fk_permisos_rol_asignador` FOREIGN KEY (`asignado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,CONSTRAINT `fk_permisos_rol_centro_ambito` FOREIGN KEY (`centro_ambito_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,CONSTRAINT `fk_permisos_rol_empresa_ambito` FOREIGN KEY (`empresa_ambito_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,CONSTRAINT `fk_permisos_rol_origen` FOREIGN KEY (`origen_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,CONSTRAINT `fk_permisos_rol_permiso` FOREIGN KEY (`permiso_id`) REFERENCES `permisos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,CONSTRAINT `fk_permisos_rol_rol` FOREIGN KEY (`rol_id`) REFERENCES `roles` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,CONSTRAINT `fk_permisos_rol_tipo_ambito` FOREIGN KEY (`tipo_ambito_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+permisos_rol,"CONSTRAINT `chk_sh3_0` CHECK ((`activo` in (0,1)))"
+personas,PRIMARY KEY (`id`)
+personas,"UNIQUE KEY `uk_personas_documento` (`tipo_documento_id`,`numero_documento`)"
+personas,KEY `idx_personas_sexo_id` (`sexo_id`)
+personas,CONSTRAINT `fk_personas_sexo` FOREIGN KEY (`sexo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+personas,CONSTRAINT `fk_personas_tipo_documento` FOREIGN KEY (`tipo_documento_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+personas,"CONSTRAINT `chk_personas_activo` CHECK ((`activo` in (0,1)))"
+personas,CONSTRAINT `chk_personas_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+personas,CONSTRAINT `chk_personas_numero_documento` CHECK ((char_length(trim(`numero_documento`)) > 0))
+personas,CONSTRAINT `chk_personas_primer_apellido` CHECK ((char_length(trim(`primer_apellido`)) > 0))
+personas_contacto,PRIMARY KEY (`id`)
+personas_contacto,"KEY `idxp_personas_contacto_entidad` (`entidad_type`,`entidad_id`)"
+personas_contacto,KEY `idx_personas_contacto_persona_id` (`persona_id`)
+personas_contacto,CONSTRAINT `fk_personas_contacto_persona` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+personas_contacto,"CONSTRAINT `chk_personas_contacto_activo` CHECK ((`activo` in (0,1)))"
+personas_contacto,CONSTRAINT `chk_personas_contacto_contexto_contacto` CHECK ((char_length(trim(`contexto_contacto`)) > 0))
+personas_contacto,CONSTRAINT `chk_personas_contacto_entidad_type` CHECK ((char_length(trim(`entidad_type`)) > 0))
+personas_contacto,CONSTRAINT `chk_personas_contacto_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+personas_contacto,"CONSTRAINT `chk_personas_contacto_propietario` CHECK ((`entidad_type` in (_utf8mb4'empresa',_utf8mb4'centro')))"
+personas_contacto_funciones,"PRIMARY KEY (`persona_contacto_id`,`tipo_id`)"
+personas_contacto_funciones,KEY `idx_personas_contacto_funciones_tipo_id` (`tipo_id`)
+personas_contacto_funciones,CONSTRAINT `fk_contacto_funciones_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+personas_contacto_funciones,CONSTRAINT `fk_contacto_funciones_vinculo` FOREIGN KEY (`persona_contacto_id`) REFERENCES `personas_contacto` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_acta,PRIMARY KEY (`id`)
+plantillas_acta,KEY `idx_pa_titulo_id` (`titulo_id`)
+plantillas_acta,CONSTRAINT `fk_pa_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_acta,"CONSTRAINT `chk_pa_activo` CHECK ((`activo` in (0,1)))"
+plantillas_acta,CONSTRAINT `chk_pa_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+plantillas_acta,CONSTRAINT `chk_pa_condiciones_materializacion` CHECK ((char_length(trim(`condiciones_materializacion`)) > 0))
+plantillas_acta,CONSTRAINT `chk_pa_contexto_reutilizacion` CHECK ((char_length(trim(`contexto_reutilizacion`)) > 0))
+plantillas_acta,CONSTRAINT `chk_pa_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+plantillas_acta,CONSTRAINT `chk_pa_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+plantillas_acta,CONSTRAINT `chk_pa_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+plantillas_notificacion,PRIMARY KEY (`id`)
+plantillas_notificacion,KEY `idx_pn_tipo_comunicacion_id` (`tipo_comunicacion_id`)
+plantillas_notificacion,KEY `idx_pn_canal_sugerido_id` (`canal_sugerido_id`)
+plantillas_notificacion,CONSTRAINT `fk_pn_canal_sugerido` FOREIGN KEY (`canal_sugerido_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_notificacion,CONSTRAINT `fk_pn_tipo_comunicacion` FOREIGN KEY (`tipo_comunicacion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_notificacion,"CONSTRAINT `chk_pn_activo` CHECK ((`activo` in (0,1)))"
+plantillas_notificacion,CONSTRAINT `chk_pn_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+plantillas_notificacion,CONSTRAINT `chk_pn_contexto_reutilizacion` CHECK ((char_length(trim(`contexto_reutilizacion`)) > 0))
+plantillas_notificacion,CONSTRAINT `chk_pn_cuerpo` CHECK ((char_length(trim(`cuerpo`)) > 0))
+plantillas_notificacion,CONSTRAINT `chk_pn_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+plantillas_notificacion,CONSTRAINT `chk_pn_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+plantillas_notificacion,CONSTRAINT `chk_pn_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+plantillas_notificacion,CONSTRAINT `chk_pn_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+plantillas_notificacion,CONSTRAINT `chk_pn_variables_permitidas_json` CHECK (((case when (`variables_permitidas` is null) then 1 when (json_valid(`variables_permitidas`) = 1) then (case when (json_type(`variables_permitidas`) = _utf8mb4'ARRAY') then 1 else 0 end) else 0 end) = 1))
+plantillas_practica,PRIMARY KEY (`id`)
+plantillas_practica,KEY `idx_pp_plantilla_acta_id` (`plantilla_acta_id`)
+plantillas_practica,KEY `idx_pp_practica_id` (`practica_id`)
+plantillas_practica,CONSTRAINT `fk_pp_plantilla_acta` FOREIGN KEY (`plantilla_acta_id`) REFERENCES `plantillas_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_practica,CONSTRAINT `fk_pp_practica` FOREIGN KEY (`practica_id`) REFERENCES `practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_practica,"CONSTRAINT `chk_pp_activo` CHECK ((`activo` in (0,1)))"
+plantillas_practica,CONSTRAINT `chk_pp_contexto_prevision` CHECK ((char_length(trim(`contexto_prevision`)) > 0))
+plantillas_practica,CONSTRAINT `chk_pp_duracion_prevista_horas` CHECK ((`duracion_prevista_horas` >= 0))
+plantillas_practica,CONSTRAINT `chk_pp_numero_sesiones` CHECK ((`numero_sesiones` > 0))
+plantillas_practica,"CONSTRAINT `chk_pp_obligatoria_prevista` CHECK ((`obligatoria_prevista` in (0,1)))"
+plantillas_practica,CONSTRAINT `chk_pp_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+plantillas_practica,CONSTRAINT `chk_pp_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+plantillas_recurso,PRIMARY KEY (`id`)
+plantillas_recurso,KEY `idx_pr_plantilla_acta_id` (`plantilla_acta_id`)
+plantillas_recurso,KEY `idx_pr_plantilla_practica_id` (`plantilla_practica_id`)
+plantillas_recurso,KEY `idx_pr_tipo_recurso_id` (`tipo_recurso_id`)
+plantillas_recurso,KEY `idx_pr_uso_previsto_id` (`uso_previsto_id`)
+plantillas_recurso,CONSTRAINT `fk_pr_plantilla_acta` FOREIGN KEY (`plantilla_acta_id`) REFERENCES `plantillas_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_recurso,CONSTRAINT `fk_pr_plantilla_practica` FOREIGN KEY (`plantilla_practica_id`) REFERENCES `plantillas_practica` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_recurso,CONSTRAINT `fk_pr_tipo_recurso` FOREIGN KEY (`tipo_recurso_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_recurso,CONSTRAINT `fk_pr_uso_previsto` FOREIGN KEY (`uso_previsto_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+plantillas_recurso,"CONSTRAINT `chk_pr_activo` CHECK ((`activo` in (0,1)))"
+plantillas_recurso,CONSTRAINT `chk_pr_cantidad` CHECK ((`cantidad` >= 0))
+plantillas_recurso,CONSTRAINT `chk_pr_cantidad_unidad` CHECK (((`cantidad` is null) or ((`unidad_cantidad` is not null) and (char_length(trim(`unidad_cantidad`)) > 0))))
+plantillas_recurso,CONSTRAINT `chk_pr_contexto_prevision` CHECK ((char_length(trim(`contexto_prevision`)) > 0))
+plantillas_recurso,"CONSTRAINT `chk_pr_obligatoria_prevista` CHECK ((`obligatoria_prevista` in (0,1)))"
+plantillas_recurso,CONSTRAINT `chk_pr_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+plantillas_recurso,CONSTRAINT `chk_pr_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+politicas_tipo,PRIMARY KEY (`id`)
+politicas_tipo,UNIQUE KEY `uk_politicas_tipo_clave` (`clave`)
+politicas_tipo,"CONSTRAINT `chk_politicas_tipo_activo` CHECK ((`activo` in (0,1)))"
+politicas_tipo,CONSTRAINT `chk_politicas_tipo_clave_no_vacio` CHECK ((char_length(trim(`clave`)) > 0))
+politicas_tipo,CONSTRAINT `chk_politicas_tipo_fundamento_no_vacio` CHECK ((char_length(trim(`fundamento`)) > 0))
+politicas_tipo,CONSTRAINT `chk_politicas_tipo_nombre_no_vacio` CHECK ((char_length(trim(`nombre`)) > 0))
+practicas,PRIMARY KEY (`id`)
+practicas,UNIQUE KEY `uk_practicas_codigo` (`codigo`)
+practicas,KEY `idx_practicas_tipo_practica_id` (`tipo_practica_id`)
+practicas,CONSTRAINT `fk_practicas_tipo_practica` FOREIGN KEY (`tipo_practica_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+practicas,"CONSTRAINT `chk_practicas_activo` CHECK ((`activo` in (0,1)))"
+practicas,CONSTRAINT `chk_practicas_codigo` CHECK (((char_length(`codigo`) > 0) and (length(`codigo`) = length(trim(`codigo`)))))
+practicas,CONSTRAINT `chk_practicas_horas_base` CHECK ((`horas_base` > 0))
+practicas,CONSTRAINT `chk_practicas_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+practicas,"CONSTRAINT `chk_practicas_requiere_buque` CHECK ((`requiere_buque` in (0,1)))"
+practicas,"CONSTRAINT `chk_practicas_requiere_instructor` CHECK ((`requiere_instructor` in (0,1)))"
+preferencias_comunicacion,PRIMARY KEY (`id`)
+preferencias_comunicacion,UNIQUE KEY `uk_pc_persona` (`persona_id`)
+preferencias_comunicacion,KEY `idx_pc_persona_id` (`persona_id`)
+preferencias_comunicacion,CONSTRAINT `fk_pc_persona` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+preferencias_comunicacion,"CONSTRAINT `chk_pc_activo` CHECK ((`activo` in (0,1)))"
+preferencias_comunicacion,CONSTRAINT `chk_pc_contexto_preferencias` CHECK ((char_length(trim(`contexto_preferencias`)) > 0))
+preferencias_comunicacion,CONSTRAINT `chk_pc_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+preferencias_comunicacion,CONSTRAINT `chk_pc_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+preferencias_comunicacion,CONSTRAINT `chk_pc_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+preferencias_comunicacion,CONSTRAINT `chk_pc_reglas` CHECK ((char_length(trim(`reglas`)) > 0))
+preferencias_comunicacion,"CONSTRAINT `chk_pc_reglas_cabecera` CHECK (((case when (json_valid(`reglas`) = 1) then (case when ((json_type(json_extract(`reglas`,_utf8mb4'$.version')) = _utf8mb4'INTEGER') and (json_unquote(json_extract(`reglas`,_utf8mb4'$.version')) = _utf8mb4'1') and (json_type(json_extract(`reglas`,_utf8mb4'$.reglas')) = _utf8mb4'ARRAY')) then 1 else 0 end) else 0 end) = 1))"
+preferencias_comunicacion,CONSTRAINT `chk_pc_reglas_json` CHECK (((case when (`reglas` is null) then 1 when (json_valid(`reglas`) = 1) then (case when (json_type(`reglas`) = _utf8mb4'OBJECT') then 1 else 0 end) else 0 end) = 1))
+prerrequisitos,PRIMARY KEY (`id`)
+prerrequisitos,CONSTRAINT `fk_prerrequisitos_requisito` FOREIGN KEY (`id`) REFERENCES `requisitos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+procedencias_tipo,PRIMARY KEY (`id`)
+procedencias_tipo,KEY `idx_procedencias_tipo_tipo_id` (`tipo_id`)
+procedencias_tipo,KEY `idx_procedencias_tipo_autor_id` (`autor_id`)
+procedencias_tipo,KEY `idx_procedencias_tipo_empresa_origen_id` (`empresa_origen_id`)
+procedencias_tipo,CONSTRAINT `fk_procedencias_tipo_autor` FOREIGN KEY (`autor_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+procedencias_tipo,CONSTRAINT `fk_procedencias_tipo_empresa_origen` FOREIGN KEY (`empresa_origen_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+procedencias_tipo,CONSTRAINT `fk_procedencias_tipo_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+procedencias_tipo,"CONSTRAINT `chk_procedencias_tipo_activo` CHECK ((`activo` in (0,1)))"
+procedencias_tipo,CONSTRAINT `chk_procedencias_tipo_fundamento_no_vacio` CHECK ((char_length(trim(`fundamento`)) > 0))
+procedencias_tipo,"CONSTRAINT `chk_procedencias_tipo_modalidad_incorporacion` CHECK ((`modalidad_incorporacion` in (_utf8mb4'base',_utf8mb4'extension')))"
+procedencias_tipo,CONSTRAINT `chk_procedencias_tipo_referencia_fuente_no_vacio` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+programas_practicas,PRIMARY KEY (`id`)
+programas_practicas,"UNIQUE KEY `uk_programas_practicas_codigo` (`practica_id`,`codigo`)"
+programas_practicas,CONSTRAINT `fk_programas_practicas_practica` FOREIGN KEY (`practica_id`) REFERENCES `practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+programas_practicas,"CONSTRAINT `chk_programas_practicas_activo` CHECK ((`activo` in (0,1)))"
+programas_practicas,CONSTRAINT `chk_programas_practicas_codigo` CHECK (((char_length(`codigo`) > 0) and (length(`codigo`) = length(trim(`codigo`)))))
+programas_practicas,CONSTRAINT `chk_programas_practicas_contexto_aplicacion` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+programas_practicas,CONSTRAINT `chk_programas_practicas_finalidad` CHECK ((char_length(trim(`finalidad`)) > 0))
+programas_practicas,CONSTRAINT `chk_programas_practicas_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+programas_practicas,CONSTRAINT `chk_programas_practicas_procedencia` CHECK ((char_length(trim(`procedencia`)) > 0))
+programas_practicas_normativas,"PRIMARY KEY (`programa_practica_id`,`normativa_id`)"
+programas_practicas_normativas,KEY `idx_programas_practicas_normativas_normativa_id` (`normativa_id`)
+programas_practicas_normativas,CONSTRAINT `fk_programas_practicas_normativas_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+programas_practicas_normativas,CONSTRAINT `fk_programas_practicas_normativas_programa_practica` FOREIGN KEY (`programa_practica_id`) REFERENCES `programas_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+programas_teoricos,PRIMARY KEY (`id`)
+programas_teoricos,"UNIQUE KEY `uk_programas_teoricos_codigo` (`titulo_id`,`codigo`)"
+programas_teoricos,KEY `idx_programas_teoricos_empresa_organizadora_id` (`empresa_organizadora_id`)
+programas_teoricos,CONSTRAINT `fk_programas_teoricos_empresa_organizadora` FOREIGN KEY (`empresa_organizadora_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+programas_teoricos,CONSTRAINT `fk_programas_teoricos_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+programas_teoricos,"CONSTRAINT `chk_programas_teoricos_activo` CHECK ((`activo` in (0,1)))"
+programas_teoricos,CONSTRAINT `chk_programas_teoricos_codigo` CHECK (((char_length(`codigo`) > 0) and (length(`codigo`) = length(trim(`codigo`)))))
+programas_teoricos,CONSTRAINT `chk_programas_teoricos_contexto_aplicacion` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+programas_teoricos,CONSTRAINT `chk_programas_teoricos_finalidad` CHECK ((char_length(trim(`finalidad`)) > 0))
+programas_teoricos,CONSTRAINT `chk_programas_teoricos_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+programas_teoricos,CONSTRAINT `chk_programas_teoricos_procedencia` CHECK ((char_length(trim(`procedencia`)) > 0))
+programas_teoricos_normativas,"PRIMARY KEY (`programa_teorico_id`,`normativa_id`)"
+programas_teoricos_normativas,KEY `idx_programas_teoricos_normativas_normativa_id` (`normativa_id`)
+programas_teoricos_normativas,CONSTRAINT `fk_programas_teoricos_normativas_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+programas_teoricos_normativas,CONSTRAINT `fk_programas_teoricos_normativas_programa_teorico` FOREIGN KEY (`programa_teorico_id`) REFERENCES `programas_teoricos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+realizaciones_practicas_combinadas,PRIMARY KEY (`id`)
+realizaciones_practicas_combinadas,"CONSTRAINT `chk_rpc_activo` CHECK ((`activo` in (0,1)))"
+realizaciones_practicas_combinadas,CONSTRAINT `chk_rpc_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+realizaciones_practicas_combinadas,CONSTRAINT `chk_rpc_contexto_combinacion` CHECK ((char_length(trim(`contexto_combinacion`)) > 0))
+realizaciones_practicas_combinadas,CONSTRAINT `chk_rpc_fundamento_combinacion` CHECK ((char_length(trim(`fundamento_combinacion`)) > 0))
+realizaciones_practicas_combinadas,CONSTRAINT `chk_rpc_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+realizaciones_practicas_combinadas,CONSTRAINT `chk_rpc_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+realizaciones_practicas_combinadas,CONSTRAINT `chk_rpc_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+reconocimientos,PRIMARY KEY (`id`)
+reconocimientos,KEY `idx_reconocimientos_alumno_acta_destino_id` (`alumno_acta_destino_id`)
+reconocimientos,CONSTRAINT `fk_reconocimientos_alumno_acta_destino` FOREIGN KEY (`alumno_acta_destino_id`) REFERENCES `alumnos_acta` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+reconocimientos,"CONSTRAINT `chk_reconocimientos_activo` CHECK ((`activo` in (0,1)))"
+reconocimientos,CONSTRAINT `chk_reconocimientos_alcance_reconocimiento` CHECK ((char_length(trim(`alcance_reconocimiento`)) > 0))
+reconocimientos,"CONSTRAINT `chk_reconocimientos_antecedente_json` CHECK (((case when json_valid(`referencia_antecedente`) then ((json_schema_valid(convert(0x7b2274797065223a226f626a656374222c2270726f70657274696573223a7b2276657273696f6e223a7b2274797065223a22696e7465676572222c22656e756d223a5b315d7d2c226f626a657469766f223a7b226f6e654f66223a5b7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226f726967656e223a7b22656e756d223a5b22696e7465726e6f225d7d2c226e61747572616c657a61223a7b2274797065223a22737472696e67222c22656e756d223a5b22616c756d6e6f5f616374615f7072616374696361222c22616c756d6e6f5f6578616d656e5f67656e6572616c222c22616c756d6e6f5f6578616d656e5f6d6f64756c6f222c22616c756d6e6f5f6578616d656e5f6d617465726961222c2263756d706c696d69656e746f5f72657175697369746f222c22646f63756d656e746f225d7d2c226964656e746966696361646f72223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d2c227265666572656e6369615f636f6e746578746f223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226f726967656e222c226e61747572616c657a61222c226964656e746966696361646f72222c227265666572656e6369615f636f6e746578746f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d2c7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226f726967656e223a7b22656e756d223a5b2265787465726e6f225d7d2c226e61747572616c657a61223a7b2274797065223a22737472696e67222c22656e756d223a5b22746974756c6163696f6e5f707265766961222c227265616c697a6163696f6e5f666f726d61746976615f65787465726e61225d7d2c226964656e74696669636163696f6e223a7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226675656e7465223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d2c227265666572656e636961223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226675656e7465222c227265666572656e636961225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d2c227265666572656e6369615f636f6e746578746f223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226f726967656e222c226e61747572616c657a61222c226964656e74696669636163696f6e222c227265666572656e6369615f636f6e746578746f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d5d7d7d2c227265717569726564223a5b2276657273696f6e222c226f626a657469766f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d using utf8mb4),`referencia_antecedente`) = 1) and (json_type(json_extract(`referencia_antecedente`,_utf8mb4'$.version')) = _utf8mb4'INTEGER')) else false end) = 1))"
+reconocimientos,CONSTRAINT `chk_reconocimientos_contexto_reconocimiento` CHECK ((char_length(trim(`contexto_reconocimiento`)) > 0))
+reconocimientos,"CONSTRAINT `chk_reconocimientos_destino_json` CHECK (((case when json_valid(`referencia_condicion_destino`) then ((json_schema_valid(convert(0x7b2274797065223a226f626a656374222c2270726f70657274696573223a7b2276657273696f6e223a7b2274797065223a22696e7465676572222c22656e756d223a5b315d7d2c226f626a657469766f223a7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226f726967656e223a7b22656e756d223a5b22696e7465726e6f225d7d2c226e61747572616c657a61223a7b2274797065223a22737472696e67222c22656e756d223a5b2272657175697369746f222c22746974756c6f5f7072616374696361225d7d2c226964656e746966696361646f72223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d2c227265666572656e6369615f636f6e746578746f223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226f726967656e222c226e61747572616c657a61222c226964656e746966696361646f72222c227265666572656e6369615f636f6e746578746f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d7d2c227265717569726564223a5b2276657273696f6e222c226f626a657469766f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d using utf8mb4),`referencia_condicion_destino`) = 1) and (json_type(json_extract(`referencia_condicion_destino`,_utf8mb4'$.version')) = _utf8mb4'INTEGER')) else false end) = 1))"
+reconocimientos,"CONSTRAINT `chk_reconocimientos_evidencia_json` CHECK (((case when json_valid(`referencia_evidencia`) then ((json_schema_valid(convert(0x7b2274797065223a226f626a656374222c2270726f70657274696573223a7b2276657273696f6e223a7b2274797065223a22696e7465676572222c22656e756d223a5b315d7d2c2265766964656e63696173223a7b2274797065223a226172726179222c226d696e4974656d73223a312c226974656d73223a7b226f6e654f66223a5b7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226f726967656e223a7b22656e756d223a5b22696e7465726e6f225d7d2c226e61747572616c657a61223a7b2274797065223a22737472696e67222c22656e756d223a5b22616c756d6e6f5f616374615f7072616374696361222c22616c756d6e6f5f6578616d656e5f67656e6572616c222c22616c756d6e6f5f6578616d656e5f6d6f64756c6f222c22616c756d6e6f5f6578616d656e5f6d617465726961222c2263756d706c696d69656e746f5f72657175697369746f222c22646f63756d656e746f222c22616372656469746163696f6e225d7d2c226964656e746966696361646f72223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d2c227265666572656e6369615f636f6e746578746f223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226f726967656e222c226e61747572616c657a61222c226964656e746966696361646f72222c227265666572656e6369615f636f6e746578746f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d2c7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226f726967656e223a7b22656e756d223a5b2265787465726e6f225d7d2c226e61747572616c657a61223a7b2274797065223a22737472696e67222c22656e756d223a5b22746974756c6163696f6e5f707265766961222c227265616c697a6163696f6e5f666f726d61746976615f65787465726e61222c2265766964656e6369615f61636164656d6963615f65787465726e61225d7d2c226964656e74696669636163696f6e223a7b2274797065223a226f626a656374222c2270726f70657274696573223a7b226675656e7465223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d2c227265666572656e636961223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226675656e7465222c227265666572656e636961225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d2c227265666572656e6369615f636f6e746578746f223a7b2274797065223a22737472696e67222c226d696e4c656e677468223a312c227061747465726e223a225b5e205c5c745c5c725c5c6e5d227d7d2c227265717569726564223a5b226f726967656e222c226e61747572616c657a61222c226964656e74696669636163696f6e222c227265666572656e6369615f636f6e746578746f225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d5d7d7d7d2c227265717569726564223a5b2276657273696f6e222c2265766964656e63696173225d2c226164646974696f6e616c50726f70657274696573223a66616c73657d using utf8mb4),`referencia_evidencia`) = 1) and (json_type(json_extract(`referencia_evidencia`,_utf8mb4'$.version')) = _utf8mb4'INTEGER')) else false end) = 1))"
+reconocimientos,CONSTRAINT `chk_reconocimientos_fundamento_decision` CHECK ((char_length(trim(`fundamento_decision`)) > 0))
+reconocimientos,CONSTRAINT `chk_reconocimientos_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+reconocimientos,CONSTRAINT `chk_reconocimientos_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+recordatorios,PRIMARY KEY (`id`)
+recordatorios,KEY `idx_rec_finalidad_id` (`finalidad_id`)
+recordatorios,KEY `idx_rec_recurrencia_id` (`recurrencia_id`)
+recordatorios,CONSTRAINT `fk_rec_finalidad` FOREIGN KEY (`finalidad_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+recordatorios,CONSTRAINT `fk_rec_recurrencia` FOREIGN KEY (`recurrencia_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+recordatorios,"CONSTRAINT `chk_rec_activo` CHECK ((`activo` in (0,1)))"
+recordatorios,CONSTRAINT `chk_rec_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+recordatorios,CONSTRAINT `chk_rec_condicion_activacion` CHECK ((char_length(trim(`condicion_activacion`)) > 0))
+recordatorios,CONSTRAINT `chk_rec_contexto_recordatorio` CHECK ((char_length(trim(`contexto_recordatorio`)) > 0))
+recordatorios,CONSTRAINT `chk_rec_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+recordatorios,CONSTRAINT `chk_rec_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+recordatorios,CONSTRAINT `chk_rec_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+recordatorios,CONSTRAINT `chk_rec_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+rectificaciones_economicas,PRIMARY KEY (`id`)
+rectificaciones_economicas,KEY `idx_re_modalidad_id` (`modalidad_id`)
+rectificaciones_economicas,CONSTRAINT `fk_re_modalidad` FOREIGN KEY (`modalidad_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas,CONSTRAINT `chk_re_contexto_circuito` CHECK ((char_length(trim(`contexto_circuito`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_contexto_comprobacion` CHECK ((char_length(trim(`contexto_comprobacion`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_contexto_importes` CHECK ((char_length(trim(`contexto_importes`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_contexto_rectificacion` CHECK ((char_length(trim(`contexto_rectificacion`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_importe` CHECK ((`importe` >= 0))
+rectificaciones_economicas,"CONSTRAINT `chk_re_moneda` CHECK (((`moneda` is null) or ((char_length(`moneda`) = 3) and (ascii(substr(`moneda`,1,1)) between 65 and 90) and (ascii(substr(`moneda`,2,1)) between 65 and 90) and (ascii(substr(`moneda`,3,1)) between 65 and 90))))"
+rectificaciones_economicas,CONSTRAINT `chk_re_motivo` CHECK ((char_length(trim(`motivo`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_referencia_antecedentes` CHECK ((char_length(trim(`referencia_antecedentes`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+rectificaciones_economicas,CONSTRAINT `chk_re_referencia_participantes` CHECK ((char_length(trim(`referencia_participantes`)) > 0))
+rectificaciones_economicas_antecedentes,"PRIMARY KEY (`rectificacion_id`,`antecedente_id`)"
+rectificaciones_economicas_antecedentes,KEY `idx_rea_antecedente_id` (`antecedente_id`)
+rectificaciones_economicas_antecedentes,CONSTRAINT `fk_rea_antecedente` FOREIGN KEY (`antecedente_id`) REFERENCES `rectificaciones_economicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_antecedentes,CONSTRAINT `fk_rea_rectificacion` FOREIGN KEY (`rectificacion_id`) REFERENCES `rectificaciones_economicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,PRIMARY KEY (`id`)
+rectificaciones_economicas_efectos,KEY `idx_ree_rectificacion_id` (`rectificacion_id`)
+rectificaciones_economicas_efectos,KEY `idx_ree_dimension_id` (`dimension_id`)
+rectificaciones_economicas_efectos,KEY `idx_ree_sentido_id` (`sentido_id`)
+rectificaciones_economicas_efectos,KEY `idx_ree_obligacion_destino_id` (`obligacion_destino_id`)
+rectificaciones_economicas_efectos,KEY `idx_ree_pago_destino_id` (`pago_destino_id`)
+rectificaciones_economicas_efectos,KEY `idx_ree_aplicacion_destino_id` (`aplicacion_destino_id`)
+rectificaciones_economicas_efectos,KEY `idx_ree_apunte_destino_id` (`apunte_destino_id`)
+rectificaciones_economicas_efectos,CONSTRAINT `fk_ree_aplicacion_destino` FOREIGN KEY (`aplicacion_destino_id`) REFERENCES `pagos_obligaciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,CONSTRAINT `fk_ree_apunte_destino` FOREIGN KEY (`apunte_destino_id`) REFERENCES `apuntes_contables` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,CONSTRAINT `fk_ree_dimension` FOREIGN KEY (`dimension_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,CONSTRAINT `fk_ree_obligacion_destino` FOREIGN KEY (`obligacion_destino_id`) REFERENCES `obligaciones_economicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,CONSTRAINT `fk_ree_pago_destino` FOREIGN KEY (`pago_destino_id`) REFERENCES `pagos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,CONSTRAINT `fk_ree_rectificacion` FOREIGN KEY (`rectificacion_id`) REFERENCES `rectificaciones_economicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,CONSTRAINT `fk_ree_sentido` FOREIGN KEY (`sentido_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_alcance_efecto` CHECK ((char_length(trim(`alcance_efecto`)) > 0))
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_condicion` CHECK (((`importe` is not null) or ((`condicion_efecto` is not null) and (char_length(trim(`condicion_efecto`)) > 0))))
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_contexto_efecto` CHECK ((char_length(trim(`contexto_efecto`)) > 0))
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_fundamento_efecto` CHECK ((char_length(trim(`fundamento_efecto`)) > 0))
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_importe` CHECK ((`importe` >= 0))
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_importe_moneda` CHECK (((`importe` is null) or (`moneda` is not null)))
+rectificaciones_economicas_efectos,"CONSTRAINT `chk_ree_moneda` CHECK (((`moneda` is null) or ((char_length(`moneda`) = 3) and (ascii(substr(`moneda`,1,1)) between 65 and 90) and (ascii(substr(`moneda`,2,1)) between 65 and 90) and (ascii(substr(`moneda`,3,1)) between 65 and 90))))"
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+rectificaciones_economicas_efectos,CONSTRAINT `chk_ree_referencia_regla` CHECK ((char_length(trim(`referencia_regla`)) > 0))
+reglas_politica_tipo,PRIMARY KEY (`id`)
+reglas_politica_tipo,"UNIQUE KEY `uk_reglas_politica_tipo_operacion` (`politica_id`,`operacion`)"
+reglas_politica_tipo,CONSTRAINT `fk_reglas_politica_tipo_politica` FOREIGN KEY (`politica_id`) REFERENCES `politicas_tipo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+reglas_politica_tipo,"CONSTRAINT `chk_reglas_politica_tipo_activo` CHECK ((`activo` in (0,1)))"
+reglas_politica_tipo,CONSTRAINT `chk_reglas_politica_tipo_fundamento_no_vacio` CHECK ((char_length(trim(`fundamento`)) > 0))
+reglas_politica_tipo,"CONSTRAINT `chk_reglas_politica_tipo_operacion` CHECK ((`operacion` in (_utf8mb4'crear_hijo',_utf8mb4'editar_nombre',_utf8mb4'editar_descripcion',_utf8mb4'reordenar',_utf8mb4'cambiar_disponibilidad',_utf8mb4'mover_origen',_utf8mb4'mover_destino',_utf8mb4'recodificar',_utf8mb4'eliminar',_utf8mb4'cambiar_anclaje',_utf8mb4'cambiar_modo',_utf8mb4'cambiar_funcion',_utf8mb4'cambiar_inclusion',_utf8mb4'cambiar_disponibilidad_local',_utf8mb4'cambiar_prioridad',_utf8mb4'cambiar_propuesta')))"
+reglas_politica_tipo,"CONSTRAINT `chk_reglas_politica_tipo_permitida` CHECK ((`permitida` in (0,1)))"
+reglas_politica_tipo_permisos,"PRIMARY KEY (`regla_politica_tipo_id`,`permiso_id`)"
+reglas_politica_tipo_permisos,KEY `idx_reglas_politica_tipo_permisos_permiso_id` (`permiso_id`)
+reglas_politica_tipo_permisos,CONSTRAINT `fk_reglas_politica_tipo_permisos_permiso` FOREIGN KEY (`permiso_id`) REFERENCES `permisos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+reglas_politica_tipo_permisos,CONSTRAINT `fk_reglas_politica_tipo_permisos_regla_politica_tipo` FOREIGN KEY (`regla_politica_tipo_id`) REFERENCES `reglas_politica_tipo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+reglas_seleccion_tipo,PRIMARY KEY (`id`)
+reglas_seleccion_tipo,"UNIQUE KEY `uk_reglas_seleccion_tipo_clave` (`seleccion_id`,`tipo_id`,`alcance`)"
+reglas_seleccion_tipo,KEY `idx_reglas_seleccion_tipo_tipo_id` (`tipo_id`)
+reglas_seleccion_tipo,CONSTRAINT `fk_reglas_seleccion_tipo_seleccion` FOREIGN KEY (`seleccion_id`) REFERENCES `selecciones_tipo_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+reglas_seleccion_tipo,CONSTRAINT `fk_reglas_seleccion_tipo_tipo` FOREIGN KEY (`tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+reglas_seleccion_tipo,"CONSTRAINT `chk_reglas_seleccion_tipo_activo` CHECK ((`activo` in (0,1)))"
+reglas_seleccion_tipo,"CONSTRAINT `chk_reglas_seleccion_tipo_alcance` CHECK ((`alcance` in (_utf8mb4'nodo',_utf8mb4'descendientes')))"
+reglas_seleccion_tipo,CONSTRAINT `chk_reglas_seleccion_tipo_contenido` CHECK (((`funcion` is not null) or (`inclusion` is not null) or (`disponible` is not null) or (`prioridad` is not null) or (`propuesta` is not null)))
+reglas_seleccion_tipo,"CONSTRAINT `chk_reglas_seleccion_tipo_disponible` CHECK ((`disponible` in (0,1)))"
+reglas_seleccion_tipo,"CONSTRAINT `chk_reglas_seleccion_tipo_funcion` CHECK ((`funcion` in (_utf8mb4'agrupador',_utf8mb4'valor',_utf8mb4'ambos')))"
+reglas_seleccion_tipo,CONSTRAINT `chk_reglas_seleccion_tipo_fundamento_no_vacio` CHECK ((char_length(trim(`fundamento`)) > 0))
+reglas_seleccion_tipo,"CONSTRAINT `chk_reglas_seleccion_tipo_inclusion` CHECK ((`inclusion` in (_utf8mb4'incluir',_utf8mb4'excluir')))"
+reglas_seleccion_tipo,CONSTRAINT `chk_reglas_seleccion_tipo_prioridad` CHECK (((`prioridad` is null) or (`prioridad` >= 0)))
+reglas_seleccion_tipo,"CONSTRAINT `chk_reglas_seleccion_tipo_propuesta` CHECK ((`propuesta` in (0,1)))"
+reglas_seleccion_tipo,CONSTRAINT `chk_reglas_seleccion_tipo_propuesta_nodo` CHECK (((`propuesta` is null) or (`alcance` = _utf8mb4'nodo')))
+remolques,PRIMARY KEY (`id`)
+remolques,KEY `idx_rm_tipo_remolque_id` (`tipo_remolque_id`)
+remolques,CONSTRAINT `fk_rm_tipo_remolque` FOREIGN KEY (`tipo_remolque_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+remolques,"CONSTRAINT `chk_rm_activo` CHECK ((`activo` in (0,1)))"
+remolques,CONSTRAINT `chk_rm_anchura_util_m` CHECK ((`anchura_util_m` > 0))
+remolques,CONSTRAINT `chk_rm_capacidad_carga_declarada_kg` CHECK ((`capacidad_carga_declarada_kg` >= 0))
+remolques,CONSTRAINT `chk_rm_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+remolques,CONSTRAINT `chk_rm_condiciones_compatibilidad` CHECK ((char_length(trim(`condiciones_compatibilidad`)) > 0))
+remolques,CONSTRAINT `chk_rm_contexto_recurso` CHECK ((char_length(trim(`contexto_recurso`)) > 0))
+remolques,"CONSTRAINT `chk_rm_dispone_freno` CHECK ((`dispone_freno` in (0,1)))"
+remolques,CONSTRAINT `chk_rm_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+remolques,CONSTRAINT `chk_rm_longitud_util_m` CHECK ((`longitud_util_m` > 0))
+remolques,CONSTRAINT `chk_rm_masa_maxima_declarada_kg` CHECK ((`masa_maxima_declarada_kg` >= 0))
+remolques,CONSTRAINT `chk_rm_masa_propia_referencia_kg` CHECK ((`masa_propia_referencia_kg` >= 0))
+remolques,CONSTRAINT `chk_rm_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+remolques,CONSTRAINT `chk_rm_numero_ejes` CHECK ((`numero_ejes` > 0))
+remolques,CONSTRAINT `chk_rm_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+remolques,CONSTRAINT `chk_rm_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+remolques,CONSTRAINT `chk_rm_referencia_identidad` CHECK ((char_length(trim(`referencia_identidad`)) > 0))
+remolques_vehiculos_compatibles,"PRIMARY KEY (`remolque_id`,`vehiculo_id`)"
+remolques_vehiculos_compatibles,KEY `idx_rvc_vehiculo_id` (`vehiculo_id`)
+remolques_vehiculos_compatibles,CONSTRAINT `fk_rvc_remolque` FOREIGN KEY (`remolque_id`) REFERENCES `remolques` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+remolques_vehiculos_compatibles,CONSTRAINT `fk_rvc_vehiculo` FOREIGN KEY (`vehiculo_id`) REFERENCES `vehiculos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+requisitos,PRIMARY KEY (`id`)
+requisitos,"CONSTRAINT `chk_requisitos_activo` CHECK ((`activo` in (0,1)))"
+requisitos,CONSTRAINT `chk_requisitos_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+requisitos,CONSTRAINT `chk_requisitos_condicion_exigible` CHECK ((char_length(trim(`condicion_exigible`)) > 0))
+requisitos,CONSTRAINT `chk_requisitos_contexto_aplicacion` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+requisitos,CONSTRAINT `chk_requisitos_criterio_satisfaccion` CHECK ((char_length(trim(`criterio_satisfaccion`)) > 0))
+requisitos,CONSTRAINT `chk_requisitos_momento_exigibilidad` CHECK ((char_length(trim(`momento_exigibilidad`)) > 0))
+requisitos,CONSTRAINT `chk_requisitos_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+requisitos,CONSTRAINT `chk_requisitos_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+revisiones_configuracion,PRIMARY KEY (`id`)
+revisiones_configuracion,"UNIQUE KEY `uk_cfg4_0` (`configuracion_id`,`numero_revision`)"
+revisiones_configuracion,UNIQUE KEY `uk_cfg4_1` (`revision_anterior_id`)
+revisiones_configuracion,CONSTRAINT `fk_rev_config_anterior` FOREIGN KEY (`revision_anterior_id`) REFERENCES `revisiones_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_configuracion,CONSTRAINT `fk_rev_config_configuracion` FOREIGN KEY (`configuracion_id`) REFERENCES `configuraciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_configuracion,CONSTRAINT `chk_cfg4_0` CHECK ((`numero_revision` > 0))
+revisiones_configuracion,CONSTRAINT `chk_cfg4_1` CHECK ((char_length(trim(`codigo`)) > 0))
+revisiones_configuracion,CONSTRAINT `chk_cfg4_2` CHECK ((char_length(trim(`nombre`)) > 0))
+revisiones_configuracion,"CONSTRAINT `chk_cfg4_3` CHECK ((`activo_origen` in (0,1)))"
+revisiones_configuracion,CONSTRAINT `chk_cfg4_4` CHECK ((char_length(trim(`referencia_origen`)) > 0))
+revisiones_configuracion,CONSTRAINT `chk_cfg4_5` CHECK ((char_length(trim(`fundamento_revision`)) > 0))
+revisiones_parametros_configuracion,PRIMARY KEY (`id`)
+revisiones_parametros_configuracion,"UNIQUE KEY `uk_cfg3_0` (`parametro_id`,`numero_revision`)"
+revisiones_parametros_configuracion,UNIQUE KEY `uk_cfg3_1` (`revision_anterior_id`)
+revisiones_parametros_configuracion,KEY `idx_cfg3_tipo_valor_id` (`tipo_valor_id`)
+revisiones_parametros_configuracion,KEY `idx_cfg3_grupo_valores_tipo_id` (`grupo_valores_tipo_id`)
+revisiones_parametros_configuracion,CONSTRAINT `fk_rev_param_config_anterior` FOREIGN KEY (`revision_anterior_id`) REFERENCES `revisiones_parametros_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_parametros_configuracion,CONSTRAINT `fk_rev_param_config_grupo_tipo` FOREIGN KEY (`grupo_valores_tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_parametros_configuracion,CONSTRAINT `fk_rev_param_config_parametro` FOREIGN KEY (`parametro_id`) REFERENCES `parametros_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_parametros_configuracion,CONSTRAINT `fk_rev_param_config_tipo_valor` FOREIGN KEY (`tipo_valor_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_parametros_configuracion,CONSTRAINT `chk_cfg3_0` CHECK ((`numero_revision` > 0))
+revisiones_parametros_configuracion,CONSTRAINT `chk_cfg3_1` CHECK ((char_length(trim(`clave`)) > 0))
+revisiones_parametros_configuracion,CONSTRAINT `chk_cfg3_10` CHECK ((char_length(trim(`fundamento_revision`)) > 0))
+revisiones_parametros_configuracion,CONSTRAINT `chk_cfg3_2` CHECK ((char_length(trim(`nombre`)) > 0))
+revisiones_parametros_configuracion,"CONSTRAINT `chk_cfg3_3` CHECK ((`editable` in (0,1)))"
+revisiones_parametros_configuracion,"CONSTRAINT `chk_cfg3_4` CHECK ((`admite_especifica` in (0,1)))"
+revisiones_parametros_configuracion,"CONSTRAINT `chk_cfg3_5` CHECK ((`obligatorio_en_general` in (0,1)))"
+revisiones_parametros_configuracion,CONSTRAINT `chk_cfg3_6` CHECK ((char_length(trim(`referencia_contrato`)) > 0))
+revisiones_parametros_configuracion,CONSTRAINT `chk_cfg3_7` CHECK ((char_length(trim(`referencia_clasificacion`)) > 0))
+revisiones_parametros_configuracion,"CONSTRAINT `chk_cfg3_8` CHECK ((`activo_origen` in (0,1)))"
+revisiones_parametros_configuracion,CONSTRAINT `chk_cfg3_9` CHECK ((char_length(trim(`referencia_origen`)) > 0))
+revisiones_resultado_examen,PRIMARY KEY (`id`)
+revisiones_resultado_examen,KEY `idx_rev_rex_participacion` (`participacion_id`)
+revisiones_resultado_examen,KEY `idx_rev_rex_modulo_afectado` (`modulo_afectado_id`)
+revisiones_resultado_examen,KEY `idx_rev_rex_materia_afectada` (`materia_afectada_id`)
+revisiones_resultado_examen,KEY `idx_rev_rex_tipo_revision` (`tipo_revision_id`)
+revisiones_resultado_examen,CONSTRAINT `fk_rev_rex_materia_afectada` FOREIGN KEY (`materia_afectada_id`) REFERENCES `alumnos_examen_materia` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_resultado_examen,CONSTRAINT `fk_rev_rex_modulo_afectado` FOREIGN KEY (`modulo_afectado_id`) REFERENCES `alumnos_examen_modulo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_resultado_examen,CONSTRAINT `fk_rev_rex_participacion` FOREIGN KEY (`participacion_id`) REFERENCES `alumnos_acta_convocatorias` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_resultado_examen,CONSTRAINT `fk_rev_rex_tipo_revision` FOREIGN KEY (`tipo_revision_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+revisiones_resultado_examen,"CONSTRAINT `chk_rev_rex_activo` CHECK ((`activo` in (0,1)))"
+revisiones_resultado_examen,CONSTRAINT `chk_rev_rex_conclusion` CHECK (((`modifica_dato` is null) or ((`dato_posterior` is not null) and (char_length(trim(`dato_posterior`)) > 0) and (`fundamento_decision` is not null) and (char_length(trim(`fundamento_decision`)) > 0))))
+revisiones_resultado_examen,CONSTRAINT `chk_rev_rex_contexto_actuacion` CHECK ((char_length(trim(`contexto_actuacion`)) > 0))
+revisiones_resultado_examen,CONSTRAINT `chk_rev_rex_dato_afectado` CHECK ((char_length(trim(`dato_afectado`)) > 0))
+revisiones_resultado_examen,CONSTRAINT `chk_rev_rex_dato_previo` CHECK ((char_length(trim(`dato_previo`)) > 0))
+revisiones_resultado_examen,CONSTRAINT `chk_rev_rex_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+revisiones_resultado_examen,"CONSTRAINT `chk_rev_rex_modifica_dato` CHECK ((`modifica_dato` in (0,1)))"
+revisiones_resultado_examen,CONSTRAINT `chk_rev_rex_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+revisiones_resultado_examen,CONSTRAINT `chk_rev_rex_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+roles,PRIMARY KEY (`id`)
+roles,UNIQUE KEY `uk_cfg0_0` (`codigo`)
+roles,CONSTRAINT `chk_cfg0_0` CHECK ((char_length(trim(`codigo`)) > 0))
+roles,CONSTRAINT `chk_cfg0_1` CHECK ((char_length(trim(`nombre`)) > 0))
+roles,"CONSTRAINT `chk_cfg0_2` CHECK ((`es_sistema` in (0,1)))"
+roles,"CONSTRAINT `chk_cfg0_3` CHECK ((`activo` in (0,1)))"
+selecciones_tipo_configuracion,PRIMARY KEY (`id`)
+selecciones_tipo_configuracion,"UNIQUE KEY `uk_selecciones_tipo_configuracion_perfil_uso` (`configuracion_id`,`uso_id`)"
+selecciones_tipo_configuracion,KEY `idx_selecciones_tipo_configuracion_uso_id` (`uso_id`)
+selecciones_tipo_configuracion,KEY `idx_selecciones_tipo_configuracion_anclaje_id` (`anclaje_id`)
+selecciones_tipo_configuracion,CONSTRAINT `fk_selecciones_tipo_configuracion_anclaje` FOREIGN KEY (`anclaje_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+selecciones_tipo_configuracion,CONSTRAINT `fk_selecciones_tipo_configuracion_configuracion` FOREIGN KEY (`configuracion_id`) REFERENCES `configuraciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+selecciones_tipo_configuracion,CONSTRAINT `fk_selecciones_tipo_configuracion_uso` FOREIGN KEY (`uso_id`) REFERENCES `usos_tipo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+selecciones_tipo_configuracion,"CONSTRAINT `chk_selecciones_tipo_configuracion_activo` CHECK ((`activo` in (0,1)))"
+selecciones_tipo_configuracion,"CONSTRAINT `chk_selecciones_tipo_configuracion_admitir_anclaje` CHECK ((`admitir_anclaje` in (0,1)))"
+selecciones_tipo_configuracion,"CONSTRAINT `chk_selecciones_tipo_configuracion_criterio_inclusion` CHECK ((`criterio_inclusion` in (_utf8mb4'rama_admisible',_utf8mb4'nodos_explicitos')))"
+selecciones_tipo_configuracion,CONSTRAINT `chk_selecciones_tipo_configuracion_fundamento_no_vacio` CHECK ((char_length(trim(`fundamento`)) > 0))
+selecciones_tipo_configuracion,"CONSTRAINT `chk_selecciones_tipo_configuracion_modo` CHECK ((`modo` in (_utf8mb4'valores_finales',_utf8mb4'agrupaciones',_utf8mb4'mixto')))"
+telefonos,PRIMARY KEY (`id`)
+telefonos,"KEY `idxp_telefonos_entidad` (`entidad_type`,`entidad_id`)"
+telefonos,KEY `idx_telefonos_tipo_telefono_id` (`tipo_telefono_id`)
+telefonos,CONSTRAINT `fk_telefonos_tipo_telefono` FOREIGN KEY (`tipo_telefono_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+telefonos,"CONSTRAINT `chk_telefonos_activo` CHECK ((`activo` in (0,1)))"
+telefonos,CONSTRAINT `chk_telefonos_entidad_type` CHECK ((char_length(trim(`entidad_type`)) > 0))
+telefonos,CONSTRAINT `chk_telefonos_numero` CHECK ((char_length(trim(`numero`)) > 0))
+telefonos,"CONSTRAINT `chk_telefonos_propietario` CHECK ((`entidad_type` in (_utf8mb4'persona',_utf8mb4'empresa',_utf8mb4'centro',_utf8mb4'lugar_examen',_utf8mb4'lugar_practica',_utf8mb4'buque')))"
+tipos,PRIMARY KEY (`id`)
+tipos,UNIQUE KEY `uk_tipos_codigo` (`codigo`)
+tipos,KEY `idx_tipos_padre_id` (`padre_id`)
+tipos,KEY `idx_tipos_politica_id` (`politica_id`)
+tipos,CONSTRAINT `fk_tipos_padre` FOREIGN KEY (`padre_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tipos,CONSTRAINT `fk_tipos_politica` FOREIGN KEY (`politica_id`) REFERENCES `politicas_tipo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tipos,"CONSTRAINT `chk_tipos_activo` CHECK ((`activo` in (0,1)))"
+tipos,CONSTRAINT `chk_tipos_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+tipos,CONSTRAINT `chk_tipos_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+tipos,CONSTRAINT `chk_tipos_orden` CHECK ((`orden` >= 0))
+titulos,PRIMARY KEY (`id`)
+titulos,UNIQUE KEY `uk_titulos_codigo` (`codigo`)
+titulos,KEY `idx_titulos_naturaleza_id` (`naturaleza_id`)
+titulos,KEY `idx_titulos_nivel_descriptivo_id` (`nivel_descriptivo_id`)
+titulos,CONSTRAINT `fk_titulos_naturaleza` FOREIGN KEY (`naturaleza_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos,CONSTRAINT `fk_titulos_nivel_descriptivo` FOREIGN KEY (`nivel_descriptivo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos,"CONSTRAINT `chk_titulos_activo` CHECK ((`activo` in (0,1)))"
+titulos,CONSTRAINT `chk_titulos_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+titulos,CONSTRAINT `chk_titulos_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+titulos_convocatorias_examen,PRIMARY KEY (`id`)
+titulos_convocatorias_examen,KEY `idx_titulos_convocatorias_examen_titulo_id` (`titulo_id`)
+titulos_convocatorias_examen,KEY `idx_titulos_convocatorias_examen_tipo_convocatoria_id` (`tipo_convocatoria_id`)
+titulos_convocatorias_examen,KEY `idx_titulos_convocatorias_examen_estado_convocatoria_id` (`estado_convocatoria_id`)
+titulos_convocatorias_examen,CONSTRAINT `fk_titulos_convocatorias_examen_estado_convocatoria` FOREIGN KEY (`estado_convocatoria_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_convocatorias_examen,CONSTRAINT `fk_titulos_convocatorias_examen_tipo_convocatoria` FOREIGN KEY (`tipo_convocatoria_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_convocatorias_examen,CONSTRAINT `fk_titulos_convocatorias_examen_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_convocatorias_examen,"CONSTRAINT `chk_titulos_convocatorias_examen_activo` CHECK ((`activo` in (0,1)))"
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_ambito_aplicacion` CHECK ((char_length(trim(`ambito_aplicacion`)) > 0))
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_contexto_condiciones` CHECK ((char_length(trim(`contexto_condiciones`)) > 0))
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_organismo_competente` CHECK ((char_length(trim(`organismo_competente`)) > 0))
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_referencia_fuente_oficial` CHECK ((char_length(trim(`referencia_fuente_oficial`)) > 0))
+titulos_convocatorias_examen,CONSTRAINT `chk_titulos_convocatorias_examen_tasa` CHECK (((`tasa_oficial` is null) or ((`tasa_oficial` >= 0) and (`moneda_tasa` is not null) and (char_length(trim(`moneda_tasa`)) > 0) and (`condiciones_tasa` is not null) and (char_length(trim(`condiciones_tasa`)) > 0))))
+titulos_examen_materias,PRIMARY KEY (`id`)
+titulos_examen_materias,KEY `idx_titulos_examen_materias_titulo_id` (`titulo_id`)
+titulos_examen_materias,KEY `idx_titulos_examen_materias_modulo_id` (`modulo_id`)
+titulos_examen_materias,KEY `idx_titulos_examen_materias_tipo_materia_id` (`tipo_materia_id`)
+titulos_examen_materias,CONSTRAINT `fk_titulos_examen_materias_modulo` FOREIGN KEY (`modulo_id`) REFERENCES `titulos_examen_modulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_materias,CONSTRAINT `fk_titulos_examen_materias_tipo_materia` FOREIGN KEY (`tipo_materia_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_materias,CONSTRAINT `fk_titulos_examen_materias_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_materias,"CONSTRAINT `chk_titulos_examen_materias_activo` CHECK ((`activo` in (0,1)))"
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_contexto_aplicacion` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_criterios_superacion` CHECK ((char_length(trim(`criterios_superacion`)) > 0))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_duracion_minutos` CHECK ((`duracion_minutos` > 0))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_escala` CHECK (((`puntuacion_minima` is null) or ((`escala_puntuacion` is not null) and (char_length(trim(`escala_puntuacion`)) > 0))))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_maximo_fallos` CHECK ((`maximo_fallos` >= 0))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_minimo_aciertos` CHECK ((`minimo_aciertos` >= 0))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_numero_preguntas` CHECK ((`numero_preguntas` > 0))
+titulos_examen_materias,"CONSTRAINT `chk_titulos_examen_materias_obligatoria` CHECK ((`obligatoria` in (0,1)))"
+titulos_examen_materias,CONSTRAINT `chk_titulos_examen_materias_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+titulos_examen_materias_normativas,"PRIMARY KEY (`materia_id`,`normativa_id`)"
+titulos_examen_materias_normativas,KEY `idx_titulos_examen_materias_normativas_materia_id` (`materia_id`)
+titulos_examen_materias_normativas,KEY `idx_titulos_examen_materias_normativas_normativa_id` (`normativa_id`)
+titulos_examen_materias_normativas,CONSTRAINT `fk_titulos_examen_materias_normativas_materia` FOREIGN KEY (`materia_id`) REFERENCES `titulos_examen_materias` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_materias_normativas,CONSTRAINT `fk_titulos_examen_materias_normativas_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_modulos,PRIMARY KEY (`id`)
+titulos_examen_modulos,KEY `idx_titulos_examen_modulos_titulo_id` (`titulo_id`)
+titulos_examen_modulos,KEY `idx_titulos_examen_modulos_naturaleza_modulo_id` (`naturaleza_modulo_id`)
+titulos_examen_modulos,CONSTRAINT `fk_titulos_examen_modulos_naturaleza_modulo` FOREIGN KEY (`naturaleza_modulo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_modulos,CONSTRAINT `fk_titulos_examen_modulos_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_modulos,"CONSTRAINT `chk_titulos_examen_modulos_activo` CHECK ((`activo` in (0,1)))"
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_codigo` CHECK ((char_length(trim(`codigo`)) > 0))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_contexto_aplicacion` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_criterios_superacion` CHECK ((char_length(trim(`criterios_superacion`)) > 0))
+titulos_examen_modulos,"CONSTRAINT `chk_titulos_examen_modulos_definido_por_materias` CHECK ((`definido_por_materias` in (0,1)))"
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_duracion_minutos` CHECK ((`duracion_minutos` > 0))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_escala` CHECK (((`puntuacion_minima` is null) or ((`escala_puntuacion` is not null) and (char_length(trim(`escala_puntuacion`)) > 0))))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_maximo_fallos` CHECK ((`maximo_fallos` >= 0))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_minimo_aciertos` CHECK ((`minimo_aciertos` >= 0))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_numero_preguntas` CHECK ((`numero_preguntas` > 0))
+titulos_examen_modulos,CONSTRAINT `chk_titulos_examen_modulos_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+titulos_examen_modulos,"CONSTRAINT `chk_titulos_examen_modulos_tiene_materias_independientes` CHECK ((`tiene_materias_independientes` in (0,1)))"
+titulos_examen_modulos_normativas,"PRIMARY KEY (`modulo_id`,`normativa_id`)"
+titulos_examen_modulos_normativas,KEY `idx_titulos_examen_modulos_normativas_modulo_id` (`modulo_id`)
+titulos_examen_modulos_normativas,KEY `idx_titulos_examen_modulos_normativas_normativa_id` (`normativa_id`)
+titulos_examen_modulos_normativas,CONSTRAINT `fk_titulos_examen_modulos_normativas_modulo` FOREIGN KEY (`modulo_id`) REFERENCES `titulos_examen_modulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_examen_modulos_normativas,CONSTRAINT `fk_titulos_examen_modulos_normativas_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_normativas,"PRIMARY KEY (`titulo_id`,`normativa_id`)"
+titulos_normativas,KEY `idx_titulos_normativas_normativa_id` (`normativa_id`)
+titulos_normativas,CONSTRAINT `fk_titulos_normativas_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_normativas,CONSTRAINT `fk_titulos_normativas_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_practicas,PRIMARY KEY (`id`)
+titulos_practicas,KEY `idx_titulos_practicas_titulo_id` (`titulo_id`)
+titulos_practicas,KEY `idx_titulos_practicas_practica_id` (`practica_id`)
+titulos_practicas,KEY `idx_titulos_practicas_modalidad_id` (`modalidad_id`)
+titulos_practicas,CONSTRAINT `fk_titulos_practicas_modalidad` FOREIGN KEY (`modalidad_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_practicas,CONSTRAINT `fk_titulos_practicas_practica` FOREIGN KEY (`practica_id`) REFERENCES `practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_practicas,CONSTRAINT `fk_titulos_practicas_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_practicas,"CONSTRAINT `chk_titulos_practicas_activo` CHECK ((`activo` in (0,1)))"
+titulos_practicas,CONSTRAINT `chk_titulos_practicas_condiciones` CHECK ((char_length(trim(`condiciones`)) > 0))
+titulos_practicas,CONSTRAINT `chk_titulos_practicas_contexto_aplicacion` CHECK ((char_length(trim(`contexto_aplicacion`)) > 0))
+titulos_practicas,CONSTRAINT `chk_titulos_practicas_horas_requeridas` CHECK ((`horas_requeridas` > 0))
+titulos_practicas,"CONSTRAINT `chk_titulos_practicas_obligatoria` CHECK ((`obligatoria` in (0,1)))"
+titulos_practicas,CONSTRAINT `chk_titulos_practicas_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+titulos_practicas,"CONSTRAINT `chk_titulos_practicas_requiere_buque` CHECK ((`requiere_buque` in (0,1)))"
+titulos_practicas,"CONSTRAINT `chk_titulos_practicas_requiere_instructor` CHECK ((`requiere_instructor` in (0,1)))"
+titulos_practicas_normativas,"PRIMARY KEY (`titulo_practica_id`,`normativa_id`)"
+titulos_practicas_normativas,KEY `idx_titulos_practicas_normativas_normativa_id` (`normativa_id`)
+titulos_practicas_normativas,CONSTRAINT `fk_titulos_practicas_normativas_normativa` FOREIGN KEY (`normativa_id`) REFERENCES `normativas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_practicas_normativas,CONSTRAINT `fk_titulos_practicas_normativas_titulo_practica` FOREIGN KEY (`titulo_practica_id`) REFERENCES `titulos_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_requisitos,"PRIMARY KEY (`titulo_id`,`requisito_id`)"
+titulos_requisitos,KEY `idx_titulos_requisitos_requisito_id` (`requisito_id`)
+titulos_requisitos,CONSTRAINT `fk_titulos_requisitos_requisito` FOREIGN KEY (`requisito_id`) REFERENCES `requisitos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+titulos_requisitos,CONSTRAINT `fk_titulos_requisitos_titulo` FOREIGN KEY (`titulo_id`) REFERENCES `titulos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tramos_actas_practicas,PRIMARY KEY (`id`)
+tramos_actas_practicas,KEY `idx_tap_acta_practica_id` (`acta_practica_id`)
+tramos_actas_practicas,KEY `idx_tap_lugar_practica_id` (`lugar_practica_id`)
+tramos_actas_practicas,KEY `idx_tap_naturaleza_tramo_id` (`naturaleza_tramo_id`)
+tramos_actas_practicas,KEY `idx_tap_modalidad_prevista_id` (`modalidad_prevista_id`)
+tramos_actas_practicas,KEY `idx_tap_modalidad_efectiva_id` (`modalidad_efectiva_id`)
+tramos_actas_practicas,KEY `idx_tap_estado_id` (`estado_id`)
+tramos_actas_practicas,CONSTRAINT `fk_tap_acta_practica` FOREIGN KEY (`acta_practica_id`) REFERENCES `actas_practicas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tramos_actas_practicas,CONSTRAINT `fk_tap_estado` FOREIGN KEY (`estado_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tramos_actas_practicas,CONSTRAINT `fk_tap_lugar_practica` FOREIGN KEY (`lugar_practica_id`) REFERENCES `lugares_practica` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tramos_actas_practicas,CONSTRAINT `fk_tap_modalidad_efectiva` FOREIGN KEY (`modalidad_efectiva_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tramos_actas_practicas,CONSTRAINT `fk_tap_modalidad_prevista` FOREIGN KEY (`modalidad_prevista_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tramos_actas_practicas,CONSTRAINT `fk_tap_naturaleza_tramo` FOREIGN KEY (`naturaleza_tramo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+tramos_actas_practicas,"CONSTRAINT `chk_tap_activo` CHECK ((`activo` in (0,1)))"
+tramos_actas_practicas,CONSTRAINT `chk_tap_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+tramos_actas_practicas,CONSTRAINT `chk_tap_contexto_realizacion` CHECK ((((`duracion_realizada_horas` is null) and (`realizacion_completa` is null)) or ((`contexto_realizacion` is not null) and (char_length(trim(`contexto_realizacion`)) > 0))))
+tramos_actas_practicas,CONSTRAINT `chk_tap_contexto_tramo` CHECK ((char_length(trim(`contexto_tramo`)) > 0))
+tramos_actas_practicas,CONSTRAINT `chk_tap_duracion_prevista_horas` CHECK ((`duracion_prevista_horas` >= 0))
+tramos_actas_practicas,CONSTRAINT `chk_tap_duracion_realizada_horas` CHECK ((`duracion_realizada_horas` >= 0))
+tramos_actas_practicas,CONSTRAINT `chk_tap_fundamento_desglose` CHECK ((char_length(trim(`fundamento_desglose`)) > 0))
+tramos_actas_practicas,CONSTRAINT `chk_tap_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+tramos_actas_practicas,CONSTRAINT `chk_tap_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+tramos_actas_practicas,"CONSTRAINT `chk_tap_realizacion_completa` CHECK ((`realizacion_completa` in (0,1)))"
+tramos_actas_practicas,CONSTRAINT `chk_tap_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+tramos_actas_practicas,CONSTRAINT `chk_tap_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+usos_tipo,PRIMARY KEY (`id`)
+usos_tipo,UNIQUE KEY `uk_usos_tipo_clave` (`clave`)
+usos_tipo,KEY `idx_usos_tipo_politica_particularizacion_id` (`politica_particularizacion_id`)
+usos_tipo,CONSTRAINT `fk_usos_tipo_politica_particularizacion` FOREIGN KEY (`politica_particularizacion_id`) REFERENCES `politicas_tipo` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usos_tipo,"CONSTRAINT `chk_usos_tipo_activo` CHECK ((`activo` in (0,1)))"
+usos_tipo,CONSTRAINT `chk_usos_tipo_clave_no_vacio` CHECK ((char_length(trim(`clave`)) > 0))
+usos_tipo,CONSTRAINT `chk_usos_tipo_descripcion_no_vacio` CHECK ((char_length(trim(`descripcion`)) > 0))
+usos_tipo,CONSTRAINT `chk_usos_tipo_nombre_no_vacio` CHECK ((char_length(trim(`nombre`)) > 0))
+usos_tipo,CONSTRAINT `chk_usos_tipo_referencia_condiciones_no_vacio` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+usos_tipo,CONSTRAINT `chk_usos_tipo_referencia_contrato_no_vacio` CHECK ((char_length(trim(`referencia_contrato`)) > 0))
+usuarios,PRIMARY KEY (`id`)
+usuarios,UNIQUE KEY `uk_sh0_0` (`username`)
+usuarios,UNIQUE KEY `uk_sh0_1` (`email`)
+usuarios,UNIQUE KEY `uk_sh0_2` (`persona_id`)
+usuarios,KEY `idx_sh0_situacion_acceso_id` (`situacion_acceso_id`)
+usuarios,CONSTRAINT `fk_usuarios_persona` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios,CONSTRAINT `fk_usuarios_situacion_acceso` FOREIGN KEY (`situacion_acceso_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios,CONSTRAINT `chk_sh0_0` CHECK ((char_length(trim(`password_hash`)) > 0))
+usuarios,"CONSTRAINT `chk_sh0_1` CHECK ((`es_sistema` in (0,1)))"
+usuarios,"CONSTRAINT `chk_sh0_2` CHECK ((`activo` in (0,1)))"
+usuarios,CONSTRAINT `chk_sh0_3` CHECK (((`username` is not null) or (`email` is not null)))
+usuarios,CONSTRAINT `chk_sh0_4` CHECK (((`username` is null) or ((char_length(`username`) > 0) and (cast(`username` as char charset binary) = cast(trim(`username`) as char charset binary)))))
+usuarios,"CONSTRAINT `chk_sh0_5` CHECK (((`email` is null) or ((locate(_utf8mb4'@',`email`) > 1) and ((length(`email`) - length(replace(`email`,_utf8mb4'@',_utf8mb4''))) = 1) and (char_length(substring_index(`email`,_utf8mb4'@',-(1))) > 0) and (locate(_utf8mb4' ',`email`) = 0) and (locate(char(9),`email`) = 0) and (locate(char(10),`email`) = 0) and (locate(char(13),`email`) = 0) and (cast(substring_index(`email`,_utf8mb4'@',-(1)) as char charset binary) = cast(lower(substring_index(`email`,_utf8mb4'@',-(1))) as char charset binary)))))"
+usuarios,CONSTRAINT `chk_sh0_6` CHECK (((`email_verificado_at` is null) or (`email` is not null)))
+usuarios,CONSTRAINT `chk_sh0_7` CHECK ((`intentos_fallidos` >= 0))
+usuarios_rol,PRIMARY KEY (`id`)
+usuarios_rol,KEY `idx_sh2_usuario_id` (`usuario_id`)
+usuarios_rol,KEY `idx_sh2_rol_id` (`rol_id`)
+usuarios_rol,KEY `idx_sh2_asignado_por_usuario_id` (`asignado_por_usuario_id`)
+usuarios_rol,KEY `idx_sh2_origen_id` (`origen_id`)
+usuarios_rol,KEY `idx_sh2_tipo_ambito_id` (`tipo_ambito_id`)
+usuarios_rol,KEY `idx_sh2_empresa_ambito_id` (`empresa_ambito_id`)
+usuarios_rol,KEY `idx_sh2_centro_ambito_id` (`centro_ambito_id`)
+usuarios_rol,KEY `idx_sh2_acta_ambito_id` (`acta_ambito_id`)
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_acta_ambito` FOREIGN KEY (`acta_ambito_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_asignador` FOREIGN KEY (`asignado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_centro_ambito` FOREIGN KEY (`centro_ambito_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_empresa_ambito` FOREIGN KEY (`empresa_ambito_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_origen` FOREIGN KEY (`origen_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_rol` FOREIGN KEY (`rol_id`) REFERENCES `roles` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_tipo_ambito` FOREIGN KEY (`tipo_ambito_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,CONSTRAINT `fk_usuarios_rol_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+usuarios_rol,"CONSTRAINT `chk_sh2_0` CHECK ((`activo` in (0,1)))"
+valores_aplicacion_configuracion,PRIMARY KEY (`id`)
+valores_aplicacion_configuracion,KEY `idx_cfg7_aplicacion_id` (`aplicacion_id`)
+valores_aplicacion_configuracion,KEY `idx_cfg7_revision_parametro_id` (`revision_parametro_id`)
+valores_aplicacion_configuracion,KEY `idx_cfg7_valor_revision_id` (`valor_revision_id`)
+valores_aplicacion_configuracion,CONSTRAINT `fk_val_aplic_config_aplicacion` FOREIGN KEY (`aplicacion_id`) REFERENCES `aplicaciones_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_aplicacion_configuracion,CONSTRAINT `fk_val_aplic_config_rev_parametro` FOREIGN KEY (`revision_parametro_id`) REFERENCES `revisiones_parametros_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_aplicacion_configuracion,CONSTRAINT `fk_val_aplic_config_valor_revision` FOREIGN KEY (`valor_revision_id`) REFERENCES `valores_revision_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_aplicacion_configuracion,CONSTRAINT `chk_cfg7_0` CHECK ((char_length(trim(`fundamento_resolucion`)) > 0))
+valores_aplicacion_configuracion,"CONSTRAINT `chk_cfg7_1` CHECK ((`origen_valor` in (_utf8mb4'general',_utf8mb4'especifico',_utf8mb4'ausencia_admitida')))"
+valores_configuracion,PRIMARY KEY (`id`)
+valores_configuracion,"UNIQUE KEY `uk_cfg2_0` (`configuracion_id`,`parametro_id`)"
+valores_configuracion,KEY `idx_cfg2_parametro_id` (`parametro_id`)
+valores_configuracion,KEY `idx_cfg2_valor_rol_id` (`valor_rol_id`)
+valores_configuracion,KEY `idx_cfg2_valor_centro_id` (`valor_centro_id`)
+valores_configuracion,KEY `idx_cfg2_valor_instructor_id` (`valor_instructor_id`)
+valores_configuracion,KEY `idx_cfg2_valor_tipo_id` (`valor_tipo_id`)
+valores_configuracion,CONSTRAINT `fk_valores_configuracion_configuracion` FOREIGN KEY (`configuracion_id`) REFERENCES `configuraciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_configuracion,CONSTRAINT `fk_valores_configuracion_parametro` FOREIGN KEY (`parametro_id`) REFERENCES `parametros_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_configuracion,CONSTRAINT `fk_valores_configuracion_valor_centro` FOREIGN KEY (`valor_centro_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_configuracion,CONSTRAINT `fk_valores_configuracion_valor_instructor` FOREIGN KEY (`valor_instructor_id`) REFERENCES `instructores` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_configuracion,CONSTRAINT `fk_valores_configuracion_valor_rol` FOREIGN KEY (`valor_rol_id`) REFERENCES `roles` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_configuracion,CONSTRAINT `fk_valores_configuracion_valor_tipo` FOREIGN KEY (`valor_tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_configuracion,"CONSTRAINT `chk_cfg2_0` CHECK ((`valor_booleano` in (0,1)))"
+valores_configuracion,"CONSTRAINT `chk_cfg2_1` CHECK ((`activo` in (0,1)))"
+valores_revision_configuracion,PRIMARY KEY (`id`)
+valores_revision_configuracion,"UNIQUE KEY `uk_cfg5_0` (`revision_configuracion_id`,`valor_configuracion_id`)"
+valores_revision_configuracion,KEY `idx_cfg5_valor_configuracion_id` (`valor_configuracion_id`)
+valores_revision_configuracion,KEY `idx_cfg5_revision_parametro_id` (`revision_parametro_id`)
+valores_revision_configuracion,KEY `idx_cfg5_valor_rol_id` (`valor_rol_id`)
+valores_revision_configuracion,KEY `idx_cfg5_valor_centro_id` (`valor_centro_id`)
+valores_revision_configuracion,KEY `idx_cfg5_valor_instructor_id` (`valor_instructor_id`)
+valores_revision_configuracion,KEY `idx_cfg5_valor_tipo_id` (`valor_tipo_id`)
+valores_revision_configuracion,CONSTRAINT `fk_val_rev_config_centro` FOREIGN KEY (`valor_centro_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_revision_configuracion,CONSTRAINT `fk_val_rev_config_instructor` FOREIGN KEY (`valor_instructor_id`) REFERENCES `instructores` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_revision_configuracion,CONSTRAINT `fk_val_rev_config_rev_parametro` FOREIGN KEY (`revision_parametro_id`) REFERENCES `revisiones_parametros_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_revision_configuracion,CONSTRAINT `fk_val_rev_config_revision` FOREIGN KEY (`revision_configuracion_id`) REFERENCES `revisiones_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_revision_configuracion,CONSTRAINT `fk_val_rev_config_rol` FOREIGN KEY (`valor_rol_id`) REFERENCES `roles` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_revision_configuracion,CONSTRAINT `fk_val_rev_config_tipo` FOREIGN KEY (`valor_tipo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_revision_configuracion,CONSTRAINT `fk_val_rev_config_valor` FOREIGN KEY (`valor_configuracion_id`) REFERENCES `valores_configuracion` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+valores_revision_configuracion,"CONSTRAINT `chk_cfg5_0` CHECK ((`valor_booleano` in (0,1)))"
+valores_revision_configuracion,"CONSTRAINT `chk_cfg5_1` CHECK ((`activo_origen` in (0,1)))"
+vehiculos,PRIMARY KEY (`id`)
+vehiculos,KEY `idx_vh_tipo_vehiculo_id` (`tipo_vehiculo_id`)
+vehiculos,CONSTRAINT `fk_vh_tipo_vehiculo` FOREIGN KEY (`tipo_vehiculo_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+vehiculos,"CONSTRAINT `chk_vh_activo` CHECK ((`activo` in (0,1)))"
+vehiculos,CONSTRAINT `chk_vh_altura_referencia_m` CHECK ((`altura_referencia_m` > 0))
+vehiculos,CONSTRAINT `chk_vh_anchura_referencia_m` CHECK ((`anchura_referencia_m` > 0))
+vehiculos,CONSTRAINT `chk_vh_capacidad_personas` CHECK ((`capacidad_personas` >= 0))
+vehiculos,CONSTRAINT `chk_vh_codigo` CHECK (((`codigo` is null) or ((char_length(trim(`codigo`)) > 0) and (char_length(`codigo`) = char_length(trim(`codigo`))))))
+vehiculos,CONSTRAINT `chk_vh_condiciones_compatibilidad` CHECK ((char_length(trim(`condiciones_compatibilidad`)) > 0))
+vehiculos,CONSTRAINT `chk_vh_contexto_recurso` CHECK ((char_length(trim(`contexto_recurso`)) > 0))
+vehiculos,CONSTRAINT `chk_vh_fundamento_registro` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+vehiculos,CONSTRAINT `chk_vh_longitud_referencia_m` CHECK ((`longitud_referencia_m` > 0))
+vehiculos,CONSTRAINT `chk_vh_masa_maxima_conjunto_declarada_kg` CHECK ((`masa_maxima_conjunto_declarada_kg` >= 0))
+vehiculos,CONSTRAINT `chk_vh_masa_maxima_declarada_kg` CHECK ((`masa_maxima_declarada_kg` >= 0))
+vehiculos,CONSTRAINT `chk_vh_masa_propia_referencia_kg` CHECK ((`masa_propia_referencia_kg` >= 0))
+vehiculos,CONSTRAINT `chk_vh_masa_remolcable_con_freno_kg` CHECK ((`masa_remolcable_con_freno_kg` >= 0))
+vehiculos,CONSTRAINT `chk_vh_masa_remolcable_sin_freno_kg` CHECK ((`masa_remolcable_sin_freno_kg` >= 0))
+vehiculos,CONSTRAINT `chk_vh_nombre` CHECK ((char_length(trim(`nombre`)) > 0))
+vehiculos,CONSTRAINT `chk_vh_referencia_condiciones` CHECK ((char_length(trim(`referencia_condiciones`)) > 0))
+vehiculos,CONSTRAINT `chk_vh_referencia_fuente` CHECK ((char_length(trim(`referencia_fuente`)) > 0))
+vehiculos,CONSTRAINT `chk_vh_referencia_identidad` CHECK ((char_length(trim(`referencia_identidad`)) > 0))
+versiones_direcciones,PRIMARY KEY (`id`)
+versiones_direcciones,"UNIQUE KEY `uk_sh6_0` (`registro_id`,`numero_version`)"
+versiones_direcciones,"UNIQUE KEY `uk_sh6_1` (`registro_id`,`referencia_actuacion`)"
+versiones_direcciones,UNIQUE KEY `uk_sh6_2` (`version_anterior_id`)
+versiones_direcciones,"KEY `idxp_sh6_entidad` (`entidad_type`,`entidad_id`)"
+versiones_direcciones,KEY `idx_sh6_actor_usuario_id` (`actor_usuario_id`)
+versiones_direcciones,KEY `idx_sh6_contenido_contexto_id` (`contenido_contexto_id`)
+versiones_direcciones,KEY `idx_sh6_tipo_direccion_id` (`tipo_direccion_id`)
+versiones_direcciones,KEY `idx_sh6_tipo_via_id` (`tipo_via_id`)
+versiones_direcciones,CONSTRAINT `fk_versiones_direcciones_actor` FOREIGN KEY (`actor_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_direcciones,CONSTRAINT `fk_versiones_direcciones_anterior` FOREIGN KEY (`version_anterior_id`) REFERENCES `versiones_direcciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_direcciones,CONSTRAINT `fk_versiones_direcciones_contexto` FOREIGN KEY (`contenido_contexto_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_direcciones,CONSTRAINT `fk_versiones_direcciones_registro` FOREIGN KEY (`registro_id`) REFERENCES `direcciones` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_direcciones,CONSTRAINT `fk_versiones_direcciones_tipo_direccion` FOREIGN KEY (`tipo_direccion_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_direcciones,CONSTRAINT `fk_versiones_direcciones_tipo_via` FOREIGN KEY (`tipo_via_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_direcciones,CONSTRAINT `chk_sh6_0` CHECK ((`numero_version` > 0))
+versiones_direcciones,CONSTRAINT `chk_sh6_1` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+versiones_direcciones,CONSTRAINT `chk_sh6_2` CHECK ((char_length(trim(`origen_actuacion`)) > 0))
+versiones_direcciones,CONSTRAINT `chk_sh6_3` CHECK ((char_length(trim(`fundamento_actuacion`)) > 0))
+versiones_direcciones,CONSTRAINT `chk_sh6_4` CHECK ((char_length(trim(`entidad_type`)) > 0))
+versiones_direcciones,"CONSTRAINT `chk_sh6_5` CHECK ((`activo_registro` in (0,1)))"
+versiones_direcciones,"CONSTRAINT `chk_sh6_6` CHECK (((coalesce(char_length(trim(`via`)),0) > 0) or (coalesce(char_length(trim(`referencia_localizacion`)),0) > 0)))"
+versiones_direcciones,"CONSTRAINT `chk_sh6_7` CHECK ((`entidad_type` in (_utf8mb4'persona',_utf8mb4'empresa',_utf8mb4'centro')))"
+versiones_emails,PRIMARY KEY (`id`)
+versiones_emails,"UNIQUE KEY `uk_sh7_0` (`registro_id`,`numero_version`)"
+versiones_emails,"UNIQUE KEY `uk_sh7_1` (`registro_id`,`referencia_actuacion`)"
+versiones_emails,UNIQUE KEY `uk_sh7_2` (`version_anterior_id`)
+versiones_emails,"KEY `idxp_sh7_entidad` (`entidad_type`,`entidad_id`)"
+versiones_emails,KEY `idx_sh7_actor_usuario_id` (`actor_usuario_id`)
+versiones_emails,KEY `idx_sh7_contenido_contexto_id` (`contenido_contexto_id`)
+versiones_emails,KEY `idx_sh7_tipo_email_id` (`tipo_email_id`)
+versiones_emails,CONSTRAINT `fk_versiones_emails_actor` FOREIGN KEY (`actor_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_emails,CONSTRAINT `fk_versiones_emails_anterior` FOREIGN KEY (`version_anterior_id`) REFERENCES `versiones_emails` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_emails,CONSTRAINT `fk_versiones_emails_contexto` FOREIGN KEY (`contenido_contexto_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_emails,CONSTRAINT `fk_versiones_emails_registro` FOREIGN KEY (`registro_id`) REFERENCES `emails` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_emails,CONSTRAINT `fk_versiones_emails_tipo_email` FOREIGN KEY (`tipo_email_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_emails,CONSTRAINT `chk_sh7_0` CHECK ((`numero_version` > 0))
+versiones_emails,CONSTRAINT `chk_sh7_1` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+versiones_emails,CONSTRAINT `chk_sh7_2` CHECK ((char_length(trim(`origen_actuacion`)) > 0))
+versiones_emails,CONSTRAINT `chk_sh7_3` CHECK ((char_length(trim(`fundamento_actuacion`)) > 0))
+versiones_emails,CONSTRAINT `chk_sh7_4` CHECK ((char_length(trim(`entidad_type`)) > 0))
+versiones_emails,CONSTRAINT `chk_sh7_5` CHECK ((char_length(trim(`email`)) > 0))
+versiones_emails,"CONSTRAINT `chk_sh7_6` CHECK ((`activo_registro` in (0,1)))"
+versiones_emails,"CONSTRAINT `chk_sh7_7` CHECK ((`entidad_type` in (_utf8mb4'persona',_utf8mb4'empresa',_utf8mb4'centro')))"
+versiones_permisos_rol,PRIMARY KEY (`id`)
+versiones_permisos_rol,"UNIQUE KEY `uk_sh5_0` (`asignacion_id`,`numero_version`)"
+versiones_permisos_rol,"UNIQUE KEY `uk_sh5_1` (`asignacion_id`,`referencia_actuacion`)"
+versiones_permisos_rol,UNIQUE KEY `uk_sh5_2` (`version_anterior_id`)
+versiones_permisos_rol,KEY `idx_sh5_actor_usuario_id` (`actor_usuario_id`)
+versiones_permisos_rol,KEY `idx_sh5_contenido_contexto_id` (`contenido_contexto_id`)
+versiones_permisos_rol,KEY `idx_sh5_fecha_actuacion_id` (`fecha_actuacion_id`)
+versiones_permisos_rol,KEY `idx_sh5_rol_id` (`rol_id`)
+versiones_permisos_rol,KEY `idx_sh5_permiso_id` (`permiso_id`)
+versiones_permisos_rol,KEY `idx_sh5_asignado_por_usuario_id` (`asignado_por_usuario_id`)
+versiones_permisos_rol,KEY `idx_sh5_origen_id` (`origen_id`)
+versiones_permisos_rol,KEY `idx_sh5_tipo_ambito_id` (`tipo_ambito_id`)
+versiones_permisos_rol,KEY `idx_sh5_empresa_ambito_id` (`empresa_ambito_id`)
+versiones_permisos_rol,KEY `idx_sh5_centro_ambito_id` (`centro_ambito_id`)
+versiones_permisos_rol,KEY `idx_sh5_acta_ambito_id` (`acta_ambito_id`)
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_acta` FOREIGN KEY (`acta_ambito_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_actor` FOREIGN KEY (`actor_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_anterior` FOREIGN KEY (`version_anterior_id`) REFERENCES `versiones_permisos_rol` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_asignacion` FOREIGN KEY (`asignacion_id`) REFERENCES `permisos_rol` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_asignador` FOREIGN KEY (`asignado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_centro` FOREIGN KEY (`centro_ambito_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_contexto` FOREIGN KEY (`contenido_contexto_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_empresa` FOREIGN KEY (`empresa_ambito_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_fecha` FOREIGN KEY (`fecha_actuacion_id`) REFERENCES `fechas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_origen` FOREIGN KEY (`origen_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_permiso` FOREIGN KEY (`permiso_id`) REFERENCES `permisos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_rol` FOREIGN KEY (`rol_id`) REFERENCES `roles` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `fk_v_perm_rol_tipo_ambito` FOREIGN KEY (`tipo_ambito_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_permisos_rol,CONSTRAINT `chk_sh5_0` CHECK ((`numero_version` > 0))
+versiones_permisos_rol,CONSTRAINT `chk_sh5_1` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+versiones_permisos_rol,CONSTRAINT `chk_sh5_2` CHECK ((char_length(trim(`origen_actuacion`)) > 0))
+versiones_permisos_rol,CONSTRAINT `chk_sh5_3` CHECK ((char_length(trim(`fundamento_actuacion`)) > 0))
+versiones_permisos_rol,"CONSTRAINT `chk_sh5_4` CHECK ((`activo_asignacion` in (0,1)))"
+versiones_personas_contacto,PRIMARY KEY (`id`)
+versiones_personas_contacto,"UNIQUE KEY `uk_sh9_0` (`registro_id`,`numero_version`)"
+versiones_personas_contacto,"UNIQUE KEY `uk_sh9_1` (`registro_id`,`referencia_actuacion`)"
+versiones_personas_contacto,UNIQUE KEY `uk_sh9_2` (`version_anterior_id`)
+versiones_personas_contacto,"KEY `idxp_sh9_entidad` (`entidad_type`,`entidad_id`)"
+versiones_personas_contacto,KEY `idx_sh9_actor_usuario_id` (`actor_usuario_id`)
+versiones_personas_contacto,KEY `idx_sh9_contenido_contexto_id` (`contenido_contexto_id`)
+versiones_personas_contacto,KEY `idx_sh9_persona_id` (`persona_id`)
+versiones_personas_contacto,CONSTRAINT `fk_versiones_personas_contacto_actor` FOREIGN KEY (`actor_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_personas_contacto,CONSTRAINT `fk_versiones_personas_contacto_anterior` FOREIGN KEY (`version_anterior_id`) REFERENCES `versiones_personas_contacto` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_personas_contacto,CONSTRAINT `fk_versiones_personas_contacto_contexto` FOREIGN KEY (`contenido_contexto_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_personas_contacto,CONSTRAINT `fk_versiones_personas_contacto_persona` FOREIGN KEY (`persona_id`) REFERENCES `personas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_personas_contacto,CONSTRAINT `fk_versiones_personas_contacto_registro` FOREIGN KEY (`registro_id`) REFERENCES `personas_contacto` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_personas_contacto,CONSTRAINT `chk_sh9_0` CHECK ((`numero_version` > 0))
+versiones_personas_contacto,CONSTRAINT `chk_sh9_1` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+versiones_personas_contacto,CONSTRAINT `chk_sh9_2` CHECK ((char_length(trim(`origen_actuacion`)) > 0))
+versiones_personas_contacto,CONSTRAINT `chk_sh9_3` CHECK ((char_length(trim(`fundamento_actuacion`)) > 0))
+versiones_personas_contacto,CONSTRAINT `chk_sh9_4` CHECK ((char_length(trim(`entidad_type`)) > 0))
+versiones_personas_contacto,CONSTRAINT `chk_sh9_5` CHECK ((char_length(trim(`contexto_contacto`)) > 0))
+versiones_personas_contacto,CONSTRAINT `chk_sh9_6` CHECK ((char_length(trim(`fundamento_registro`)) > 0))
+versiones_personas_contacto,"CONSTRAINT `chk_sh9_7` CHECK ((`activo_registro` in (0,1)))"
+versiones_personas_contacto,"CONSTRAINT `chk_sh9_8` CHECK ((`entidad_type` in (_utf8mb4'empresa',_utf8mb4'centro')))"
+versiones_telefonos,PRIMARY KEY (`id`)
+versiones_telefonos,"UNIQUE KEY `uk_sh8_0` (`registro_id`,`numero_version`)"
+versiones_telefonos,"UNIQUE KEY `uk_sh8_1` (`registro_id`,`referencia_actuacion`)"
+versiones_telefonos,UNIQUE KEY `uk_sh8_2` (`version_anterior_id`)
+versiones_telefonos,"KEY `idxp_sh8_entidad` (`entidad_type`,`entidad_id`)"
+versiones_telefonos,KEY `idx_sh8_actor_usuario_id` (`actor_usuario_id`)
+versiones_telefonos,KEY `idx_sh8_contenido_contexto_id` (`contenido_contexto_id`)
+versiones_telefonos,KEY `idx_sh8_tipo_telefono_id` (`tipo_telefono_id`)
+versiones_telefonos,CONSTRAINT `fk_versiones_telefonos_actor` FOREIGN KEY (`actor_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_telefonos,CONSTRAINT `fk_versiones_telefonos_anterior` FOREIGN KEY (`version_anterior_id`) REFERENCES `versiones_telefonos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_telefonos,CONSTRAINT `fk_versiones_telefonos_contexto` FOREIGN KEY (`contenido_contexto_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_telefonos,CONSTRAINT `fk_versiones_telefonos_registro` FOREIGN KEY (`registro_id`) REFERENCES `telefonos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_telefonos,CONSTRAINT `fk_versiones_telefonos_tipo_telefono` FOREIGN KEY (`tipo_telefono_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_telefonos,CONSTRAINT `chk_sh8_0` CHECK ((`numero_version` > 0))
+versiones_telefonos,CONSTRAINT `chk_sh8_1` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+versiones_telefonos,CONSTRAINT `chk_sh8_2` CHECK ((char_length(trim(`origen_actuacion`)) > 0))
+versiones_telefonos,CONSTRAINT `chk_sh8_3` CHECK ((char_length(trim(`fundamento_actuacion`)) > 0))
+versiones_telefonos,CONSTRAINT `chk_sh8_4` CHECK ((char_length(trim(`entidad_type`)) > 0))
+versiones_telefonos,CONSTRAINT `chk_sh8_5` CHECK ((char_length(trim(`numero`)) > 0))
+versiones_telefonos,"CONSTRAINT `chk_sh8_6` CHECK ((`activo_registro` in (0,1)))"
+versiones_telefonos,"CONSTRAINT `chk_sh8_7` CHECK ((`entidad_type` in (_utf8mb4'persona',_utf8mb4'empresa',_utf8mb4'centro')))"
+versiones_usuarios_rol,PRIMARY KEY (`id`)
+versiones_usuarios_rol,"UNIQUE KEY `uk_sh4_0` (`asignacion_id`,`numero_version`)"
+versiones_usuarios_rol,"UNIQUE KEY `uk_sh4_1` (`asignacion_id`,`referencia_actuacion`)"
+versiones_usuarios_rol,UNIQUE KEY `uk_sh4_2` (`version_anterior_id`)
+versiones_usuarios_rol,KEY `idx_sh4_actor_usuario_id` (`actor_usuario_id`)
+versiones_usuarios_rol,KEY `idx_sh4_contenido_contexto_id` (`contenido_contexto_id`)
+versiones_usuarios_rol,KEY `idx_sh4_fecha_actuacion_id` (`fecha_actuacion_id`)
+versiones_usuarios_rol,KEY `idx_sh4_usuario_id` (`usuario_id`)
+versiones_usuarios_rol,KEY `idx_sh4_rol_id` (`rol_id`)
+versiones_usuarios_rol,KEY `idx_sh4_asignado_por_usuario_id` (`asignado_por_usuario_id`)
+versiones_usuarios_rol,KEY `idx_sh4_origen_id` (`origen_id`)
+versiones_usuarios_rol,KEY `idx_sh4_tipo_ambito_id` (`tipo_ambito_id`)
+versiones_usuarios_rol,KEY `idx_sh4_empresa_ambito_id` (`empresa_ambito_id`)
+versiones_usuarios_rol,KEY `idx_sh4_centro_ambito_id` (`centro_ambito_id`)
+versiones_usuarios_rol,KEY `idx_sh4_acta_ambito_id` (`acta_ambito_id`)
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_acta` FOREIGN KEY (`acta_ambito_id`) REFERENCES `actas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_actor` FOREIGN KEY (`actor_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_anterior` FOREIGN KEY (`version_anterior_id`) REFERENCES `versiones_usuarios_rol` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_asignacion` FOREIGN KEY (`asignacion_id`) REFERENCES `usuarios_rol` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_asignador` FOREIGN KEY (`asignado_por_usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_centro` FOREIGN KEY (`centro_ambito_id`) REFERENCES `centros` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_contexto` FOREIGN KEY (`contenido_contexto_id`) REFERENCES `contenidos_conservados` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_empresa` FOREIGN KEY (`empresa_ambito_id`) REFERENCES `empresas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_fecha` FOREIGN KEY (`fecha_actuacion_id`) REFERENCES `fechas` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_origen` FOREIGN KEY (`origen_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_rol` FOREIGN KEY (`rol_id`) REFERENCES `roles` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_tipo_ambito` FOREIGN KEY (`tipo_ambito_id`) REFERENCES `tipos` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `fk_v_usr_rol_usuario` FOREIGN KEY (`usuario_id`) REFERENCES `usuarios` (`id`) ON DELETE RESTRICT ON UPDATE CASCADE
+versiones_usuarios_rol,CONSTRAINT `chk_sh4_0` CHECK ((`numero_version` > 0))
+versiones_usuarios_rol,CONSTRAINT `chk_sh4_1` CHECK ((char_length(trim(`referencia_actuacion`)) > 0))
+versiones_usuarios_rol,CONSTRAINT `chk_sh4_2` CHECK ((char_length(trim(`origen_actuacion`)) > 0))
+versiones_usuarios_rol,CONSTRAINT `chk_sh4_3` CHECK ((char_length(trim(`fundamento_actuacion`)) > 0))
+versiones_usuarios_rol,"CONSTRAINT `chk_sh4_4` CHECK ((`activo_asignacion` in (0,1)))"
