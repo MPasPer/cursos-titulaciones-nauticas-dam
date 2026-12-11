@@ -45,4 +45,4 @@
 
 Se incluyen las 22 fichas funcionales y el marco de esta familia. El traslado no cambia sus estados ni reabre revisiones cerradas. Las referencias a implementación y evidencias históricas conservan su naturaleza de trabajo.
 
-Las imágenes se volverán a exportar desde `cursos.vpp`; no se han trasladado JPG históricos desde FAV. Véase el [registro de exportaciones pendientes](../../00-gobierno/coordinacion/Exportaciones-Pendientes-Cursos.md).
+[Consultar las imágenes de los diagramas](../imagenes/README.md).

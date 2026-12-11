@@ -11,8 +11,8 @@
 | Actividad | 101 fichas y DA-000 | [Actividad](DA-diagramas-actividad/README.md) |
 | Secuencia | 22 fichas y DS-000 | [Secuencia](DS-diagramas-secuencia/README.md) |
 
-Las fichas están incorporadas; las imágenes nuevas DA/DS se exportan desde FAV y se incorporan a Cursos según el [registro pendiente](../00-gobierno/coordinacion/Exportaciones-Pendientes-Cursos.md). Los estados de las fichas conservan su significado. Los ocho diagramas de comunicaciones revisados con cursos(9).xmi tienen contraste material conforme; las demás revisiones conservan su alcance.
+El estado de revisión figura en cada ficha. La publicación del modelo permite consultar los diagramas y sus relaciones.
 
-[Coordinación de copias](../00-gobierno/coordinacion/Coordinacion-FAV-y-Cursos.md). [Documentación](../README.md).
+[Documentación](../README.md).
 
 [Catálogo de imágenes del diseño](imagenes/README.md): 35 imágenes de clases, 25 vistas agrupadas, 101 de actividad y 22 de secuencia.

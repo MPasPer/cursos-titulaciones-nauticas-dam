@@ -13,6 +13,5 @@
 
 Las fichas de diseño se mantienen en sus carpetas actuales y enlazan aquí mediante rutas relativas. Las imágenes y la documentación deben publicarse juntas. Visual Paradigm no es necesario para leerlas; VPP y XMI son material editable de trabajo e intercambio, separado de esta documentación.
 
-Las nuevas exportaciones proceden de fav.vpp. Se han recibido los grupos completos de actividad y secuencia: 123 imágenes. Se incorporan las nuevas exportaciones comunicadas por el responsable, sin recuperar JPG históricos para rellenar el catálogo.
 
-[Diseño](../README.md) · [Exportaciones pendientes](../../00-gobierno/coordinacion/Exportaciones-Pendientes-Cursos.md) · [Aplicación del cambio de carpetas](../../00-gobierno/registros/Migracion-Imagenes-a-Documentacion.md)
+[Diseño](../README.md).
