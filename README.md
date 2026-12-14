@@ -6,7 +6,7 @@ Aplicación web y documentación académica del proyecto DAM de Miguel Ángel Pa
 
 ## Qué se puede comprobar
 
-El Gestor selecciona su empresa, se identifica y busca el Acta por su código interno. En el portátil se ha abierto la ficha de **CY-DIC-2026-MLG** y se han consultado sus prácticas con Laravel 13.44.1, PHP 8.6 y MySQL 8.4. Las **168 pruebas funcionales** se han superado con SQLite.
+El Gestor selecciona su empresa, se identifica y busca el Acta por código, nombre u otro campo del directorio. En el portátil se ha abierto la ficha de **CY-DIC-2026-MLG** y se han consultado sus prácticas con Laravel 13.44.1, PHP 8.6 y MySQL 8.4. El conjunto actual incluye **178 pruebas**. En el sobremesa se han comprobado las asignaciones de Centros y la apertura de Normativas y del calendario del Acta.
 
 ## Por dónde empezar
 

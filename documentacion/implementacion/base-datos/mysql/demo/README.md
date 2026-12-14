@@ -14,6 +14,17 @@ mysql --protocol=TCP -h 127.0.0.1 -P 3316 -u cursos_tribunal -p < 03-Verificar-d
 
 El primer script empieza con CREATE DATABASE y requiere una base nueva. El segundo muestra una contraseña aleatoria para la cuenta MySQL del tribunal. Guárdala para la verificación y para DB_PASSWORD. El tercero debe devolver el Acta abierta y filas de su ficha. Los objetos que requieren un definidor se crean con el usuario de restauración. Esa cuenta debe mantenerse en la instancia. El perfil técnico suministrado permite la consulta de la demostración y las escrituras necesarias para iniciar y cerrar sesión y registrar su auditoría.
 
+### Incorporar la ficha y su horario en una instalación nueva
+
+Tras crear la base y la cuenta del tribunal, ejecuta desde esta carpeta como administrador en cmd.exe:
+
+~~~bat
+mysql --protocol=TCP -h 127.0.0.1 -P 3316 -u Angel -p --default-character-set=utf8mb4 < ficha-acta/01-Estructura-ficha-acta.sql
+mysql --protocol=TCP -h 127.0.0.1 -P 3316 -u Angel -p --default-character-set=utf8mb4 < ficha-acta/03-Horario-ejemplo-diciembre.sql
+~~~
+
+El primero crea las tablas de asignaciones y horarios y la vista de detalle. El segundo incorpora el horario de demostración de diciembre. La cuenta de lectura del tribunal recibe acceso de consulta a la base en el paso 02. Para habilitar la edición en una instalación de gestión, aplica además de 04 los permisos de ficha, docencia y titulación correspondientes a la cuenta MySQL utilizada. En un equipo con el Acta y su calendario ya preparados, continúa directamente con la comprobación de la aplicación.
+
 ## 2. Preparar Laravel
 
 Utiliza PHP 8.6 con PDO MySQL, PDO SQLite, mbstring, openssl, fileinfo, curl y zip, además de Composer. En PowerShell, abre la carpeta aplicacion del proyecto extraído. En una instalación nueva:
@@ -46,3 +57,5 @@ Con las dependencias de desarrollo instaladas y PDO SQLite habilitado, ejecuta p
 ## Operaciones de gestión en una copia local
 
 Para ensayar operaciones que modifican el curso, el administrador puede aplicar 04-Permisos-de-gestion.sql después de 02. Reúne permisos de escritura documentados para los objetos de esta versión y la ejecución de los dos procedimientos llamados por Laravel. El recorrido de la defensa utiliza el perfil de consulta de 02.
+
+La suite general incluye 178 métodos. Ejecuta `php artisan config:clear`, `php artisan view:clear` y `php artisan test` desde la carpeta `aplicacion`. PHPUnit está configurado con SQLite en memoria. Para comprobar MySQL, abre el curso desde el navegador con la cuenta de demostración.

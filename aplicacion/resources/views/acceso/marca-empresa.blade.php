@@ -17,6 +17,6 @@
 <div class="acciones70" hidden><button type="button" id="guardar70">Guardar</button><button type="button" id="descartar70" hidden>Descartar cambios</button></div>
 </div>@endif
 <span hidden id="resultado70"  data-guardado="{{ (session('estado') || session('acta_creada')) && !$errors->any() ? 1 : 0 }}"></span>
-<link rel="stylesheet" href="{{ asset('css/ficha-70.css') }}"><script defer src="{{ asset('js/cierre-70.js').'?v=101' }}"></script>
+<link rel="stylesheet" href="{{ asset('css/ficha-70.css') }}"><script defer src="{{ asset('js/cierre-70.js').'?v=persona2' }}"></script>
 
 @if(session('acceso.usuario')) @include('acceso.agenda83') @endif

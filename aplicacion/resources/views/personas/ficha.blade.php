@@ -5,6 +5,9 @@
 @php $origen=array_filter(['empresa'=>$empresa,'acta'=>$acta?->acta_id]); @endphp
 <nav><a href="{{ route('personas.indice',$origen+array_filter(['seccion'=>'consultas','estado'=>request('estado_lista'),'buscar'=>request('buscar'),'page'=>request('page')])) }}">← Volver a Consultas</a> · <a href="{{ route('acceso.panel',['empresa'=>$empresa]) }}">Mi cuenta</a></nav>
 <h1>{{ $ficha ? 'Seguimiento de la consulta' : 'Nueva consulta de información' }}</h1>
+@if(!$ficha)
+<p><a href="{{ asset('demostracion/calendario-academico-diciembre-2026.pdf') }}" target="_blank" rel="noopener">Ver calendario de ejemplo de diciembre de 2026 (PDF, nueva pestaña)</a></p>
+@endif
 @if(session('estado'))<p role="status">{{ session('estado') }}</p>@endif
 @if($errors->any())<div class="error" role="alert">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
 @if($titular)<h2>{{ trim($titular->nombre.' '.$titular->primer_apellido.' '.$titular->segundo_apellido) }}</h2>

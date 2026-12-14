@@ -31,7 +31,7 @@
 @if($ficha->estado_codigo==='2000000001')<li><a href="{{ route('actas.planificacion.local',$ruta) }}">Planificación e instructor</a></li>@endif
 @if($gestionaAlumnos)<li><a href="{{ route('actas.alumnado.local',$ruta) }}">Gestionar el alumnado</a></li>@endif</ul></details>
 </section>
-<section id="grupo-fechas" data-tabla93><div class="cabecera-grupo97"><h2>Fechas del Acta</h2><div class="herr93"><button type="button" data-abrir="alta-fecha93" data-icono="alta">Añadir fecha</button>
+<section id="grupo-fechas" class="tarjeta" data-tabla93><div class="cabecera-grupo97"><h2>Fechas del Acta</h2><div class="herr93"><button type="button" data-abrir="alta-fecha93" data-icono="alta">Añadir fecha</button>
 @if($elementos->isNotEmpty())
 <button type="button" data-abrir="uso97" data-icono="alta">Añadir fecha a un elemento</button>
 @endif
@@ -85,8 +85,14 @@
 </section>
 @include('actas.composicion93')
 @include('actas.otros-grupos94')
+@include('actas.calendario-ficha')
 @if($errors->any())
 <script>window.acta93Anterior = {{ Illuminate\Support\Js::from(collect(session()->getOldInput())->except(['_token','sello','password','usuario_admin'])->all()) }};</script>
 @endif
 <script defer src="{{ asset('js/selectores-54.js') }}"></script>
+<script defer src="{{ asset('js/dialogos-acta.js') }}"></script>
+<style>
+#grupo-fechas [data-selector] .herramientas-selector button[data-icono]{background:var(--accion)!important;border-color:var(--accion)!important}
+dialog .volver-acta{position:sticky;top:0;z-index:2}
+</style>
 @endsection

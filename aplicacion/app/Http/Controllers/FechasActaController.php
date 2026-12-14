@@ -51,12 +51,13 @@ final class FechasActaController extends Controller
             })->join('tipos as t','t.id','=','f.tipo_fecha_id')->where('e.acta_id',$acta)
                 ->where('f.activo',1)->whereNull('f.deleted_at')->whereNotExists(function ($q) {
                     $q->selectRaw('1')->from('fechas as r')->whereColumn('r.rectificada_id','f.id')->where('r.activo',1)->whereNull('r.deleted_at');
-                })->orderBy('f.id')->get(['f.id','e.nombre','t.nombre as tipo','f.anio','f.mes','f.dia']);
+                })->orderBy('f.id')->get(['f.id','e.nombre','t.nombre as tipo','f.anio','f.mes','f.dia','f.hora','f.minuto','e.entidad','e.registro']);
             $tiposUso=DB::table('tipos as t')->join('tipos as g','g.id','=','t.padre_id')->where('g.codigo','222900')
                 ->where('t.activo',1)->whereNull('t.deleted_at')->where('g.activo',1)->whereNull('g.deleted_at')
                 ->whereNotExists(fn($q)=>$q->selectRaw('1')->from('tipos as h')->whereColumn('h.padre_id','t.id'))
                 ->orderBy('t.orden')->orderBy('t.id')->get(['t.id','t.nombre','t.orden','t.codigo']);
             $composicion=DB::table('v_composicion_acta_93')->where('acta_id',$acta)->orderBy('grupo')->orderBy('registro')->get()->groupBy('grupo');
+            $sesionesCentro=\App\Services\DocenciaCentroActa::sesiones($acta,$composicion);
             $grupos=DB::table('v_grupos_acta_93')->where('acta_id',$acta)->first();
             $catalogo=DB::table('v_catalogo_practicas_acta_93')->where('acta_id',$acta)->orderBy('nombre')->get();
             $lugares=DB::table('v_lugares_practica_93')->orderBy('nombre')->get();
@@ -69,7 +70,7 @@ final class FechasActaController extends Controller
             $gestionaAlumnos=DB::table('v_actas_alumnado_local_61')->where('usuario_id',$actor)->where('acta_id',$acta)->where('empresa',$empresa)->exists();
             $equipo=DB::table('v_equipo_acta_local_60')->where('acta_id',$acta)->orderBy('asignacion')->get();
             $asignaciones=DB::table('v_buques_datos_95')->where('acta_id',$acta)->orderBy('id')->get();
-            $sello=hash('sha256',json_encode([$filas,$cabecera,$elementos,$usos,$composicion,$matriculas,$ficha,$docencia,$equipo,$asignaciones],JSON_THROW_ON_ERROR));
+            $sello=hash('sha256',json_encode([$sesionesCentro,$filas,$cabecera,$elementos,$usos,$composicion,$matriculas,$ficha,$docencia,$equipo,$asignaciones],JSON_THROW_ON_ERROR));
             $tieneInicio=DB::table('v_inicio_acta_82')->where('acta_id',$acta)->whereNotNull('mes')->whereNotNull('dia')->exists();
             $ruta=compact('empresa','acta');
             if ($request->isMethod('get')) {
@@ -83,8 +84,36 @@ final class FechasActaController extends Controller
                 $instructores=$equipo->pluck('instructor');
                 $titulos=DB::table('titulos')->where('activo',1)->whereNull('deleted_at')->orderBy('nombre')->get(['id','nombre','abreviatura']);
                 $clases=DB::table('v_tipos_alta_acta')->orderBy('orden')->get();
+                $documentosAlumnos=collect();
+                if ($composicion->has('alumnos')) {
+                    $documentosAlumnos=DB::table('alumnos_acta as aa')->join('personas as p','p.id','=','aa.alumno_id')
+                        ->where('aa.acta_id',$acta)->whereIn('aa.id',$composicion->get('alumnos')->pluck('registro'))
+                        ->pluck('p.numero_documento','aa.id');
+                }
                 $alumnos=DB::table('v_alumnado_acta_local_60')->where('acta_id',$acta)->count();
-                return response()->view($editable ? 'actas.fechas' : 'actas.lectura93',compact('editable','clasesDocumento','funcionesDocentes','catalogosFicha','tiposPractica','buques','asignaciones','resumen','opcionesCentro','documentosEditables','admin','estados','equipo','clases','titulos','ruta','ficha','opciones','filas','sello','cabecera','fuentes','instructores','alumnos','elementos','tiposUso','usos','tieneInicio','composicion','grupos','docencia','catalogo','matriculas','gestionaAlumnos','bajas','lugares','docentes'))
+                $elementosConFecha=[
+                    'acta_practica'=>$composicion->get('practicas',collect())->pluck('nombre','registro'),
+                    'actividad_teorica'=>$composicion->get('teoria',collect())->pluck('nombre','registro'),
+                    'alumno_acta'=>$composicion->get('alumnos',collect())->pluck('nombre','registro'),
+                    'acta_practica_buque'=>$asignaciones->pluck('nombre_buque','id'),
+                ];
+                $fechasActividad=collect();
+                foreach ($elementosConFecha as $entidad=>$nombres) {
+                    if ($nombres->isEmpty()) continue;
+                    $fechadas=DB::table('fechas as f')->join('tipos as t','t.id','=','f.tipo_fecha_id')
+                        ->where('f.entidad_type',$entidad)->whereIn('f.entidad_id',$nombres->keys())->where('f.activo',1)->whereNull('f.deleted_at')
+                        ->whereNotExists(fn($q)=>$q->selectRaw('1')->from('fechas as r')->whereColumn('r.rectificada_id','f.id')->where('r.activo',1)->whereNull('r.deleted_at'))
+                        ->orderBy('f.id')->get(['f.id','f.entidad_id as registro','f.entidad_type as entidad','f.anio','f.mes','f.dia','f.hora','f.minuto','t.nombre as tipo']);
+                    foreach ($fechadas as $fechaElemento) {
+                        $fechaElemento->nombre=$nombres->get($fechaElemento->registro);
+                        $fechasActividad->push($fechaElemento);
+                    }
+                }
+                $centrosTeoria=DB::table('centros_actividad_teorica')->whereIn('actividad_id',$composicion->get('teoria',collect())->pluck('registro'))->pluck('centro_acta_id','actividad_id');
+                $fichasActividad=DB::table('v_datos_actividad_ficha')->where('acta_id',$acta)->get()->keyBy(fn($a)=>$a->grupo.'-'.$a->registro);
+                $horarios=DB::table('horarios_ficha_acta')->where('acta_id',$acta)->orderBy('dia')->orderBy('inicio')->orderBy('id')->get()
+                    ->filter(fn($h)=>!in_array($h->grupo,['practicas','teoria'],true) || $composicion->get($h->grupo,collect())->contains('registro',$h->registro));
+                return response()->view($editable ? 'actas.fechas' : 'actas.lectura93',compact('editable','fechasActividad','centrosTeoria','fichasActividad','horarios','sesionesCentro','documentosAlumnos','clasesDocumento','funcionesDocentes','catalogosFicha','tiposPractica','buques','asignaciones','resumen','opcionesCentro','documentosEditables','admin','estados','equipo','clases','titulos','ruta','ficha','opciones','filas','sello','cabecera','fuentes','instructores','alumnos','elementos','tiposUso','usos','tieneInicio','composicion','grupos','docencia','catalogo','matriculas','gestionaAlumnos','bajas','lugares','docentes'))
                     ->header('Cache-Control','private, no-store');
             }
             $accion=$request->input('accion');
@@ -219,6 +248,24 @@ final class FechasActaController extends Controller
                 $this->auditar($actor,$acta,$empresa,$cabecera->codigo,'documento_acta',$d['operacion'].' · documento '.$d['documento_id']);
                 return redirect()->route('actas.fechas',$ruta)->with('estado','Ficha documental actualizada.');
             }
+            if ($accion==='asignacion_centro') {
+                $d=$request->validate(['sello'=>'required|string','centro_origen'=>'required|integer','centro_destino'=>'required|integer','actividad'=>'required|string',
+                    'docentes'=>'sometimes|array','docentes.*'=>'integer|distinct']);
+                abort_unless(hash_equals($sello,$d['sello']),409,'La ficha ha cambiado. Ábrela de nuevo.');
+                $sesion=$sesionesCentro->where('centro',$d['centro_origen'])->firstWhere('clave',$d['actividad']);
+                abort_unless($sesion && $composicion->get('centros',collect())->contains('registro',$d['centro_destino']),422);
+                if ((int)$d['centro_destino']!==(int)$sesion->centro) {
+                    if ($sesion->grupo==='teoria') {
+                        DB::table('centros_actividad_teorica')->updateOrInsert(['actividad_id'=>$sesion->id],['centro_acta_id'=>$d['centro_destino']]);
+                    } else {
+                        DB::table('actas_practicas')->where('acta_id',$acta)->where('id',$sesion->id)
+                            ->update(['centro_acta_id'=>$d['centro_destino'],'lugar_practica_id'=>null]);
+                    }
+                }
+                \App\Services\DocenciaCentroActa::actualizar(collect([$sesion]),[$sesion->clave=>['ids'=>$d['docentes'] ?? []]],$docencia,$docentes,(string)$cabecera->codigo);
+                $this->auditar($actor,$acta,$empresa,$cabecera->codigo,'asignacion_centro',$sesion->clave.' · centro '.$d['centro_destino']);
+                return redirect()->to(route('actas.fechas',$ruta).'#grupo-centros')->with('estado','Asignación guardada.');
+            }
             if ($request->input('accion')==='composicion') {
                 $d=$request->validate(['sello'=>'required|string','grupo'=>'required|in:centros,practicas,teoria','registro'=>'nullable|integer|min:1',
                     'operacion'=>'required|in:alta,editar,incorporar,retirar,baja','requisito'=>'nullable|integer','nombre'=>'nullable|string|max:255',
@@ -272,12 +319,18 @@ final class FechasActaController extends Controller
                         $sesion=DB::table($tabla)->insertGetId(['acta_id'=>$acta,'nombre'=>$v['nombre'],'contexto_condiciones'=>($v['condiciones'] ?? null),'referencia_condiciones'=>($v['fuente'] ?? null)]);
                     }
                 } elseif ($op==='baja') {
+                    if ($grupo==='centros' && $sesionesCentro->contains('centro',$fila->registro)) throw ValidationException::withMessages(['registro'=>'Reasigna sus actividades antes de retirar este centro.']);
                     if ($grupo==='centros' && DB::table('actas_practicas')->where('acta_id',$acta)->where('centro_acta_id',$fila->registro)->where('activo',1)->whereNull('deleted_at')->select('id')->exists())
                         throw ValidationException::withMessages(['registro'=>'Cambia el lugar de las prácticas vinculadas antes de retirar este centro.']);
                     abort_if($grupo==='practicas' && $asignaciones->contains('acta_practica_id',$fila->registro),409,'Esta práctica tiene buques asignados.');
                     abort_unless($bajas->contains($grupo.'-'.$fila->registro),409,'Este registro ya tiene actividad vinculada.');
                     DB::table($tabla)->where('id',$fila->registro)->where('acta_id',$acta)->update(['activo'=>0,'deleted_at'=>now('UTC')]);
                 } elseif ($op==='editar') {
+                    if ($grupo==='centros' && $request->has('docencias')) {
+                        $asignacion=$request->validate(['docencias'=>'array','docencias.*'=>'array:presente,ids','docencias.*.presente'=>'required|in:1',
+                            'docencias.*.ids'=>'sometimes|array','docencias.*.ids.*'=>'integer|min:1']);
+                        \App\Services\DocenciaCentroActa::actualizar($sesionesCentro->where('centro',$fila->registro),$asignacion['docencias'],$docencia,$docentes,(string)$cabecera->codigo);
+                    }
                     $v=$grupo==='centros' ? ['contexto_participacion'=>$request->validate(['texto'=>'required|string|max:6000'])['texto']]
                         : ['nombre'=>$request->validate(['nombre'=>'required|string|max:255'])['nombre'],'descripcion'=>$d['texto'] ?? null];
                     if ($grupo==='practicas' && isset($d['cambiar_lugar'])) {
@@ -306,6 +359,14 @@ final class FechasActaController extends Controller
                         if ($practica) $v['fundamento_registro']='Selección de alumnado de la práctica';
                         $v[$practica?'acta_practica_id':'actividad_teorica_id']=$fila->registro;
                         DB::table($practica?'alumnos_acta_practicas':'alumnos_acta_actividades_teoricas')->insert($v);
+                    }
+                }
+                if ($grupo==='teoria' && in_array($op,['alta','editar'],true) && $request->has('centro_teoria')) {
+                    $centro=$request->validate(['centro_teoria'=>'nullable|integer'])['centro_teoria'];
+                    if ($centro===null) DB::table('centros_actividad_teorica')->where('actividad_id',$sesion)->delete();
+                    else {
+                        abort_unless($composicion->get('centros',collect())->contains('registro',$centro),422);
+                        DB::table('centros_actividad_teorica')->updateOrInsert(['actividad_id'=>$sesion],['centro_acta_id'=>$centro]);
                     }
                 }
                 if ($sesion && in_array($op,['alta','editar'],true) && $grupo!=='centros' && isset($d['docente'])
@@ -391,7 +452,7 @@ final class FechasActaController extends Controller
             }
             $d=$request->validate(['sello'=>'required|string|size:64','fecha'=>'required|date_format:Y-m-d|after_or_equal:0001-01-01',
                 'descripcion_fecha'=>'nullable|string|max:6000','origen_oficial'=>'nullable|in:0,1','referencia_origen'=>'nullable|required_if:origen_oficial,1|string|max:1000',
-                'tipo_referencia_id'=>'nullable|integer|prohibited_unless:origen_oficial,1','tipo'=>'required|integer','antecedente'=>'nullable|integer']);
+                'tipo_referencia_id'=>'exclude_unless:origen_oficial,1|nullable|integer','tipo'=>'required|integer','antecedente'=>'nullable|integer']);
             abort_unless(hash_equals($sello,$d['sello']),409,'Las fechas han cambiado. Vuelve a abrir la ficha.');
             $anterior=isset($d['antecedente']) ? $filas->firstWhere('id',$d['antecedente']) : null;
             if (!$opciones->contains('id',$d['tipo']) || (isset($d['antecedente']) &&

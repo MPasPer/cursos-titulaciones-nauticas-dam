@@ -31,22 +31,45 @@ $retorno=['empresa'=>$empresa]+request()->only('vista','buscar','page');
 </tbody></table></div>{{ $lista->links() }}</section>
 <script defer src="{{ asset('js/directorio-69.js') }}"></script>
 @else
-<h1>{{ $nombre }}</h1><section class="tarjeta"><h2>Resumen docente</h2>
-<p class="dato70">{{ !$docente ? 'Pendiente de alta docente' : ($docente->activo ? 'Instructor en activo' : 'Instructor retirado') }}</p>
-@if($docente)<dl><dt>Código de instructor</dt><dd>{{ $docente->codigo_instructor ?: 'Pendiente' }}</dd>
-<dt>Observaciones docentes</dt><dd style="white-space:pre-wrap">{{ $docente->observaciones_docentes ?: 'Sin observaciones' }}</dd></dl>@endif
-@if(!empty($ficha->numero_documento))<p><strong>Documento de identidad</strong> · {{ $ficha->numero_documento }}</p>@endif
-<a href="{{ route('personas.ficha',[$empresa,$ficha->id]) }}">Datos personales y contactos</a>
-@if($docente?->activo) · <a href="{{ route('archivo.indice',[$empresa,'instructor',$ficha->persona_id]) }}">Documentos del instructor</a> · <a href="{{ route('personas.ficha',[$empresa,$ficha->id]) }}#titulaciones">Titulaciones obtenidas</a>@endif</section>
+@php
+$docencia=$retorno+['persona'=>$ficha->persona_id];
+$persona=$retorno+['id'=>$ficha->id,'origen'=>'instructor'];
+$editorTitulo=$retorno+['id'=>$ficha->id];
+@endphp
+<h1>{{ $nombre }}</h1>
 @if(session('estado'))<p role="status">{{ session('estado') }}</p>@endif
 @if($errors->any())<div role="alert" class="error">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
-<details class="tarjeta" @if(!$docente || $errors->any()) open @endif><summary>{{ !$docente ? 'Alta docente' : ($docente->activo ? '+ Modificar datos docentes' : 'Reactivar instructor') }}</summary>
-<form method="post">@csrf<input type="hidden" name="revision" value="{{ old('revision',$revision) }}">
+@if($editar || !$docente)
+<p><a href="{{ route('personas.ficha',$persona) }}">Datos personales y contactos</a></p>
+@if($docente)<a href="{{ route('docencia.ficha',$docencia) }}">← Volver a la ficha de Instructor</a>@endif
+<section class="tarjeta"><h2>{{ !$docente ? 'Alta docente' : ($docente->activo ? 'Datos docentes' : 'Reactivar instructor') }}</h2>
+<form data-acciones-persona method="post" action="{{ route('docencia.ficha',$docencia+['editar'=>'docencia']) }}">@csrf
+<input type="hidden" name="revision" value="{{ old('revision',$revision) }}">
 <label>Código de instructor <span data-marca-requerida>*</span><input required name="codigo_instructor" maxlength="100" value="{{ old('codigo_instructor',$docente->codigo_instructor ?? '') }}"></label>
 <label>Observaciones docentes<textarea rows="5" maxlength="4000" name="observaciones_docentes">{{ old('observaciones_docentes',$docente->observaciones_docentes ?? '') }}</textarea></label>
-<button name="accion" value="guardar">{{ !$docente ? 'Dar de alta como instructor' : ($docente->activo ? 'Guardar cambios' : 'Guardar reactivación') }}</button></form></details>
+<div class="botonera94"><button id="guardar-persona" data-icono="guardar" type="submit" name="accion" value="guardar">{{ !$docente ? 'Dar de alta como instructor' : ($docente->activo ? 'Guardar cambios' : 'Guardar reactivación') }}</button>
+<button type="button" id="cancelar-persona" data-icono="cancelar" disabled>Cancelar cambios</button></div></form></section>
+@else
+<p><a href="{{ route('personas.ficha',$persona) }}">Datos personales y contactos</a></p>
+<section class="tarjeta"><h2>Datos docentes
+<a data-icono="editar" href="{{ route('docencia.ficha',$docencia+['editar'=>'docencia']) }}">{{ $docente->activo ? 'Modificar datos docentes' : 'Reactivar instructor' }}</a></h2>
+<p>{{ $docente->activo ? 'Instructor en activo' : 'Instructor retirado' }}</p>
+<dl><dt>Código de instructor</dt><dd>{{ $docente->codigo_instructor ?: 'Pendiente' }}</dd>
+<dt>Observaciones docentes</dt><dd style="white-space:pre-wrap">{{ $docente->observaciones_docentes ?: 'Sin observaciones' }}</dd></dl>
+@if(!empty($ficha->numero_documento))<p><strong>Documento de identidad</strong> · {{ $ficha->numero_documento }}</p>@endif</section>
+@if($docente->activo)
+<section class="tarjeta"><h2>Titulaciones obtenidas
+<a data-icono="editar" href="{{ route('instructores.titulaciones',$editorTitulo) }}">Modificar titulaciones del Instructor</a></h2>
+@forelse($titulos as $titulo)<p><strong>{{ $titulo->nombre }}</strong> · {{ $titulo->metodo }} · {{ $titulo->referencia }}
+<a data-icono="editar" href="{{ route('instructores.titulaciones',$editorTitulo+['evidencia'=>$titulo->id]) }}">Modificar titulación · {{ $titulo->nombre }}</a>
+@if($titulo->contenido_id)<a href="{{ route('personas.adjunto',[$empresa,$ficha->id,$titulo->id]) }}">Descargar evidencia</a>@endif</p>
+@empty<p>Sin titulaciones acreditadas en la ficha de Instructor de esta empresa.</p>@endforelse
+<a data-icono="alta" href="{{ route('instructores.titulaciones',$editorTitulo+['nueva'=>1]) }}">Añadir titulación</a></section>
+<section class="tarjeta"><h2>Documentación</h2><a href="{{ route('archivo.indice',[$empresa,'instructor',$ficha->persona_id]) }}">Documentos del instructor</a></section>
+@endif
 @if($docente?->activo)<details class="tarjeta"><summary>Retirar de docencia</summary><p>La ficha personal y los datos docentes se conservan. Una asignación vigente a un Acta impide la retirada.</p>
 @if($asignado)<p role="status">Tiene una asignación vigente a un Acta. Revisa esa asignación antes de retirarlo.</p>
 @else<form method="post">@csrf<input type="hidden" name="revision" value="{{ $revision }}"><button name="accion" value="retirar">Confirmar retirada</button></form>@endif</details>@endif
+@endif
 @endisset
 @endsection

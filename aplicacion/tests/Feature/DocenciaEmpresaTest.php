@@ -20,7 +20,9 @@ final class DocenciaEmpresaTest extends TestCase
             'solicitudes_persona_local_53'=>'id INTEGER,persona_id INTEGER,empresa_id INTEGER',
             'instructores'=>'id INTEGER PRIMARY KEY,codigo_instructor UNIQUE,observaciones_docentes,activo,deleted_at',
             'actas_instructores'=>'instructor_id INTEGER,activo INTEGER,deleted_at',
-            'tipos'=>'id INTEGER PRIMARY KEY,codigo,activo,deleted_at',
+            'titulos'=>'id INTEGER PRIMARY KEY,nombre',
+            'evidencias_persona_local_70'=>'id INTEGER PRIMARY KEY,empresa_id INTEGER,persona_id INTEGER,instructor_id INTEGER,titulo_id INTEGER,metodo_id INTEGER,referencia,contenido_id INTEGER',
+            'tipos'=>'id INTEGER PRIMARY KEY,codigo,nombre,activo,deleted_at',
             'auditorias'=>'actor_id,referencia_actor,accion_auditoria_id,origen_auditoria_id,resultado_auditoria_id,referencia_elemento,contexto_actuacion,referencia_origen,referencia_fuente,referencia_correlacion,referencia_condiciones,fundamento_registro,created_at',
         ] as $tabla=>$campos) DB::statement("CREATE TABLE $tabla ($campos)");
         DB::statement("INSERT INTO usuarios VALUES(1,'gestor')");
@@ -87,5 +89,20 @@ final class DocenciaEmpresaTest extends TestCase
         $this->post(self::URL.'/7',['accion'=>'guardar','codigo_instructor'=>'OCUPADO','revision'=>$revision])->assertSessionHasErrors('codigo_instructor');
         $this->assertDatabaseMissing('instructores',['id'=>7]);
         $this->assertDatabaseCount('auditorias',0);
+    }
+
+    public function test_ficha_separa_datos_docentes_y_titulaciones_de_la_empresa(): void
+    {
+        DB::statement("INSERT INTO instructores VALUES(7,'DOC-7','Motor',1,NULL)");
+        DB::statement("INSERT INTO titulos VALUES(3,'Capitán de yate')");
+        DB::statement("INSERT INTO evidencias_persona_local_70 VALUES(1,1,7,7,3,NULL,'Documento visible',NULL),(2,2,7,7,3,NULL,'Otra empresa',NULL),(3,1,7,NULL,3,NULL,'Solo alumno',NULL)");
+        $url=self::URL.'/7';
+        $this->withSession(['acceso.usuario'=>1])->get($url)->assertOk()
+            ->assertSeeInOrder(['Datos personales y contactos','Datos docentes','Titulaciones obtenidas'])
+            ->assertSee('Documento visible')->assertDontSee('Otra empresa')->assertDontSee('Solo alumno')
+            ->assertDontSee('name="codigo_instructor"',false);
+        $this->get($url.'?editar=docencia')->assertOk()->assertSee('name="codigo_instructor"',false)
+            ->assertSee('name="observaciones_docentes"',false)->assertSee('id="cancelar-persona"',false)
+            ->assertDontSee('name="titulo_id"',false)->assertDontSee('name="primer_apellido"',false);
     }
 }

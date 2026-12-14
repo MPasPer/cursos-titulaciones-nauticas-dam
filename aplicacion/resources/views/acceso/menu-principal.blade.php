@@ -4,9 +4,10 @@
 <a href="{{ route('acceso.panel') }}#principal">Inicio</a>
 @if(in_array('personas',$visibles,true))
 <details><summary>Personas</summary><div class="submenu">
-@foreach(['personas'=>'Personas','contactos'=>'Personas de contacto','alumnos'=>'Alumnos','instructores'=>'Instructores'] as $clave=>$etiqueta)
-<a href="{{ $clave==='instructores' ? route('docencia.ficha',[$empresa]) : route('personas.indice',['empresa'=>$empresa,'seccion'=>$clave]) }}">{{ $etiqueta }}</a>
-@endforeach
+<a href="{{ route('personas.indice',['empresa'=>$empresa,'seccion'=>'personas']) }}">Personas</a>
+<a href="{{ route('personas.nueva',['empresa'=>$empresa,'modo'=>'consulta']) }}">Nueva consulta de información</a>
+<a href="{{ route('personas.indice',['empresa'=>$empresa,'seccion'=>'alumnos']) }}">Alumnos</a>
+<a href="{{ route('docencia.ficha',[$empresa]) }}">Instructores</a>
 <details><summary>Consultas</summary><div class="submenu">
 <a href="{{ route('personas.indice',['empresa'=>$empresa,'seccion'=>'consultas']) }}">Todas las consultas</a>
 <a href="{{ route('personas.indice',['empresa'=>$empresa,'seccion'=>'consultas','estado'=>'pendiente']) }}">Peticiones pendientes</a>

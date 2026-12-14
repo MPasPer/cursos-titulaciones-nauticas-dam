@@ -217,3 +217,11 @@ El [mapa de anexos](../Mapa-de-Anexos.md) da acceso a los documentos de dominio,
 - Pastora Pereila, Miguel Ángel (4 de noviembre de 2026). *Avance y planificación del proyecto FAVM*. Fuente de las estimaciones históricas de dedicación y gastos del capítulo 3. La planificación por fases se consulta en el [diagrama de Gantt](imagenes/gantt.pdf).
 - Pastora Pereila, Miguel Ángel. Modelo del proyecto en Visual Paradigm y documentación de análisis y diseño. El mapa reúne los procesos, casos de uso y fichas que sustentan el recorrido académico. [Mapa de anexos](../Mapa-de-Anexos.md) y [publicación de los diagramas](../../07-diseno/visual-paradigm/publicacion/index.html).
 - Pastora Pereila, Miguel Ángel. *Formación náutica deportiva*. Código fuente y documentación de la aplicación web. El registro de evidencias recoge las comprobaciones de la versión local. [Repositorio del proyecto](https://github.com/MPasPer/cursos-titulaciones-nauticas-dam) y [estado de evidencias](../Estado-de-Evidencias-Entrega.md).
+
+## Actualización de la ficha del Acta y de las pruebas
+
+**Consulta del curso.** En Buscar Actas se muestran inicialmente las abiertas. El Gestor puede buscar en todos los campos del directorio o elegir uno. Al abrir CY-DIC-2026-MLG puede consultar el centro asignado a cada actividad, sus instructores y el alumnado. El documento identificativo facilita la búsqueda del alumno.
+
+**Calendario del Acta.** Debajo de Normativas aparece el calendario del curso abierto. En el sobremesa se ha comprobado la apertura de la ficha, las asignaciones de Centros y la visualización de Normativas y del calendario. El calendario académico de diciembre del capítulo 6 ilustra la planificación conjunta de varios cursos.
+
+**Pruebas automatizadas.** La entrega reúne 178 métodos de prueba de PHPUnit. A los 168 anteriores se incorporan nueve sobre personas, docencia, búsqueda y asignaciones, y uno que abre la ficha con y sin normativas vinculadas y comprueba que después aparece el calendario. La ejecución de las 168 pruebas en el portátil corresponde a la versión anterior.

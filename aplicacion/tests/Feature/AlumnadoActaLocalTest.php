@@ -16,7 +16,7 @@ final class AlumnadoActaLocalTest extends TestCase
             'session.driver'=>'array','cache.default'=>'array']);
         DB::purge('sqlite');
         foreach ([
-            'personas'=>'id INTEGER PRIMARY KEY',
+            'personas'=>'id INTEGER PRIMARY KEY,numero_documento TEXT',
             'datos_previos_alumno_local_62'=>'persona_id INTEGER PRIMARY KEY,codigo_alumno,observaciones_academicas',
             'actas'=>'id INTEGER PRIMARY KEY',
             'v_actas_alumnado_local_61'=>'usuario_id INTEGER,empresa,acta_id INTEGER,nombre,referencia,ejercicio_referencia,estado',
@@ -29,7 +29,7 @@ final class AlumnadoActaLocalTest extends TestCase
         ] as $tabla=>$campos) DB::statement("CREATE TABLE $tabla ($campos)");
         DB::statement("CREATE VIEW v_alumnado_acta_local_60 AS SELECT aa.acta_id,p.id,p.nombre FROM alumnos_acta aa JOIN v_personas_alumnado_local_61 p ON p.id=aa.alumno_id WHERE aa.activo=1");
         DB::statement("INSERT INTO actas VALUES(5)");
-        DB::statement("INSERT INTO personas VALUES(3),(9)");
+        DB::statement("INSERT INTO personas VALUES(3,'DOC-ENSAYO'),(9,'DOC-AJENO')");
         DB::statement("INSERT INTO usuarios VALUES(2,'gestor')");
         DB::statement("INSERT INTO v_actas_alumnado_local_61 VALUES(2,'prueba_ambito_a',5,'Ensayo','R-25',2025,'Borrador')");
         DB::statement("INSERT INTO v_personas_alumnado_local_61 VALUES('prueba_ambito_a',3,'Alumna del ensayo'),('prueba_ambito_b',9,'Otra persona')");
@@ -38,6 +38,13 @@ final class AlumnadoActaLocalTest extends TestCase
             $grupo=DB::table('tipos')->where('codigo',$prefijo)->value('id') ?? DB::table('tipos')->insertGetId(['codigo'=>$prefijo]);
             DB::table('tipos')->insert(['codigo'=>$codigo,'padre_id'=>$grupo]);
         }
+    }
+
+    public function test_documento_visible_en_el_selector_y_en_la_participacion(): void
+    {
+        $this->withSession(['acceso.usuario'=>2])->get(self::URL)->assertOk()->assertSeeText('Alumna del ensayo · DOC-ENSAYO')->assertDontSee('DOC-AJENO');
+        $this->post(self::URL,['accion'=>'incorporar','persona'=>3,'sello'=>$this->sello()])->assertRedirect();
+        $this->get(self::URL)->assertOk()->assertSeeText('Alumna del ensayo · DOC-ENSAYO')->assertSee('buscar-incorporados');
     }
 
     private function sello(): string

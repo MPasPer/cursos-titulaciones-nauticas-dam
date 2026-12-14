@@ -409,7 +409,9 @@ SQL);
     public function test_resumen_antes_de_identificacion_y_docencia_en_su_directorio(): void
     {
         $this->archivoPersona();
-        $this->get(self::A.'/1')->assertOk()->assertSeeInOrder(['Resumen','+ Modificar identificación','+ Modificar notificaciones'])
+        $this->get(self::A.'/1')->assertOk()->assertSeeInOrder(['Resumen','Modificar identificación','Modificar notificaciones'])
+            ->assertSee('id="guardar-persona" form="ficha-persona"',false)
+            ->assertSee('id="cancelar-persona" data-icono="cancelar"',false)
             ->assertDontSee('Dar de alta como instructor')->assertSee('Documentos de la Persona');
     }
 
@@ -475,7 +477,7 @@ SQL);
         $this->get(self::A.'/2')->assertOk()->assertSee('Fechas de vela')->assertSee('Prácticas nocturnas');
         $this->post(self::A.'/1',$this->completa()+['revision'=>1])->assertSessionHasNoErrors();
         $this->get(self::A.'/1')->assertOk()->assertSee('Prácticas nocturnas');
-        $this->get(self::A.'/1?modo=consulta')->assertOk()->assertSee('Abrir Persona')->assertDontSee('+ Modificar identificación');
+        $this->get(self::A.'/1?modo=consulta')->assertOk()->assertSee('Abrir Persona')->assertDontSee('Modificar identificación');
         $this->post(self::A.'/2',$this->completa()+['revision'=>1])->assertConflict();
         $this->assertDatabaseCount('personas',1);
     }
@@ -576,5 +578,49 @@ SQL);
         $this->get(self::A.'/1?origen=alumno')->assertOk()->assertDontSee('name="codigo_alumno"',false);
         $this->get(self::A.'/1?origen=alumno&editar=academico')->assertOk()
             ->assertSee('name="codigo_alumno"',false)->assertSee('name="observaciones_academicas"',false);
+    }
+    public function test_editores_de_alumno_separan_los_campos_y_la_empresa(): void
+    {
+        $this->withSession(['acceso.usuario'=>7])->post(self::A,$this->completa())->assertSessionHasNoErrors();
+        DB::table('alumnos')->insert(['id'=>1,'codigo_alumno'=>'AL-01']);
+        $url=self::A.'/1/alumno';
+        $this->get($url.'?editar=academico')->assertOk()->assertSee('name="codigo_alumno"',false)
+            ->assertDontSee('name="primer_apellido"',false)->assertDontSee('name="titulo_id"',false);
+        $academicos=['revision'=>1,'codigo_alumno'=>'AL-02','observaciones_academicas'=>'Turno de tarde'];
+        $this->post($url.'/academico',$academicos)->assertSessionHasNoErrors()->assertRedirect($url);
+        $this->post($url.'/academico',$academicos)->assertConflict();
+        $evidencia=['empresa_id'=>1,'persona_id'=>1,'alumno_id'=>1,'titulo_id'=>3,'referencia'=>'Anterior','token'=>(string)Str::uuid()];
+        $id=DB::table('evidencias_persona_local_70')->insertGetId($evidencia);
+        $ajeno=DB::table('evidencias_persona_local_70')->insertGetId(array_replace($evidencia,['empresa_id'=>2]));
+        $this->get($url.'?editar=titulaciones')->assertOk()->assertSee('Anterior');
+        $this->get($url.'?editar=titulaciones&evidencia='.$id)->assertOk()->assertSee('name="referencia"',false)
+            ->assertDontSee('name="codigo_alumno"',false)->assertDontSee('name="primer_apellido"',false);
+        $datos=['revision'=>2,'titulo_id'=>3,'metodo_id'=>DB::table('tipos')->where('codigo','7125000001')->value('id'),'referencia'=>'Corregida'];
+        $this->post($url.'/titulaciones/'.$ajeno,$datos)->assertNotFound();
+        $this->post($url.'/titulaciones/'.$id,$datos+['codigo_alumno'=>'OTRO'])->assertSessionHasNoErrors()->assertRedirect($url);
+        $this->assertDatabaseHas('evidencias_persona_local_70',['id'=>$id,'referencia'=>'Corregida']);
+        $this->assertDatabaseHas('alumnos',['id'=>1,'codigo_alumno'=>'AL-02']);
+    }
+
+
+    public function test_titulaciones_del_instructor_desde_persona(): void
+    {
+        $this->withSession(['acceso.usuario'=>7])->post(self::A,$this->completa())->assertSessionHasNoErrors();
+        DB::table('instructores')->insert(['id'=>1,'codigo_instructor'=>'INS-01']);
+        $this->get(self::A.'/1')->assertOk()->assertSee('Abrir ficha de Instructor');
+        $url=self::A.'/1/instructor/titulaciones';
+        $vuelta='/empresas/prueba_ambito_a/docencia/1';
+        $this->get($url.'?nueva=1')->assertOk()->assertSee('name="titulo_id"',false)->assertDontSee('name="codigo_instructor"',false);
+        $datos=['titulo_id'=>3,'metodo_id'=>DB::table('tipos')->where('codigo','7125000001')->value('id'),'referencia'=>'Inicial'];
+        $this->post(self::A.'/1/evidencias',$datos+['origen'=>'instructor','token'=>(string)Str::uuid()])->assertRedirect($vuelta);
+        $id=DB::table('evidencias_persona_local_70')->where('instructor_id',1)->value('id');
+        $this->get($url)->assertOk()->assertSee('Inicial');
+        $this->get($url.'?evidencia='.$id)->assertOk()->assertSee('Inicial')->assertDontSee('name="codigo_alumno"',false);
+        $datos['referencia']='Referencia corregida';
+        $this->post($url.'/'.$id,$datos+['revision'=>1])->assertRedirect($vuelta);
+        $this->assertDatabaseHas('evidencias_persona_local_70',['id'=>$id,'referencia'=>'Referencia corregida']);
+        $this->post($url.'/'.$id,$datos+['revision'=>1])->assertConflict();
+        DB::table('evidencias_persona_local_70')->where('id',$id)->update(['instructor_id'=>null]);
+        $this->post($url.'/'.$id,$datos+['revision'=>2])->assertNotFound();
     }
 }

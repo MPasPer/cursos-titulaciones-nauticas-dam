@@ -110,10 +110,12 @@ final class PersonasLocalController extends Controller
     public function alumno(Request $request,string $empresa,int $id)
     {
         $ctx=$this->contexto($request,$empresa);
-        $ficha=$this->fichas($empresa)->join('alumnos as a','a.id','=','f.persona_id')
-            ->where('f.id',$id)->where('a.activo',1)->whereNull('a.deleted_at')
-            ->addSelect('a.codigo_alumno','a.observaciones_academicas')->first();
-        abort_unless($ficha,404);
+        $ficha=$this->fichaAlumno($empresa,$id);
+        $editar=$request->query('editar');
+        if ($editar !== null) {
+            abort_unless(in_array($editar,['academico','titulaciones'],true),404);
+            return $this->editorAcademico($request,$ctx,$ficha,$editar,false);
+        }
         $actas=DB::table('v_actas_alumnado_local_61 as a')->join('alumnos_acta as p','p.acta_id','=','a.acta_id')
             ->where('a.usuario_id',$ctx['usuario'])->where('a.empresa',$empresa)->where('p.alumno_id',$ficha->persona_id)
             ->whereNull('p.deleted_at')->orderByDesc('a.ejercicio_referencia')->orderBy('a.referencia')->orderByDesc('p.id')
@@ -123,6 +125,100 @@ final class PersonasLocalController extends Controller
             ->where('e.alumno_id',$ficha->persona_id)->where('e.persona_id',$ficha->persona_id)
             ->orderBy('t.nombre')->orderByDesc('e.id')->get(['t.nombre','t.abreviatura','m.nombre as metodo','e.referencia','e.contenido_id','e.id']);
         return response()->view('personas.alumno',$ctx+compact('ficha','actas','titulos'))->header('Cache-Control','private, no-store');
+    }
+
+    public function titulacionesInstructor(Request $request,string $empresa,int $id)
+    {
+        $ctx=$this->contexto($request,$empresa);
+        $ficha=$this->fichaInstructor($empresa,$id);
+        return $this->editorAcademico($request,$ctx,$ficha,'titulaciones',true);
+    }
+
+    private function fichaInstructor(string $empresa,int $id)
+    {
+        $ficha=$this->fichas($empresa)->join('instructores as i','i.id','=','f.persona_id')
+            ->where('f.id',$id)->where('i.activo',1)->whereNull('i.deleted_at')->first();
+        abort_unless($ficha,404);
+        return $ficha;
+    }
+
+    private function editorAcademico(Request $request,array $ctx,$ficha,string $editar,bool $instructor)
+    {
+        if ($editar === 'titulaciones' && !$request->has('evidencia') && !$request->boolean('nueva')) {
+            $titulos=$this->titulacionesFicha($ctx,$ficha,$instructor)->join('titulos as t','t.id','=','evidencias_persona_local_70.titulo_id')
+                ->orderBy('t.nombre')->orderBy('evidencias_persona_local_70.id')->get(['evidencias_persona_local_70.id','evidencias_persona_local_70.referencia','t.nombre']);
+            return response()->view('personas.titulaciones-alumno',$ctx+compact('ficha','titulos','instructor'))->header('Cache-Control','private, no-store');
+        }
+        $prueba=null;
+        $opciones=$metodos=collect();
+        if ($editar === 'titulaciones') {
+            if ($request->has('evidencia')) {
+                $evidencia=$request->validate(['evidencia'=>'required|integer|min:1'])['evidencia'];
+                $prueba=$this->titulacionesFicha($ctx,$ficha,$instructor)->where('id',$evidencia)->first();
+                abort_unless($prueba,404);
+            }
+            $opciones=DB::table('titulos')->where('activo',1)->whereNull('deleted_at')->orderBy('nombre')->get(['id','nombre']);
+            $metodos=$this->tipos('712500')->get(['t.id','t.nombre']);
+        }
+        return response()->view('personas.editar-alumno',$ctx+compact('ficha','editar','prueba','opciones','metodos','instructor'))->header('Cache-Control','private, no-store');
+    }
+
+    private function fichaAlumno(string $empresa,int $id)
+    {
+        $ficha=$this->fichas($empresa)->join('alumnos as a','a.id','=','f.persona_id')
+            ->where('f.id',$id)->where('a.activo',1)->whereNull('a.deleted_at')
+            ->addSelect('a.codigo_alumno','a.observaciones_academicas')->first();
+        abort_unless($ficha,404);
+        return $ficha;
+    }
+
+    private function titulacionesFicha(array $ctx,$ficha,bool $instructor)
+    {
+        return DB::table('evidencias_persona_local_70')->where('empresa_id',$ctx['empresaId'])
+            ->where('persona_id',$ficha->persona_id)->where($instructor ? 'instructor_id' : 'alumno_id',$ficha->persona_id)->whereNotNull('titulo_id');
+    }
+
+    public function guardarFichaAcademica(Request $request,string $empresa,int $id,string $seccion,?int $evidencia=null)
+    {
+        $ctx=$this->contexto($request,$empresa);
+        $instructor=$request->routeIs('instructores.guardar');
+        $academico=$seccion === 'academico';
+        abort_if(($academico && $evidencia !== null) || (!$academico && $evidencia === null),404);
+        $reglas=$academico
+            ? ['codigo_alumno'=>'present|nullable|string|max:100','observaciones_academicas'=>'present|nullable|string|max:6000']
+            : ['titulo_id'=>'required|integer|min:1','metodo_id'=>'required|integer|min:1','referencia'=>'required|string|max:1500'];
+        $datos=$request->validate($reglas+['revision'=>'required|integer|min:1']);
+        DB::transaction(function () use ($ctx,$id,$academico,$evidencia,$datos,$instructor) {
+            $solicitud=DB::table('solicitudes_persona_local_53')->where('empresa_id',$ctx['empresaId'])->where('id',$id);
+            $actual=(clone $solicitud)->lockForUpdate()->first();
+            abort_unless($actual,404);
+            abort_unless(DB::table($instructor ? 'instructores' : 'alumnos')->where('id',$actual->persona_id)->where('activo',1)->whereNull('deleted_at')->lockForUpdate()->first(['id']),404);
+            $ficha=$instructor ? $this->fichaInstructor($ctx['empresa'],$id) : $this->fichaAlumno($ctx['empresa'],$id);
+            abort_unless((int)$actual->revision === (int)$datos['revision'],409,'La ficha ha cambiado. Vuelve a abrirla.');
+            $revision=$actual->revision+1;
+            unset($datos['revision']);
+            if ($academico) {
+                app(DatosPersonaLocal::class)->guardar($ficha->persona_id,$ctx['empresaId'],$datos);
+            } else {
+                $fila=$this->titulacionesFicha($ctx,$ficha,$instructor)->where('id',$evidencia);
+                abort_unless((clone $fila)->lockForUpdate()->first(),404);
+                if (!DB::table('titulos')->where('id',$datos['titulo_id'])->where('activo',1)->whereNull('deleted_at')->exists())
+                    throw ValidationException::withMessages(['titulo_id'=>'Selecciona un título vigente.']);
+                if (!$this->tipos('712500')->where('t.id',$datos['metodo_id'])->exists())
+                    throw ValidationException::withMessages(['metodo_id'=>'Selecciona una forma de acreditación vigente.']);
+                $fila->update($datos);
+            }
+            $solicitud->update(['revision'=>$revision]);
+            $this->auditar($ctx,$id,'0110000002',$revision,$academico ? 'datos_academicos' : ($instructor ? 'titulacion_instructor' : 'titulacion_alumno'));
+        },3);
+        if ($instructor) return $this->volverInstructor($request,$empresa,$id,'Titulación guardada.');
+        return redirect()->route('alumnos.ficha',[$empresa,$id]+$request->only('buscar','page','acta'))->with('estado','Cambios guardados.');
+    }
+
+    private function volverInstructor(Request $request,string $empresa,int $id,string $mensaje)
+    {
+        $persona=$this->fichas($empresa)->where('f.id',$id)->value('f.persona_id');
+        return redirect()->route('docencia.ficha',['empresa'=>$empresa,'persona'=>$persona]+$request->only('vista','buscar','page'))->with('estado',$mensaje);
     }
 
     private function tipos(string $padre)
@@ -200,7 +296,8 @@ final class PersonasLocalController extends Controller
             abort_unless($persona && $this->fichas($ctx['empresa'])->where('f.id',$id)->exists(),404);
             $alumno=DB::table('alumnos')->where('id',$persona)->where('activo',1)->whereNull('deleted_at')->exists();
             $docente=DB::table('instructores')->where('id',$persona)->where('activo',1)->whereNull('deleted_at')->exists();
-            abort_unless($alumno || $docente,403);
+            abort_unless($request->input('origen') === 'alumno' ? ($alumno && !empty($datos['titulo_id'])) : ($alumno || $docente),403);
+            if ($request->input('origen') === 'instructor') abort_unless($docente && !empty($datos['titulo_id']),403);
             $clave=['empresa_id'=>$ctx['empresaId'],'persona_id'=>$persona,'token'=>$datos['token']];
             if (DB::table('evidencias_persona_local_70')->where($clave)->exists()) return;
             if (isset($datos['titulo_id']) && !DB::table('titulos')->where('id',$datos['titulo_id'])->where('activo',1)->whereNull('deleted_at')->exists())
@@ -224,7 +321,8 @@ final class PersonasLocalController extends Controller
                 ->where('persona_id',$this->fichas($empresa)->where('f.id',$id)->value('f.persona_id'))->where('token',$datos['token'])->first();
             if ($fila && $fila->contenido_id) app(\App\Services\ArchivoDocumental::class)->conservarAnterior($fila);
         }
-        return redirect()->route('personas.ficha',[$empresa,$id])->with('estado','Evidencia guardada.');
+        if ($request->input('origen') === 'instructor') return $this->volverInstructor($request,$empresa,$id,'Titulación guardada.');
+        return redirect()->route($request->input('origen') === 'alumno' ? 'alumnos.ficha' : 'personas.ficha',[$empresa,$id]+$request->only('buscar','page','acta'))->with('estado','Evidencia guardada.');
     }
 
     public function adjunto(Request $request,string $empresa,int $id,int $evidencia)
@@ -531,7 +629,7 @@ final class PersonasLocalController extends Controller
             return redirect()->route('actas.alumnado.local',['empresa'=>$empresa,'acta'=>$ctx['acta']->acta_id,'persona'=>$persona])
                 ->with('estado','Ficha guardada. Confirma la incorporación al Acta.');
         }
-        return redirect()->route('personas.ficha',array_filter(['empresa'=>$empresa,'id'=>$destino,'acta'=>$ctx['acta']?->acta_id])+ $request->only('seccion','buscar','page','estado_lista','origen')+(!$completa && $request->query('modo')==='consulta' ? ['modo'=>'consulta'] : []))
+        return redirect()->route('personas.ficha',array_filter(['empresa'=>$empresa,'id'=>$destino,'acta'=>$ctx['acta']?->acta_id])+ $request->only('seccion','vista','buscar','page','estado_lista','origen')+(!$completa && $request->query('modo')==='consulta' ? ['modo'=>'consulta'] : []))
             ->with('estado','Ficha guardada.');
     }
 

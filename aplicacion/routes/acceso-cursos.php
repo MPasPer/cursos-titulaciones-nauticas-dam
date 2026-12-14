@@ -19,6 +19,11 @@ Route::prefix('/empresas/{empresa}/personas')
         Route::post('/{id}/evidencias','evidencia')->whereNumber('id')->block(30,10)->name('personas.evidencia');
         Route::get('/{id}/evidencias/{evidencia}','adjunto')->whereNumber('id')->whereNumber('evidencia')->name('personas.adjunto');
         Route::get('/{id}/alumno','alumno')->whereNumber('id')->name('alumnos.ficha');
+        Route::post('/{id}/alumno/{seccion}/{evidencia?}','guardarFichaAcademica')->whereNumber('id')->whereNumber('evidencia')
+            ->where('seccion','academico|titulaciones')->block(30,10)->name('alumnos.guardar');
+        Route::get('/{id}/instructor/titulaciones','titulacionesInstructor')->whereNumber('id')->name('instructores.titulaciones');
+        Route::post('/{id}/instructor/{seccion}/{evidencia}','guardarFichaAcademica')->whereNumber('id')->whereNumber('evidencia')
+            ->where('seccion','titulaciones')->block(30,10)->name('instructores.guardar');
         Route::get('/nueva', 'ficha')->name('personas.nueva');
         Route::get('/{id}', 'ficha')->whereNumber('id')->name('personas.ficha');
         Route::post('/{id}/consulta', 'seguimiento')->whereNumber('id')->block(30, 10)->name('personas.seguimiento');
@@ -62,6 +67,11 @@ Route::prefix('/empresas/{empresa}/documentos/{entidad}/{registro}')
 
 Route::prefix('/empresas/{empresa}/plantillas')->controller(\App\Http\Controllers\CatalogoPlantillasController::class)
     ->group(function () {
+        Route::post('/{id}/alumno/{seccion}/{evidencia?}','guardarFichaAcademica')->whereNumber('id')->whereNumber('evidencia')
+            ->where('seccion','academico|titulaciones')->block(30,10)->name('alumnos.guardar');
+        Route::get('/{id}/instructor/titulaciones','titulacionesInstructor')->whereNumber('id')->name('instructores.titulaciones');
+        Route::post('/{id}/instructor/{seccion}/{evidencia}','guardarFichaAcademica')->whereNumber('id')->whereNumber('evidencia')
+            ->where('seccion','titulaciones')->block(30,10)->name('instructores.guardar');
         Route::get('/nueva','ficha')->name('plantillas.nueva');
         Route::get('/{id}','ficha')->whereNumber('id')->name('plantillas.ficha');
         Route::post('/{id?}','guardar')->whereNumber('id')->middleware('throttle:15,1')->block(30,10)->name('plantillas.guardar');

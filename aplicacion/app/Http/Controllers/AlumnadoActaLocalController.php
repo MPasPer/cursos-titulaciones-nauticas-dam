@@ -34,7 +34,12 @@ final class AlumnadoActaLocalController extends Controller
             if ($request->isMethod('get')) {
                 $nombres = DB::table('v_alumnado_acta_local_60')->where('acta_id',$acta)->pluck('nombre','id');
                 $opciones = $personas->whereNotIn('id',$lista->pluck('alumno_id'))->orderBy('nombre')->orderBy('id')->get(['id','nombre']);
-                return response()->view('actas.alumnado-local',compact('ficha','lista','nombres','opciones','sello','ruta'))
+                $documentos=DB::table('personas')->whereIn('id',$lista->pluck('alumno_id')->merge($opciones->pluck('id')))
+                    ->pluck('numero_documento','id');
+                foreach ($opciones as $opcion) {
+                    if ($numero=$documentos->get($opcion->id)) $opcion->nombre.=' · '.$numero;
+                }
+                return response()->view('actas.alumnado-local',compact('ficha','lista','nombres','opciones','documentos','sello','ruta'))
                     ->header('Cache-Control','private, no-store');
             }
             $datos = $request->validate(['accion'=>'required|in:incorporar,editar,retirar','sello'=>'required|string|size:64',

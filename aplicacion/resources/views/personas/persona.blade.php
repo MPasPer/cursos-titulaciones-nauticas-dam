@@ -6,12 +6,19 @@
 .lectura-academica{margin:.75rem 0 1rem}
 .lectura-academica dt{font-size:.92em;margin-top:.85rem}
 .lectura-academica dd{margin:.2rem 0 0;font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere}
+#ficha-persona [data-contactos-guardados]{max-height:none;overflow:visible}
+#ficha-persona [data-contactos-guardados]>.dato70{display:flow-root}
+#ficha-persona .contacto-lectura{float:left;max-width:calc(100% - 3.5rem);overflow-wrap:anywhere;margin:.24rem .55rem .24rem 0}
+#ficha-persona .contacto-campos{clear:both;padding-top:.45rem}
+#ficha-persona .persona69>.tarjeta{min-width:0}
 </style>
 @php $origen = array_filter(['empresa'=>$empresa,'acta'=>$acta?->acta_id]); @endphp
-@if($acta || request('origen')==='docencia' || (request('origen')==='alumno' && $esAlumno))
+@if($acta || in_array(request('origen'),['docencia','instructor'],true) || (request('origen')==='alumno' && $esAlumno))
 <nav aria-label="Volver al origen">
     @if(request('origen')==='alumno' && $esAlumno)
         <a href="{{ route('alumnos.ficha',$origen+['id'=>$ficha->id]+request()->only('buscar','page')) }}">← Volver a la ficha de Alumno</a>
+    @elseif(request('origen')==='instructor' && $ficha?->persona_id)
+        <a href="{{ route('docencia.ficha',['empresa'=>$empresa,'persona'=>$ficha->persona_id]+request()->only('vista','buscar','page')) }}">← Volver a la ficha de Instructor</a>
     @elseif(request('origen')==='docencia')
         <a href="{{ route('docencia.ficha',['empresa'=>$empresa,'vista'=>'alta']) }}">← Volver a Instructores</a>
     @endif
@@ -25,7 +32,8 @@
 @foreach($destinos as $destino)<p>{{ $destino }}</p>@endforeach
 @foreach($direcciones as $direccion)<p>{{ $direccion }}</p>@endforeach
 @if($academico?->codigo_alumno)<p>Código de alumno · {{ $academico->codigo_alumno }}</p>@endif
-@if($docente)<p>Código de instructor · {{ $docente->codigo_instructor }}</p>@endif
+@if($docente)<p>Código de instructor · {{ $docente->codigo_instructor }}
+<a data-icono="editar" href="{{ route('docencia.ficha',['empresa'=>$empresa,'persona'=>$ficha->persona_id]+request()->only('vista','buscar','page')) }}">Abrir ficha de Instructor</a></p>@endif
 <button type="button" id="imprimir">Imprimir resumen guardado</button></section>
 <style media="print">nav,header form,#ficha-persona,#imprimir,.salto,[role=status]{display:none}</style>@endif
 @if($ficha?->persona_id)
@@ -42,13 +50,13 @@
 @if($errors->any())<div class="error" role="alert"><strong>Revisa los datos de la ficha</strong><ul>@foreach($errors->all() as $mensaje)<li>{{ $mensaje }}</li>@endforeach</ul></div>@endif
 @if(session('persona_equivalente'))<p><a href="{{ route('personas.ficha',$origen + ['id'=>session('persona_equivalente')]) }}">Abrir la ficha coincidente en esta empresa</a></p>@endif
 
-<form id="ficha-persona"   method="post" action="{{ route('personas.guardar', $origen + array_filter(['id'=>$ficha?->id])+request()->only('seccion','buscar','page','origen')) }}">@csrf
+<form data-acciones-persona id="ficha-persona"   method="post" action="{{ route('personas.guardar', $origen + array_filter(['id'=>$ficha?->id])+request()->only('seccion','vista','buscar','page','origen')) }}">@csrf
 @if(request()->filled('desde_alumnado'))<input type="hidden" name="desde_alumnado" value="{{ $acta->acta_id }}">@endif
 <input type="hidden" name="revision"  value="{{ old('revision',$ficha?->revision) }}"><input type="hidden" name="token_alta" @if(old('token_alta') && $errors->any()) data-pendiente-70 @endif value="{{ old('token_alta',(string) \Illuminate\Support\Str::uuid()) }}">
 <nav aria-label="Apartados de la Persona"><a href="#identidad">Identificación</a> · <a href="#telefono">Teléfonos</a> · <a href="#direccion">Direcciones</a> · <a href="#correo">Correos</a> · <a href="#fechas">Fechas</a> · <a href="#notificaciones">Notificaciones</a> · <a href="#academico">Datos académicos</a></nav>
 <div class="persona69"><section class="tarjeta" id="identidad"><h2>Identificación</h2>
 @if($ficha?->persona_id)<p class="dato70">{{ $documentos->firstWhere('id',$ficha->tipo_documento_id)->nombre ?? 'Documento' }} · {{ $ficha->numero_documento }} · {{ $sexos->firstWhere('id',$ficha->sexo_id)->nombre ?? '' }}</p>@endif
-<details @if(!$ficha?->persona_id || $errors->any()) open @endif><summary>+ Modificar identificación</summary>
+<details @if(!$ficha?->persona_id || $errors->any()) open @endif><summary data-icono="editar">Modificar identificación</summary>
 <p>Para guardar, indica el nombre, el primer apellido, el tipo y número de documento y el sexo registrado. Indica el segundo apellido o declara que no lo tiene.</p>
 @foreach(['nombre'=>'Nombre','primer_apellido'=>'Primer apellido','segundo_apellido'=>'Segundo apellido'] as $campo=>$etiqueta)
 <label>{{ $etiqueta }} @if($campo !== 'segundo_apellido') <span data-marca-requerida>*</span> @endif<input name="{{ $campo }}" maxlength="255" value="{{ old($campo,$ficha?->$campo) }}" @required($campo !== 'segundo_apellido')></label>
@@ -75,7 +83,7 @@
 <p class="dato70">{{ $texto }} · {{ ($destinos+['sin_opcionales'=>'No desea avisos opcionales'])[$perfilContacto[$modo] ?? ''] ?? 'Pendiente' }}</p>
 @endforeach
 <p>Canal · {{ $canales->firstWhere('id',$canal?->canal_id)->nombre ?? ($canal?->observaciones ?: 'Sin preferencia') }} · Prioridad · {{ $prioridades->firstWhere('id',$prioridad)->nombre ?? 'Sin preferencia' }}</p>@endif
-<details @if(!$ficha?->persona_id || $errors->any()) open @endif><summary>+ Modificar notificaciones</summary><p>Selecciona un destino para cada modalidad, o indica que la persona no desea avisos opcionales.</p>
+<details @if(!$ficha?->persona_id || $errors->any()) open @endif><summary data-icono="editar">Modificar notificaciones</summary><p>Selecciona un destino para cada modalidad, o indica que la persona no desea avisos opcionales.</p>
 @foreach(['automatico'=>'Avisos automáticos','manual'=>'Mensajes manuales'] as $modo=>$etiqueta)
 <label>{{ $etiqueta }} <span data-marca-requerida>*</span>
 <select name="{{ $modo }}" required data-destino data-restaurar="{{ old($modo) }}">
@@ -107,14 +115,14 @@ if ($canal?->canal_id && !$canales->contains('id',$canal->canal_id)) {
         <dd>{{ $academico?->observaciones_academicas ?? 'Sin observaciones' }}</dd>
     </dl>
     @if($esAlumno)
-        <a href="{{ route('alumnos.ficha',$origen+['id'=>$ficha->id]+request()->only('buscar','page')) }}">Abrir ficha de Alumno</a>
+        <a data-icono="editar" aria-label="Abrir ficha de Alumno" href="{{ route('alumnos.ficha',$origen+['id'=>$ficha->id]+request()->only('buscar','page')) }}">Abrir ficha de Alumno</a>
     @else
-        <a href="{{ route('personas.ficha',$origen+['id'=>$ficha->id,'editar'=>'academico']+request()->only('seccion','buscar','page','origen')) }}#academico">Preparar datos académicos</a>
+        <a data-icono="editar" href="{{ route('personas.ficha',$origen+['id'=>$ficha->id,'editar'=>'academico']+request()->only('seccion','vista','buscar','page','origen')) }}#academico">Preparar datos académicos</a>
     @endif
 @else
     @if($altaAcademica)
         <details @if(old('codigo_alumno') || old('observaciones_academicas') || $editarAcademico) open @endif>
-        <summary>Preparar datos académicos</summary>
+        <summary data-icono="editar">Preparar datos académicos</summary>
     @endif
 <label>Código de alumno<input name="codigo_alumno" maxlength="100" value="{{ old('codigo_alumno',$academico?->codigo_alumno) }}"></label>
 <label>Observaciones académicas <textarea rows="4" style="width:100%" name="observaciones_academicas" maxlength="6000">{{ old('observaciones_academicas',$academico?->observaciones_academicas) }}</textarea></label>
@@ -124,9 +132,11 @@ if ($canal?->canal_id && !$canales->contains('id',$canal->canal_id)) {
 @endif
 </section></div>
 
-</div><p><small>Propuestas postales de <a href="https://www.geonames.org/">GeoNames</a> · <a href="{{ asset('datos/licencia-postales.txt') }}">Fuente y licencia</a></small></p><button class="primario" name="accion" value="identificar">{{ $ficha?->persona_id ? 'Guardar cambios de Persona' : 'Confirmar alta de Persona' }}</button></form>
+</div></form>
 @if($papelAcademico || $obtenidos->isNotEmpty())
-<section class="tarjeta" id="titulaciones"><h2>Titulaciones obtenidas</h2>
+<section class="tarjeta" id="titulaciones"><h2>Titulaciones obtenidas
+@if($esAlumno)<a data-icono="editar" href="{{ route('alumnos.ficha',$origen+['id'=>$ficha->id,'editar'=>'titulaciones']+request()->only('buscar','page')) }}">Modificar titulaciones del Alumno</a>@endif
+@if($docente)<a data-icono="editar" href="{{ route('instructores.titulaciones',['empresa'=>$empresa,'id'=>$ficha->id]+request()->only('vista','buscar','page')) }}">Modificar titulaciones del Instructor</a>@endif</h2>
 @forelse($obtenidos->whereNotNull('titulo_id')->groupBy('titulo_id') as $pruebas)<h3>{{ $pruebas->first()->titulo ?: 'Documentos de la ficha' }}</h3>
 @foreach($pruebas as $prueba)<p class="dato70">{{ $prueba->metodo }} · {{ $prueba->referencia }}
 @if($prueba->contenido_id)<a href="{{ route('personas.adjunto',[$empresa,$ficha->id,$prueba->id]) }}">Descargar documento</a>@endif</p>@endforeach
@@ -144,6 +154,10 @@ if ($canal?->canal_id && !$canales->contains('id',$canal->canal_id)) {
 <a href="{{ route('personas.nueva',$origen+['titular'=>$ficha->id]) }}">Registrar otra solicitud de esta Persona</a>
 @include('personas.historial-consultas')
 </section>@endif
+<div class="botonera94" aria-label="Acciones de la Persona">
+<button id="guardar-persona" form="ficha-persona" type="submit" data-icono="guardar" name="accion" value="identificar">{{ $ficha?->persona_id ? 'Guardar cambios de Persona' : 'Confirmar alta de Persona' }}</button>
+<button type="button" id="cancelar-persona" data-icono="cancelar" disabled>Cancelar cambios</button>
+</div>
 <script defer src="{{ asset('js/selectores-54.js').'?v=70' }}"></script><script defer src="{{ asset('js/ficha-persona-56.js') }}"></script>
 <script defer src="{{ asset('js/contactos-62.js') }}"></script><script defer src="{{ asset('js/direcciones-69.js') }}" data-postales="{{ asset('datos/postales-es-69.json') }}"></script>
 @endsection

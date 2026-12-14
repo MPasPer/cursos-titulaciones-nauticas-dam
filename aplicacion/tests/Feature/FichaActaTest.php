@@ -20,6 +20,13 @@ final class FichaActaTest extends TestCase
             'CREATE TABLE v_tipos_alta_acta(id INTEGER,orden INTEGER,nombre TEXT)',
             'CREATE TABLE v_perfiles_escritorio_local_52(usuario_id INTEGER,empresa TEXT,perfil TEXT)',
             "CREATE VIEW v_ficha_estado_93 AS SELECT d.*,coalesce(t.nombre,'Borrador') estado FROM v_decision_acta_local_59 d LEFT JOIN tipos t ON t.codigo=d.estado_codigo",
+            'CREATE TABLE centros_actividad_teorica(actividad_id INTEGER PRIMARY KEY,centro_acta_id INTEGER)',
+            'CREATE TABLE horarios_ficha_acta(id INTEGER PRIMARY KEY,acta_id INTEGER,grupo TEXT,registro INTEGER,dia TEXT,inicio TEXT,fin TEXT,titulo TEXT,lugar TEXT)',
+            'CREATE TABLE v_datos_actividad_ficha(acta_id INTEGER,grupo TEXT,registro INTEGER,Condiciones TEXT)',
+            'CREATE TABLE centros_acta(id INTEGER PRIMARY KEY,acta_id INTEGER,funcion_id INTEGER,contexto_participacion TEXT,activo INTEGER DEFAULT 1,deleted_at TEXT)',
+            'CREATE TABLE alumnos_acta(id INTEGER PRIMARY KEY,acta_id INTEGER,alumno_id INTEGER)',
+            'CREATE TABLE personas(id INTEGER PRIMARY KEY,numero_documento TEXT)',
+            'CREATE TABLE actividades_teoricas_instructores(id INTEGER PRIMARY KEY,actividad_teorica_id INTEGER,instructor_id INTEGER,contexto_intervencion TEXT,referencia_condiciones TEXT,activo INTEGER DEFAULT 1,deleted_at TEXT,intervencion_efectiva INTEGER,duracion_intervencion_horas REAL)',
             'CREATE TABLE alumnos_acta_practicas(id INTEGER PRIMARY KEY,activo INTEGER,deleted_at TEXT,duracion_realizada_horas REAL,resultado_id INTEGER)',
             'CREATE TABLE v_documentos_editables_acta_93(acta_id INTEGER,documento_id INTEGER)',
             'CREATE TABLE v_opciones_centro_acta_93(acta_id INTEGER,centro_id INTEGER,centro TEXT,funcion_id INTEGER,funcion TEXT,codigo TEXT,orden INTEGER)',
@@ -45,7 +52,7 @@ final class FichaActaTest extends TestCase
             'CREATE TABLE v_decision_acta_local_59(usuario_id INTEGER,empresa TEXT,acta_id INTEGER,nombre TEXT,referencia TEXT,ejercicio_referencia INTEGER,titulo TEXT,estado_codigo TEXT,centro TEXT)',
             'CREATE TABLE v_preparacion_acta_local_39(usuario_id INTEGER,empresa TEXT)',
             'CREATE TABLE v_fechas_planificables_acta(id INTEGER,nombre TEXT,orden INTEGER,codigo TEXT)',
-            'CREATE TABLE fechas(id INTEGER PRIMARY KEY,entidad_id INTEGER,entidad_type TEXT,tipo_fecha_id INTEGER,anio INTEGER,mes INTEGER,dia INTEGER,hora INTEGER,origen_oficial INTEGER,referencia_origen TEXT,referencia_contexto TEXT,rectificada_id INTEGER,activo INTEGER DEFAULT 1,deleted_at TEXT)',
+            'CREATE TABLE fechas(id INTEGER PRIMARY KEY,entidad_id INTEGER,entidad_type TEXT,tipo_fecha_id INTEGER,anio INTEGER,mes INTEGER,dia INTEGER,hora INTEGER,minuto INTEGER,origen_oficial INTEGER,referencia_origen TEXT,referencia_contexto TEXT,rectificada_id INTEGER,activo INTEGER DEFAULT 1,deleted_at TEXT)',
             "CREATE VIEW v_directorio_actas_88 AS SELECT d.*,a.codigo,CASE d.estado_codigo WHEN '2000000001' THEN 'Borrador' ELSE 'Activa' END estado FROM v_decision_acta_local_59 d JOIN actas a ON a.id=d.acta_id",
             "CREATE VIEW v_fechas_organizativas_88 AS SELECT * FROM fechas WHERE entidad_type='acta' AND origen_oficial=0 AND hora IS NULL",
             'CREATE TRIGGER retirar88 INSTEAD OF UPDATE ON v_fechas_organizativas_88 BEGIN UPDATE fechas SET activo=NEW.activo,deleted_at=NEW.deleted_at WHERE id=OLD.id; END',
@@ -76,9 +83,25 @@ final class FichaActaTest extends TestCase
         $this->withSession(['acceso.usuario'=>2]);
     }
 
+    public function test_normativas_vacias_y_vinculadas_antes_del_calendario(): void
+    {
+        $this->get(self::URL)->assertOk()
+            ->assertSeeTextInOrder(['Sin normativas vinculadas.', 'Calendario del Acta']);
+
+        DB::table('v_resumen_ficha_acta_94')->insert([
+            'usuario_id' => 2, 'empresa' => 'prueba_ambito_a', 'acta_id' => 5,
+            'grupo' => 'normativas', 'registro' => 7, 'apartado' => 'Directa del Acta',
+            'nombre' => 'Normativa de navegación local', 'detalle' => 'REF-NAV-07',
+        ]);
+
+        $this->get(self::URL)->assertOk()
+            ->assertSeeTextInOrder(['Normativa de navegación local', 'REF-NAV-07', 'Calendario del Acta'])
+            ->assertDontSeeText('Sin normativas vinculadas.');
+    }
+
     public function test_directorio_ordena_por_nombre_y_limita_la_pagina(): void
     {
-        $url='/empresas/prueba_ambito_a/actas/buscar-codigo?campo=nombre&orden=desc';
+        $url='/empresas/prueba_ambito_a/actas/buscar-codigo?estado=todos&campo=nombre&orden=desc';
         $this->get($url)->assertOk()->assertSeeTextInOrder(['Curso B','Curso A'])
             ->assertViewHas('actas',fn($actas)=>$actas->perPage()===15);
     }
@@ -153,6 +176,58 @@ final class FichaActaTest extends TestCase
         $this->assertDatabaseHas('actas_instructores',['acta_id'=>5,'instructor_id'=>8,'funcion_id'=>71,'contexto_participacion'=>null,'referencia_condiciones'=>null]);
     }
 
+    public function test_directorio_abierta_por_defecto_y_catalogo_completo(): void
+    {
+        DB::statement("INSERT INTO tipos VALUES(30,'Estados','200000',1,NULL,NULL,1),(31,'Suspendida','2000000005',1,NULL,30,5)");
+        $url='/empresas/prueba_ambito_a/actas/buscar-codigo';
+        $this->get($url)->assertOk()->assertSeeText('Curso B')->assertDontSeeText('Curso A')->assertSeeText('Suspendida');
+        $this->get($url.'?estado=todos&buscar=curso%202026')->assertOk()->assertSeeText('Curso A')->assertSeeText('Curso B');
+        $this->get($url.'?estado=2000000005')->assertOk()->assertSeeText('Sin coincidencias');
+    }
+
+    public function test_fecha_organizativa_descarta_referencia_oficial(): void
+    {
+        $this->post(self::URL,['tipo'=>2,'fecha'=>'2027-01-08','sello'=>$this->sello(),'origen_oficial'=>'0','tipo_referencia_id'=>7])->assertSessionHasNoErrors();
+        $this->assertDatabaseCount('referencias_fecha_acta',0);
+        $this->assertDatabaseHas('fechas',['entidad_id'=>5,'origen_oficial'=>0]);
+    }
+
+    public function test_editar_docencia_del_centro_solo_afecta_a_sus_sesiones(): void
+    {
+        DB::statement("INSERT INTO tipos(id,codigo,activo) VALUES(50,'2115100007',1)");
+        DB::statement("INSERT INTO centros_acta(id,acta_id,funcion_id) VALUES(34,5,50)");
+        DB::statement("INSERT INTO v_composicion_acta_93 VALUES(5,'centros',34,'Centro A','Principal','Aula'),(5,'teoria',8,'Radio',NULL,NULL)");
+        DB::statement("INSERT INTO v_instructores_empresa_local_60 VALUES('prueba_ambito_a',8,'Docente A')");
+        $datos=['accion'=>'composicion','operacion'=>'editar','grupo'=>'centros','registro'=>34,'texto'=>'Aula 2','sello'=>$this->sello()];
+        $this->post(self::URL,$datos+['docencias'=>['teoria-99'=>['presente'=>1,'ids'=>[8]]]])->assertStatus(422);
+        $this->post(self::URL,$datos+['docencias'=>['teoria-8'=>['presente'=>1,'ids'=>[8]]]])->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseHas('actividades_teoricas_instructores',['actividad_teorica_id'=>8,'instructor_id'=>8]);
+    }
+
+    public function test_seleccion_del_campo_de_busqueda_independiente_del_orden(): void
+    {
+        $url='/empresas/prueba_ambito_a/actas/buscar-codigo?estado=todos&campo=codigo&orden=desc&buscar=Curso';
+        $this->get($url.'&buscar_en=nombre')->assertOk()->assertViewHas('actas',fn($a)=>$a->count()===2);
+        $this->get($url.'&buscar_en=codigo')->assertOk()->assertViewHas('actas',fn($a)=>$a->isEmpty());
+        $this->get($url.'&buscar_en=todos')->assertOk()->assertViewHas('actas',fn($a)=>$a->count()===2);
+        $this->get($url.'&buscar_en=invalido')->assertSessionHasErrors('buscar_en');
+    }
+
+    public function test_reasigna_solo_la_actividad_del_acta_y_filtra_el_calendario(): void
+    {
+        DB::statement("INSERT INTO tipos(id,codigo,activo) VALUES(50,'2115100007',1)");
+        DB::statement("INSERT INTO centros_acta(id,acta_id,funcion_id) VALUES(34,5,50),(35,5,NULL)");
+        DB::statement("INSERT INTO v_composicion_acta_93 VALUES(5,'centros',34,'Aula A','Principal',NULL),(5,'centros',35,'Aula B','Auxiliar',NULL),(5,'teoria',8,'Radio',NULL,NULL),(5,'teoria',9,'Carta',NULL,NULL)");
+        DB::statement("INSERT INTO horarios_ficha_acta VALUES(1,5,'teoria',8,'2026-12-03','16:00','21:00','Radio',NULL),(2,6,'general',NULL,'2026-12-03','11:00','12:00','Evento ajeno',NULL)");
+        $this->get(self::URL)->assertOk()->assertSeeText('Detalle de la actividad')->assertSeeText('16:00–21:00')->assertDontSeeText('Evento ajeno');
+        $datos=['accion'=>'asignacion_centro','sello'=>$this->sello(),'centro_origen'=>34,'actividad'=>'teoria-8'];
+        $this->post(self::URL,$datos+['centro_destino'=>999])->assertStatus(422);
+        $this->post(self::URL,$datos+['centro_destino'=>35])->assertSessionHasNoErrors()->assertRedirect();
+        $this->assertDatabaseHas('centros_actividad_teorica',['actividad_id'=>8,'centro_acta_id'=>35]);
+        $this->assertDatabaseMissing('centros_actividad_teorica',['actividad_id'=>9]);
+        $this->post(self::URL,$datos+['centro_destino'=>34])->assertConflict();
+    }
+
     private function sello(): string
     {
         return $this->get(self::URL)->assertOk()->viewData('sello');
@@ -174,12 +249,12 @@ final class FichaActaTest extends TestCase
 
     public function test_busqueda_trata_el_guion_bajo_como_texto(): void
     {
-        $this->get('/empresas/prueba_ambito_a/actas/buscar-codigo?buscar=X_')->assertOk()->assertSeeText('Curso A')->assertDontSeeText('Curso B');
+        $this->get('/empresas/prueba_ambito_a/actas/buscar-codigo?estado=todos&buscar=X_')->assertOk()->assertSeeText('Curso A')->assertDontSeeText('Curso B');
     }
 
     public function test_orden_descendente_de_codigo(): void
     {
-        $this->get('/empresas/prueba_ambito_a/actas/buscar-codigo?orden=desc')->assertOk()->assertSeeTextInOrder(['Curso A','Curso B']);
+        $this->get('/empresas/prueba_ambito_a/actas/buscar-codigo?estado=todos&orden=desc')->assertOk()->assertSeeTextInOrder(['Curso A','Curso B']);
     }
 
     public function test_fecha_rectificada_conserva_antecedente(): void

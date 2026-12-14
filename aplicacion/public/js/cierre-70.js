@@ -37,7 +37,10 @@
     const acciones=document.querySelector('.acciones70');
     const guardarBarra=document.querySelector('#guardar70'),descartarBarra=document.querySelector('#descartar70');
     const guardable=b=>/guardar|confirmar alta|crear tipo|crear acta en borrador|dar de alta como instructor/i.test(b.textContent||b.value);
-    const boton=f=>Array.from(f.querySelectorAll('button:not([type]),button[type=submit],input[type=submit]')).find(b=>!b.disabled && guardable(b));
+    const fichaPersona=document.querySelector('form[data-acciones-persona]');
+    const guardarPersona=document.getElementById('guardar-persona');
+    const cancelarPersona=document.getElementById('cancelar-persona');
+    const boton=f=>fichaPersona && f===fichaPersona ? guardarPersona : Array.from(f.querySelectorAll('button:not([type]),button[type=submit],input[type=submit]')).find(b=>!b.disabled && guardable(b));
     let activo=null;
     const formularios=Array.from(document.forms).filter(f=>f.method==='post' && f!==salir && boton(f));
     const consultaGuardada=formularios.find(f=>f.hasAttribute('data-consulta-guardada'));
@@ -75,10 +78,12 @@
             const local=consultaGuardada.querySelector('[data-guardar-consulta]');
             if (local && local.type==='submit') local.disabled=!consultaModificada() || !!consultaGuardada.dataset.enviada;
         }
-        acciones.hidden=!cambios.size;
-        descartarBarra.hidden=!cambios.size;
-        guardarBarra.hidden=![...cambios].some(f=>boton(f));
-        guardarBarra.disabled=guardarBarra.hidden || enviando;
+        acciones.hidden=!fichaPersona && !cambios.size;
+        descartarBarra.hidden=acciones.hidden;
+        descartarBarra.disabled=!cambios.size;
+        if(cancelarPersona) cancelarPersona.disabled=!cambios.size;
+        guardarBarra.hidden=!fichaPersona && ![...cambios].some(f=>boton(f));
+        guardarBarra.disabled=!cambios.size || guardarBarra.hidden || enviando;
 
     }
     const conError=document.querySelector('[data-pendiente-70]');
@@ -91,6 +96,7 @@
             location.replace(location.href);
         }
     };
+    if(cancelarPersona) cancelarPersona.onclick=()=>descartarBarra.click();
     guardarBarra.onclick=()=>{
         if(enviando || !cambios.size)return;
         const adjunto=document.querySelector('#adjuntar-documento');

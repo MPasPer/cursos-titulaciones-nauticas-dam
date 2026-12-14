@@ -57,9 +57,24 @@
 </select></label><button data-icono="guardar">Guardar vínculo</button><button type="button" data-cerrar>Cancelar</button></form></dialog>
 @include('actas.alta-catalogo100',['catalogoClave'=>'normativa'])
 @endif
-@php $registros=$resumen->get($g,collect()); @endphp
+@php
+    $registros = $resumen->get($g, collect());
+    $columnas = match ($g) {
+        'instructores' => ['Función', 'Instructor', 'Participación'],
+        'buques' => ['Asignación', 'Buque', 'Detalle', 'Ficha'],
+        'examen' => ['Concepto', 'Convocatoria o lugar', 'Detalle'],
+        'normativas' => ['Ámbito', 'Normativa', 'Referencia'],
+        default => ['Concepto', 'Nombre', 'Detalle'],
+    };
+@endphp
 @if($registros->isNotEmpty())
-<div class="tabla-acta94"><table><thead><tr><th>Concepto</th><th>Nombre</th><th>Detalle</th>@if($g==='buques')<th>Ficha</th>@endif</tr></thead><tbody>
+<div class="tabla-acta94"><table>
+<thead><tr>
+    @foreach($columnas as $columna)
+        <th scope="col">{{ $columna }}</th>
+    @endforeach
+</tr></thead>
+<tbody>
 @foreach($registros as $dato)<tr><td>{{ $dato->apartado }}</td><td><strong>{{ $dato->nombre }}</strong></td><td>{{ $dato->detalle }}</td>
 @if($g==='buques')<td><a data-icono="ver" aria-label="Ver ficha de {{ $dato->nombre }}" href="{{ route('recursos.ficha',[$ruta['empresa'],'buques',$dato->recurso_id]) }}">Ver buque</a></td>@endif</tr>@endforeach
 </tbody></table></div>

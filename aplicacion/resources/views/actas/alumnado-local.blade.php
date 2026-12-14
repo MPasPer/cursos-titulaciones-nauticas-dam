@@ -15,8 +15,10 @@
 @if(session('estado'))<p role="status">{{ session('estado') }}</p>@endif
 @if($errors->any())<div role="alert" class="error">@foreach($errors->all() as $error)<p>{{ $error }}</p>@endforeach</div>@endif
 <div class="columnas"><section class="tarjeta"><h2>Alumnos incorporados ({{ $lista->count() }})</h2>
+@if($lista->isNotEmpty())<label>Buscar por nombre o documento identificativo
+<input type="search" id="buscar-incorporados"></label>@endif
 @forelse($lista as $fila)
-<details id="alumno-{{ $fila->id }}" @if((string)request('participacion')===(string)$fila->id) open @endif><summary>{{ $nombres[$fila->alumno_id] ?? 'Ficha de alumno' }}</summary>
+<details id="alumno-{{ $fila->id }}" @if((string)request('participacion')===(string)$fila->id) open @endif><summary>{{ $nombres[$fila->alumno_id] ?? 'Ficha de alumno' }} · {{ $documentos->get($fila->alumno_id) ?: 'Sin documento' }}</summary>
 <form method="post" action="{{ route('actas.alumnado.local',$ruta) }}">@csrf
 <input type="hidden" name="sello" value="{{ $sello }}"><input type="hidden" name="participacion" value="{{ $fila->id }}">
 <label>Observaciones en esta Acta <textarea name="observaciones" rows="2" maxlength="3000">{{ $fila->observaciones }}</textarea></label>
@@ -35,5 +37,14 @@
 <label>Observaciones<textarea name="observaciones" rows="2" maxlength="3000">{{ old('observaciones') }}</textarea></label>
 <button class="primario" name="accion" value="incorporar">Confirmar incorporación</button></form>
 @else<p>No hay otras Personas disponibles en la empresa.</p>@endif</section></div>
+<script>
+document.getElementById('buscar-incorporados')?.addEventListener('input',function(){
+    const normal=s=>s.normalize('NFD').replace(/\p{M}/gu,'').toLocaleLowerCase('es');
+    const palabras=normal(this.value).trim().split(/\s+/);
+    for(const fila of document.querySelectorAll('details[id^="alumno-"]')){
+        fila.hidden=!palabras.every(p=>normal(fila.querySelector('summary').textContent).includes(p));
+    }
+});
+</script>
 <script defer src="{{ asset('js/selectores-54.js') }}"></script>
 @endsection

@@ -61,7 +61,16 @@ final class DocenciaLocalController extends Controller
             $asignado=$docente && $docente->activo && DB::table('actas_instructores')->where('instructor_id',$persona)
                 ->where('activo',1)->whereNull('deleted_at')->exists();
             $revision=hash('sha256',json_encode($docente,JSON_THROW_ON_ERROR));
-            return response()->view('personas.docencia',compact('empresa','ficha','docente','revision','asignado'))->header('Cache-Control','no-store');
+            $editar=$r->query('editar') === 'docencia';
+            $titulos=collect();
+            if ($docente?->activo && !$editar) {
+                $empresaId=DB::table('empresas')->where('codigo',$empresa)->value('id');
+                $titulos=DB::table('evidencias_persona_local_70 as e')->join('titulos as t','t.id','=','e.titulo_id')
+                    ->leftJoin('tipos as m','m.id','=','e.metodo_id')
+                    ->where('e.empresa_id',$empresaId)->where('e.persona_id',$persona)->where('e.instructor_id',$persona)
+                    ->orderBy('t.nombre')->orderByDesc('e.id')->get(['e.id','t.nombre','m.nombre as metodo','e.referencia','e.contenido_id']);
+            }
+            return response()->view('personas.docencia',compact('empresa','ficha','docente','revision','asignado','editar','titulos'))->header('Cache-Control','no-store');
         }
         $datos=$r->validate(['accion'=>'required|in:guardar,retirar','revision'=>'required|string|size:64',
             'codigo_instructor'=>'required_if:accion,guardar|nullable|string|max:100','observaciones_docentes'=>'nullable|string|max:4000']);
